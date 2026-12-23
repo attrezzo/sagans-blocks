@@ -1,4 +1,4 @@
 .DS_Store
 *.gcode
-*.3mf
 *.bak
+__pycache__/

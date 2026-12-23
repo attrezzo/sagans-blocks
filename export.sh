@@ -13,16 +13,17 @@ make_part() { # folder/name file settings...
   [ -s "$o" ] || rm -f "$o"          # filament slots that a piece does not use
 }
 none=('side_1_top="none"' 'side_2_north="none"' 'side_3_east="none"' 'side_4_south="none"' 'side_5_west="none"' 'lid_connector="none"')
+all=('side_1_top="male"' 'lid_connector="female"')   # the four sides are open already
 for b in shoreline cobblestone power_cell plasma_pool rift_stone chevron_stone seed_stone lantern_tile fern_cap scallop_cap driftwood facet_rock ice_ledge strata star_glass button_cap boards dirt grassy_dirt gray_cobblestone; do
   for k in 1 2 3; do out "blocks/${b}_color_$k" base-cube.scad "block=\"$b\"" "part=\"shell_color_$k\"" "${none[@]}"; done
   out "blocks/${b}_lid" base-cube.scad "block=\"$b\"" 'part="lid"' "${none[@]}"
 done
 for k in 1 2 3; do out "blocks/shoreline_yellow_track_color_$k" base-cube.scad 'red_dust_trail=true' 'trail_look="yellow_track"' "part=\"shell_color_$k\"" "${none[@]}"; done
-for p in shell_color_1 shell_color_2 lid; do out "blocks/shoreline_connectors_$p" base-cube.scad "part=\"$p\""; done
+for p in shell_color_1 shell_color_2 lid; do out "blocks/shoreline_connectors_$p" base-cube.scad "part=\"$p\"" "${all[@]}"; done
 for b in cobblestone dirt driftwood grassy_dirt gray_cobblestone; do
   for k in 1 2 3; do out "blocks/${b}_snow_top_color_$k" base-cube.scad snow_top=true "block=\"$b\"" "part=\"shell_color_$k\"" "${none[@]}"; done
 done
-for b in grassy_dirt gray_cobblestone dirt cobblestone; do   # connector holes in every side and the red dust trail
+for b in grassy_dirt gray_cobblestone dirt cobblestone; do   # connector holes in the four sides and the red dust trail; the top stays closed, so the trail is whole
   for p in shell_color_1 shell_color_2 shell_color_3 lid; do out "blocks/${b}_connectors_red_dust_trail_$p" base-cube.scad red_dust_trail=true "block=\"$b\"" "part=\"$p\""; done
 done
 out magnet_cap base-cube.scad 'part="magnet_cap"'
