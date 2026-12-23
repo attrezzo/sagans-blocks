@@ -8,7 +8,7 @@
 //
 // Printing: everything lies flat on its face, no supports. That also makes the parts strong along their length.
 // The door prints in one go, already on its hinge: let it cool, then work the leaf loose gently.
-// Drop one magnet into each chamber at the back and glue a cap over it (part = cap, one per magnet). Use super glue on all four edges of
+// Drop one magnet into each chamber at the back and glue a cap over it (part = cap, one per magnet; the door has its own longer cap). Use super glue on all four edges of
 // the cap and on the ledge it lies on: the glue is all that keeps the magnet in.
 // The fence corner is two pieces: glue the peg of corner_short into the slot in corner_long.
 // Recommended: 4 wall loops, 40 % gyroid infill or more, so the parts take a footstep better.
@@ -21,7 +21,7 @@ include <patterns.scad>
 /* [Building part] */
 // Which part to make
 piece = "swing_door"; // [swing_door, diamond_window, cross_fence, cross_corner]
-// "all" = standing, as used. "print" = flat, as printed (door, window, fence). "corner_long" and "corner_short" are the two halves of the fence corner. "cap" closes one magnet chamber. "back" shows the chambers.
+// "all" = standing, as used. "print" = flat, as printed (door, window, fence). "corner_long" and "corner_short" are the two halves of the fence corner. "cap" closes one magnet chamber; the door has its own, longer cap. "back" shows the chambers.
 part = "all"; // [all, back, print, frame, pane, corner_long, corner_short, cap]
 // Turn the door leaf in the picture (degrees)
 door_open = -60; // [-90:5:90]
@@ -44,56 +44,55 @@ ew = 0.8;                                   // wall between a magnet and the nei
 cap_t = 1.2; cap_gap = 0.1; rest = 0.7;     // the cap lies on a small ledge on the two inner sides of its chamber
 T = ew + magnet_pocket + cap_t;             // thickness of every panel
 C = ew + magnet_pocket + rest + 0.8;        // size of the solid corner around a magnet
-jamb = 2.2;                                 // door and window sides between the corners
+jamb = 2.2;                                 // window sides between the corners
 px = W/16;                                  // one square of the block patterns
 
 // ---- shared: everything is drawn lying on its face. x = across, y = up, z = thickness ----
 module box(x0, x1, y0, y1, z0 = 0, z1 = T) translate([x0, y0, z0]) cube([x1 - x0, y1 - y0, z1 - z0]);
 // Chamber in a corner; sx, sy = which way is out
-module chamber(x, y, sx, sy) translate([x, y, 0]) scale([-sx, -sy, 1]) {
+// rx, ry = ledge for the cap on the two inner sides
+module chamber(x, y, sx, sy, rx = rest, ry = rest) translate([x, y, 0]) scale([-sx, -sy, 1]) {
   box(ew, ew + magnet_pocket, ew, ew + magnet_pocket, ew, T + 1);
-  box(ew, ew + magnet_pocket + rest, ew, ew + magnet_pocket + rest, T - cap_t, T + 1);
+  box(ew, ew + magnet_pocket + rx, ew, ew + magnet_pocket + ry, T - cap_t, T + 1);
 }
 module chambers(H) for (sx = [-1, 1], y = [0, H]) chamber(sx*W/2, y, sx, y == 0 ? -1 : 1);
-module cap() { a = magnet_pocket + rest - 2*cap_gap; cube([a, a, cap_t]); }
+module cap() { a = magnet_pocket - 2*cap_gap; cube(piece == "swing_door" ? [a + door_rest, a, cap_t] : [a + rest, a + rest, cap_t]); }
 // Carved lines, the same on front and back
 module line(x0, x1, y0, y1, t = T) for (z = [-1, t - line_depth]) box(x0, x1, y0, y1, z, z + 1 + line_depth);
 
 // ---- door: frame and leaf in one print ----
+// The leaf turns on two cones that stand on the top and bottom rail and reach into its rounded edge. So there are no
+// hinge knuckles in the opening and the leaf fills it. The rails are as low as the magnets in their ends allow.
 door_h = 2*W;
-hr = T/2;                                   // hinge radius
-hz = T/2 - 0.4;                             // hinge axis; the barrel has a small flat on the bed
-hx = -W/2 + jamb + hinge_gap + hr;          // hinge axis
-leaf_t = 2*hz;
-k0 = C + 5; k1 = door_h - C - 5;            // the frame's two hinge knuckles fill the space from the frame to here
-module barrel(y0, y1, r = hr) intersection() {
-  translate([hx, y0, hz]) rotate([-90, 0, 0]) cylinder(r = r, h = y1 - y0);
-  box(-W, W, y0 - 1, y1 + 1, 0, T);
-}
-cone_h = 2.2; cone_r = 2.2;
-foot = 0.25;
-module cone(y, d, g = 0) translate([hx, y, hz]) rotate([d > 0 ? -90 : 90, 0, 0]) translate([0, 0, -e]) cylinder(r1 = cone_r + g, r2 = 0.5 + g, h = cone_h + g);
-module door_frame() difference() {
-  union() {
-    difference() { box(-W/2, W/2, 0, door_h); box(-W/2 + jamb, W/2 - jamb, C, door_h - C, -1, T + 1); }
-    for (k = [[C - e, k0], [k1, door_h - C + e]]) { barrel(k[0], k[1]); box(-W/2 + 1, hx, k[0], k[1], 0, hz + 1.5); }
+post_w = 1.6;                               // the two upright sides of the frame
+rail_h = ew + magnet_pocket + 1.2;          // top and bottom rail; the 1.2 mm wall under each magnet carries the hinge
+door_rest = 1.4;                            // ledge under a cap, only toward the middle of the rail
+leaf_t = T - 0.8; hz = leaf_t/2;            // thickness of the leaf; hinge axis in the middle of it
+hr = hz + 0.4;                              // radius of the leaf's rounded edge
+hx = -W/2 + post_w + hinge_gap + hr;        // hinge axis
+ly0 = rail_h + hinge_gap; ly1 = door_h - rail_h - hinge_gap; lx1 = W/2 - post_w - leaf_gap;
+cone_h = 1.8; cone_r = 2.0; cone_tip = 0.4;
+foot = 0.25;                                // more room around the leaf in the first layers, which spread on the bed
+module cone(y, d, g = 0) translate([hx, y, hz]) rotate([d > 0 ? -90 : 90, 0, 0]) translate([0, 0, -e]) cylinder(r1 = cone_r + g, r2 = cone_tip + g, h = cone_h + g);
+module door_chambers() for (sx = [-1, 1], y = [0, door_h]) chamber(sx*W/2, y, sx, y == 0 ? -1 : 1, door_rest, 0);
+module door_frame() {
+  difference() {
+    box(-W/2, W/2, 0, door_h);
+    box(-W/2 + post_w, W/2 - post_w, rail_h, door_h - rail_h, -1, T + 1);
+    door_chambers();
+    for (y = [rail_h/2, door_h - rail_h/2]) line(-2.4, 2.4, y - 1.2, y + 1.2);
   }
-  cone(k0, -1, hinge_gap); cone(k1, 1, hinge_gap);
-  chambers(door_h);
-  for (y = [C/2, door_h - C/2]) line(-2.4, 2.4, y - 0.6, y + 0.6);
+  cone(rail_h, 1); cone(door_h - rail_h, -1);
 }
-lx1 = W/2 - jamb - leaf_gap; ly0 = C + leaf_gap; ly1 = door_h - C - leaf_gap; lx0 = hx + hr + hinge_gap;
 module door_leaf() difference() {
   union() {
-    box(lx0, lx1, ly0, ly1, 0, leaf_t);
-    box(hx, lx0 + e, k0 + hinge_gap, k1 - hinge_gap, 0, leaf_t);
-    barrel(k0 + hinge_gap, k1 - hinge_gap);
-    cone(k0 + hinge_gap, -1); cone(k1 - hinge_gap, 1);
+    box(hx, lx1, ly0, ly1, 0, leaf_t);
+    intersection() { translate([hx, ly0, hz]) rotate([-90, 0, 0]) cylinder(r = hr, h = ly1 - ly0); box(-W, W, 0, door_h, 0, leaf_t); }
   }
-  // a little more room beside the knuckles in the first layers, which spread on the bed
-  for (y = [k0 + hinge_gap, k1 - hinge_gap]) box(hx - hr - 1, lx0, y - foot, y + foot, -1, 0.4);
+  cone(rail_h, 1, hinge_gap); cone(door_h - rail_h, -1, hinge_gap);
+  for (y = [ly0, ly1]) box(-W, W, y - foot, y + foot, -1, 0.4);
   // a carved rim, a diagonal brace, a six-sided window and a finger pull
-  mx = (lx0 + lx1)/2; wy = ly1 - 6.5;
+  lx0 = hx - 1.8; mx = (lx0 + lx1)/2; wy = ly1 - 6.5;
   for (z = [-1, leaf_t - line_depth]) translate([0, 0, z]) linear_extrude(1 + line_depth) difference() {
     translate([lx0 + 1, ly0 + 1]) square([lx1 - lx0 - 2, ly1 - ly0 - 2]);
     translate([lx0 + 1.8, ly0 + 1.8]) square([lx1 - lx0 - 3.6, ly1 - ly0 - 3.6]);

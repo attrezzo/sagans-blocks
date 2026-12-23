@@ -44,6 +44,7 @@ for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir l
 done
 for p in frame pane; do out "panels/diamond_window_$p" panels.scad 'piece="diamond_window"' "part=\"$p\""; done
 out panels/swing_door panels.scad 'part="print"'
+out panels/door_cap panels.scad 'part="cap"'
 out panels/cross_fence panels.scad 'piece="cross_fence"' 'part="print"'
 for p in corner_long corner_short cap; do out "panels/$p" panels.scad 'piece="cross_corner"' "part=\"$p\""; done
 for p in face middle; do out "clover-block/$p" clover-block.scad "part=\"$p\""; out "clover-block/leaves_$p" clover-block.scad 'block="leaves"' "part=\"$p\""; done
@@ -65,7 +66,7 @@ out cart/cargo-tub_plates cargo-tub.scad 'style="plates"' 'part="print"'
 out cart/track-ramp track-ramp.scad
 wait
 n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"
-[ "$n" -ge 214 ] || { echo "Some parts are missing: expected 214 files" >&2; exit 1; }
+[ "$n" -ge 269 ] || { echo "Some parts are missing: expected 269 files" >&2; exit 1; }
 # One 3MF per piece of several colors: one object with every color as its own body and filament (see tools/make-3mf.py)
 if python3 --version >/dev/null 2>&1; then
   find stl -name '*.3mf' -delete

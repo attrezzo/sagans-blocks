@@ -113,7 +113,7 @@ The wall ladder and the snow figure need their own cover (pick the piece, then e
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps) |
+| <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps, longer than those of the other panels: `door_cap.stl`) |
 | <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `frame`, `pane`, `cap` (4 caps). Load frame and pane together as one object. |
 | <img src="pictures/each/p_cross_fence.png" width="170" alt="cross_fence"> | **cross_fence** | `panels.scad` | `piece = "cross_fence"` | `print`, `cap` (4 caps) |
 | <img src="pictures/each/p_cross_corner.png" width="170" alt="cross_corner"> | **cross_corner** | `panels.scad` | `piece = "cross_corner"` | `corner_long`, `corner_short`, `cap` (6 caps) |
