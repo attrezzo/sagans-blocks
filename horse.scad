@@ -1,4 +1,6 @@
 // Sagan's Blocks: Horse: two 20 mm blocks long, neck and head in one part with the front block, on four separate legs with one magnet in the top of each.
+// ASSEMBLY: glue both lids shut with super glue once the magnets are in (the snap alone is not enough: every pull at the joint pulls on
+// the rear block's lid), and glue the cover over the magnet in each leg. The glue is all that keeps the magnets in, so don't leave it out.
 // This file also makes the legs of the cow, which are the same part. The other animals are in animals.scad.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
@@ -36,6 +38,8 @@ side_5_west = "none"; // [none, male, female]
 lid_connector = "none"; // [none, male, female]
 
 /* [Hidden] */
+block_check = false;
+two_lids = false;
 face_color_depth = 0.4;    // how deep the face colors go (mm), whole layers
 function an() = [for (b = animal_blocks) if (b[0] == block) b][0];
 function an_colors() = [for (a = animal_colors) if (a[0] == an()[1]) a[1]][0];
@@ -84,7 +88,7 @@ module horse_holes() {                                                  // eyes 
 }
 module horse_color(k) {
   if (k == 1) hbox(6, 10, 0.02, 15, -1, face_color_depth/pxs);           // mane down the back of the neck
-  if (k == 1) for (x = [3, 12.2 - 0.64]) hbox(x, x + 1.44, 9.99, 12.01, head_long - 7.01, head_long - 4.99);       // black lining of the eye holes, 0.8 mm thick
+  if (k == 1) hbox(3, 13, 9.99, 12.01, head_long - 7.01, head_long - 4.99);       // black lining of the eye holes, 0.8 mm thick
   if (k == 2) hbox(7, 9, 10, 15, head_long - face_color_depth/pxs, head_long + 1);   // blaze on the nose
 }
 module shell_textured() difference() {
@@ -96,18 +100,18 @@ module shell_textured() difference() {
 // Magnets only where the horse's parts meet: the joint and the two bottom corners at the legs (+Y is up on the animal)
 function mag_wanted(c) = corner_magnets && !(c[1] > 0 && c[2] == (block == "horse_front" ? -1 : 1));
 
-// ---- Leg: printed standing on its hoof, one color change. One magnet in the top, dropped in from above and closed with a glued cover.
+// ---- Leg: printed standing on its hoof, one color change. One magnet in the top, dropped in from above and closed with a glued cover that rests on two sides of the pocket, right out to the inner faces of the leg.
 // Drawn for the +X +Y corner of a block; the magnet sits exactly where the corner magnet of a block sits.
 leg_x0 = S/2 - leg_w;                     // inner side of the leg
 assert(mag_xi - 1 - leg_x0 >= 0.8, "Leg too thin for this magnet: raise leg_w");
 module leg_all() difference() {
   mag_sq(leg_x0, S/2, 0, leg_h);
   mag_sq(mag_xi, mag_xo, leg_h - mag_off_bed - magnet_pocket, magnet_pocket + 1);
-  mag_sq(mag_xi - 1, mag_xo, leg_h - mag_off_bed, 2);
+  translate([-1, -1, 0]) mag_sq(leg_x0, mag_xo + 1, leg_h - mag_off_bed, 2);
 }
 module leg_part(k) translate([-leg_x0, -leg_x0, 0]) intersection() { leg_all(); translate([0, 0, k == 2 ? -1 : hoof_h]) cube([S, S, k == 2 ? hoof_h + 1 : leg_h]); }
 leg_colors = [an_colors()[0][1], [for (a = animal_colors) if (a[0] == an()[1]) a[2]][0][1]];
-module magnet_cover() cube([magnet_pocket + 0.8, magnet_pocket + 0.8, mag_off_bed]);
+module magnet_cover() cube([mag_xo - leg_x0 - 0.1, mag_xo - leg_x0 - 0.1, mag_off_bed]);
 
 cube_standalone = !(part == "leg_color_1" || part == "leg_color_2" || part == "magnet_cover" || part == "leg_assembled");
 if (part == "leg_color_1") leg_part(1);

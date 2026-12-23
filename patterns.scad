@@ -1316,6 +1316,7 @@ function own_pattern(b) =
       "..........#."],
      true];
 
+block_names = ["shoreline", "cobblestone", "power_cell", "plasma_pool", "rift_stone", "chevron_stone", "seed_stone", "lantern_tile", "fern_cap", "scallop_cap", "driftwood", "facet_rock", "ice_ledge", "strata", "star_glass", "button_cap", "boards", "grassy_dirt", "gray_cobblestone", "dirt"];
 // The pattern of block b with its line of block-looks.scad applied
 function look_of(b) = let(i = search([b], block_looks)[0]) is_num(i) ? block_looks[i] : undef;
 function pattern(b) = let(p = own_pattern(b), l = look_of(b)) l == undef ? p :

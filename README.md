@@ -39,7 +39,7 @@ Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIS
 4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
 5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on and glue it shut with a few drops of super glue. If the cube has connectors, wire and test them first. **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
 
-The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs. Glue on every lid and magnet cover, including the lids where the front and rear halves meet: they are all that keeps the magnets in.
+The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs. Glue on every lid, plate and magnet cover, including those where the front and rear halves meet: they are all that keeps the magnets in. The same goes for the `cover` under each scenery piece.
 
 The panels, the clover block and the wagon print differently. Their notes are at the top of each `.scad` file.
 
@@ -87,7 +87,7 @@ To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's 
 
 ## Before you print the battery case or wagon
 
-Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Its lid stays unglued so you can reach the pack, which means the magnets in its bottom corners are held by a snap lid only. Leave those bottom magnets out if children will handle it. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down, so flip it if your slicer shows it rim up. It needs supports inside.
+Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Its lid stays unglued so you can reach the pack, so the case has magnets only at the top, behind glued caps. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down, so flip it if your slicer shows it rim up. It needs supports inside.
 
 **The wagon's chassis cut-out is rough.** It comes from an early 3D scan (`chassis_cut.stl`), so expect to trim or sand it to fit. A cleaner one will replace it after a better scan.
 

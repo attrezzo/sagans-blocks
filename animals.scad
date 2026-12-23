@@ -2,6 +2,8 @@
 // Every block is solid (print it with infill) and closed by a lid on the side where the two blocks meet, so the seam is hidden.
 // The body prints with the lid side on the bed and the face or the rump pointing up. The relief only goes INTO the block, and it is
 // left out near the magnets and at the joint. The cow has a small head on its front block and cutouts for its four legs; the legs are in horse.scad.
+// ASSEMBLY: drop one magnet into each of the four pockets of the lid, put the key in, and glue the lid to the body with super glue all
+// around. The cow also gets a glued cover over the magnet above each leg. The glue is all that keeps the magnets in, so don't leave it out.
 // Magnets are only where body parts meet: four at the joint, and one above each leg of the cow, all in the corner spots of the base block.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
@@ -16,7 +18,10 @@ block = "pig_front"; // [pig_front, pig_rear, sheep_front, sheep_rear, cat_front
 part = "assembled"; // [assembled, body_color_1, body_color_2, body_color_3, body_color_4, lid, magnet_cover, key]
 
 /* [Hidden] */
+block_check = false;
 cube_standalone = false;
+two_lids = false;
+assert(magnet_pocket < 4.5, "The animals are drawn for 3 x 2 mm magnets: bigger ones leave the walls too thin");
 sa = [for (b = animal_blocks) if (b[0] == block) b][0];
 assert(sa != undef, str("Unknown animal block: ", block));
 sq_ = S/16;
@@ -63,7 +68,7 @@ module magnets_cut() for (s = [0, 1]) mirror([s, 0, 0]) {
   translate([mag_xi, S/2 + mag_xi, mag_zb]) cube([magnet_pocket, magnet_pocket, magnet_pocket + eps]);                // joint, top corner
   if (legs_cut) {
     translate([mag_xi, leg_recess - 1, S - mag_zb - magnet_pocket]) cube([magnet_pocket, 1 + mag_zb + magnet_pocket, magnet_pocket]);     // above the leg, open below
-    translate([mag_xi - 1, leg_recess - 1, S - mag_zb - magnet_pocket - 1]) cube([magnet_pocket + 1, 1 + cover_t, magnet_pocket + 1]);    // seat for its cover
+    translate([S/2 - leg_w - recess_fit, leg_recess - 1, S - leg_w - recess_fit]) cube([mag_xo - (S/2 - leg_w - recess_fit), 1 + cover_t, S - mag_zb - (S - leg_w - recess_fit)]);    // seat for its cover
     translate([S/2 - leg_w - recess_fit, -1, S - leg_w - recess_fit]) cube([S, 1 + leg_recess, S]);                  // cutout for the leg
   }
 }
@@ -76,7 +81,8 @@ module whole() difference() {
 module zcut(a, b) intersection() { whole(); translate([-S, -1, a]) cube([2*S, 2*S, b - a]); }
 // ---- colors on the end: k = 1, 2, 3
 module inlaid(k) for (r = [0:15]) for (c = [0:15]) if (sa[5][r][c] == k) let(g = 0.02 - 0.005*k)
-  translate([-S/2 + c*sq_ - g, S - (r+1)*sq_ - g, S + sa[2][r][c]*relief_step - inlay + 0.002]) cube([sq_ + 2*g, sq_ + 2*g, inlay + 0.008]);
+  let(top = S + sa[2][r][c]*relief_step, low = zs + 0.2*floor((top - inlay - zs)/0.2 + 0.01) + 0.002)      // the hidden lower face is on a whole 0.2 mm layer
+  translate([-S/2 + c*sq_ - g, S - (r+1)*sq_ - g, low]) cube([sq_ + 2*g, sq_ + 2*g, top + 0.01 - low]);
 module cow_eyes() for (x = [-4, 2]) hb(x - 0.01, x + 2.01, 2.99, 5.01, cow_eye - inlay/sq_, cow_eye + 0.01);      // black floor of the eyes
 module color_zone(k) {
   if (sa[7] == 2 && k == 2) cow_eyes();
@@ -89,7 +95,7 @@ module body(k) {
   else difference() { intersection() { zcut(zs, 2*S); color_zone(k); } for (j = [k+1:1:nk-1]) { inlaid(j); if (sa[7] == 2 && j == 2) cow_eyes(); } }
 }
 module joint_plate() zcut(-1, zs);
-module magnet_cover() cube([magnet_pocket + 1 - 0.2, magnet_pocket + 1 - 0.2, cover_t]);
+module magnet_cover() cube([mag_xo - (S/2 - leg_w - recess_fit) - 0.2, leg_w + recess_fit - mag_zb - 0.2, cover_t]);
 module key() translate([-key_w/2 + 0.1, -key_w/2 + 0.1, 0]) cube([key_w - 0.2, key_w - 0.2, 2*key_d - 0.3]);
 
 if (part == "assembled") { for (k = [0:nk-1]) color(sa[1][k][1]) render() body(k); color(sa[1][0][1]) render() joint_plate(); }

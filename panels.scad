@@ -8,7 +8,8 @@
 //
 // Printing: everything lies flat on its face, no supports. That also makes the parts strong along their length.
 // The door prints in one go, already on its hinge: let it cool, then work the leaf loose gently.
-// Drop one magnet into each chamber at the back and glue a cap over it (part = cap, one per magnet).
+// Drop one magnet into each chamber at the back and glue a cap over it (part = cap, one per magnet). Use super glue on all four edges of
+// the cap and on the ledge it lies on: the glue is all that keeps the magnet in.
 // The fence corner is two pieces: glue the peg of corner_short into the slot in corner_long.
 // Recommended: 4 wall loops, 40 % gyroid infill or more, so the parts take a footstep better.
 //
@@ -40,7 +41,7 @@ $fn = 48; e = 0.01;
 panel_color = color_honey; pane_color = color_mint;
 W = cube_size;
 ew = 0.8;                                   // wall between a magnet and the neighbor (two lines of a 0.4 nozzle)
-cap_t = 0.8; cap_gap = 0.1; rest = 0.7;     // the cap lies on a small ledge on the two inner sides of its chamber
+cap_t = 1.2; cap_gap = 0.1; rest = 0.7;     // the cap lies on a small ledge on the two inner sides of its chamber
 T = ew + magnet_pocket + cap_t;             // thickness of every panel
 C = ew + magnet_pocket + rest + 0.8;        // size of the solid corner around a magnet
 jamb = 2.2;                                 // door and window sides between the corners
@@ -70,6 +71,7 @@ module barrel(y0, y1, r = hr) intersection() {
   box(-W, W, y0 - 1, y1 + 1, 0, T);
 }
 cone_h = 2.2; cone_r = 2.2;
+foot = 0.25;
 module cone(y, d, g = 0) translate([hx, y, hz]) rotate([d > 0 ? -90 : 90, 0, 0]) translate([0, 0, -e]) cylinder(r1 = cone_r + g, r2 = 0.5 + g, h = cone_h + g);
 module door_frame() difference() {
   union() {
@@ -88,6 +90,8 @@ module door_leaf() difference() {
     barrel(k0 + hinge_gap, k1 - hinge_gap);
     cone(k0 + hinge_gap, -1); cone(k1 - hinge_gap, 1);
   }
+  // a little more room beside the knuckles in the first layers, which spread on the bed
+  for (y = [k0 + hinge_gap, k1 - hinge_gap]) box(hx - hr - 1, lx0, y - foot, y + foot, -1, 0.4);
   // a carved rim, a diagonal brace, a six-sided window and a finger pull
   mx = (lx0 + lx1)/2; wy = ly1 - 6.5;
   for (z = [-1, leaf_t - line_depth]) translate([0, 0, z]) linear_extrude(1 + line_depth) difference() {

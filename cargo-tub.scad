@@ -107,10 +107,10 @@ clip_relief = 0.4;   // [0:0.1:1]
 // Show a scanned chassis (see-through) in the pocket, preview only; no scan is included, so put your own chassis_scan_view.stl beside this file
 show_chassis = false;
 /* [View] */
-// solid = printable tub with the scan pocket; fit = the tub cut in half at y 0 to inspect the fit (not for printing);
+// solid = the tub with the scan pocket, wheels down; print = the same, turned over with its rim on the bed; fit = the tub cut in half at y 0 to inspect the fit (not for printing);
 // shell = the hollow version on the
 // estimated chassis; scene = solid tub with a ghost chassis, cube and rails (picture only)
-part = "solid";      // [solid, fit, shell, scene]
+part = "solid";      // [solid, print, fit, shell, scene]
 // Colour of the tub in the scene picture
 scene_color = "#7a7a7a";
 // Show the position names on the model (preview only; never exported)
@@ -295,6 +295,7 @@ module tub(hollow = false) {
 }
 
 if (part == "solid") tub(false);
+if (part == "print") translate([0, 0, top_z]) rotate([180, 0, 0]) tub(false);
 if (part == "fit") difference() { tub(false); translate([-50, -50, -20]) cube([100, 50, 80]); }
 if ($preview && show_chassis && (part == "solid" || part == "fit")) translate([0, 0, scan_dz]) %import("chassis_scan_view.stl");
 if (part == "shell") tub(true);

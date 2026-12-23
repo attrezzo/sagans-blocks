@@ -94,6 +94,16 @@ trail_width = 2.0;
 trail_jog = 2.0; // [0:0.5:3.5]
 // The trail only shows on the top face: within this distance of the cube's edge it is one layer deep (mm)
 trail_edge_skin = 0.8;
+// The trail is flat against the build plate: no block texture inside it or within this distance around it (mm)
+trail_flat_margin = 0.3;
+// How thick the trail color stays under the trail (mm). The inside of the top is hollowed out over the trail down to this, so light gets through. 0 = no hollow, full thickness.
+trail_skin = 0.6; // [0:0.2:2.2]
+// Ribs across the hollow, like slicer infill, to keep the top strong: rib width (mm)
+trail_rib = 0.45; // [0:0.05:1.2]
+// Distance between ribs (mm)
+trail_rib_gap = 3.0; // [1:0.2:6]
+// Solid rim left around the hollow, inside the trail outline (mm)
+trail_rim = 0.25; // [0.05:0.05:0.6]
 // Red dust only: radius of the blob in the center (mm)
 trail_blob_radius = 2.6;
 // Red dust only: how far the trail wanders side to side (mm). It always meets the edge in the middle.
@@ -513,6 +523,9 @@ module lid_solid() {
 pixels = len(pattern(block)[6]);
 pxs = S / pixels;
 bd_color = pattern(block);
+// Stops on a misspelled block name. Files with blocks of their own set this to false.
+block_check = true;
+assert(!block_check || max([for (n = block_names) n == block ? 1 : 0]) == 1, str("There is no block called ", block, ". The names are in the menu of the block setting."));
 // color_detail = "carved": one filament. Squares of the main color that touch another color become a groove around it.
 function px_at(m, r, c, d) = r < 0 || c < 0 || r >= pixels || c >= pixels ? d : m[r][c];
 function join(v, i = 0) = i >= len(v) ? "" : str(v[i], join(v, i + 1));
@@ -765,6 +778,30 @@ module region_trace(depth) {
   translate([0, 0, S - min(depth, first_layer_height)]) linear_extrude(min(depth, first_layer_height) + 1) trace2d();
 }
 
+// The bed face stays flat (no texture) on the trail and a little around it, so the first layer of the
+// trail is solid red against the build plate.
+trace_color_on = red_dust_trail && !trace_as_relief;
+module trace_flat_zone() {
+  if (trace_color_on) translate([0, 0, S - 1]) linear_extrude(2) offset(delta = trail_flat_margin) trace2d();
+}
+// Hollow on the inside of the top over the trail: leaves trail_skin of red, with a grid of thin ribs
+// (like slicer infill). It opens into the box, so it prints without support. Stays clear of the walls,
+// the top connector and the corner magnet cups. Not used with two lids.
+trace_thin_on = trace_color_on && !two_lids && trail_skin > 0 && trail_skin < top_thickness - 0.19;
+module trace_thin2d() {
+  keep = corner_magnets && magnet_top_corners ? magnet_pocket + magnet_cup_wall + 0.6 : 0;
+  difference() {
+    intersection() { offset(delta = -trail_rim) trace2d(); square(ci - 1.2, center = true); }
+    if (trail_rib > 0) for (a = [45, -45]) rotate(a) for (i = [-ceil(S / trail_rib_gap) : ceil(S / trail_rib_gap)])
+      translate([i * trail_rib_gap - trail_rib / 2, -S]) square([trail_rib, 2 * S]);
+    if (on(side_1_top)) rotate(atan2(ax_top[1], ax_top[0])) offset(delta = 1.6) slot2d(conn_clearance);
+    if (keep > 0) for (sx = [-1, 1], sy = [-1, 1]) translate([sx * (ci / 2 - keep / 2), sy * (ci / 2 - keep / 2)]) square(keep + 0.02, center = true);
+  }
+}
+module trace_thin_cut() {
+  if (trace_thin_on) translate([0, 0, S - top_thickness - 1]) linear_extrude(top_thickness - trail_skin + 1) trace_thin2d();
+}
+
 // ---------------------------------------------------------------------------
 // Bodies
 // ---------------------------------------------------------------------------
@@ -777,7 +814,9 @@ module shell_textured() {
         if (trace_as_relief) trace_relief();
       }
       mag_flat_zones();
+      trace_flat_zone();
     }
+    trace_thin_cut();
   }
 }
 module lid_textured() { difference() { lid_solid(); difference() { if (texture_on) texture_cuts(for_lid = true); mag_flat_zones(lid = true); } } }
@@ -831,7 +870,7 @@ module mag2_lid_walls() for (c = mag_top2) mag_at(c) difference() {
   }
   translate([0, 0, -mag2_gap]) mag2_wedges(1);
 }
-mag_top_lid_pockets = [for (c = mag_corners) if (c[2] > 0 && two_lids && corner_magnets && magnet_top_corners && !mag_blocked_by(mag_mz(conn_faces[0]), [c[0], c[1], -1])) c];
+mag_top_lid_pockets = [for (c = mag_corners) if (c[2] > 0 && two_lids && corner_magnets && magnet_top_corners && !mag_blocked_by(mag_mz(conn_faces[4]), [c[0], c[1], -1])) c];
 mag_top_lid_plug_cuts = [for (c = mag_corners) if (c[2] > 0 && two_lids && corner_magnets && magnet_top_corners) c];
 module top_lid_solid() {
   r = lid_w/2;
@@ -853,14 +892,14 @@ module top_lid_solid() {
     }
     conn_slots();
     // room around the square lip of the top connector
-    if (on(side_1_top)) at_face(conn_faces[0])
+    if (on(side_1_top)) at_face(conn_faces[4])
       translate([-S, -conn_height/2 - lid_lip_relief, lid_thickness]) cube([2*S, conn_height + 2*lid_lip_relief, plug_height + bead_lead_h + 1]);
   }
 }
 module top_lid_textured() {
   difference() {
     top_lid_solid();
-    difference() { union() { if (texture_on) texture_cuts(); if (trace_as_relief) trace_relief(); } mag_flat_zones(); }
+    difference() { union() { if (texture_on) texture_cuts(); if (trace_as_relief) trace_relief(); } mag_flat_zones(); trace_flat_zone(); }
   }
 }
 // The top lid prints in the color of the top; the pattern on it and a trail add their own filaments.

@@ -15,7 +15,7 @@ Everything you need besides the printed parts. Plain cubes, grids, scenery and p
 | Z-scale track | [Amazon](https://www.amazon.com/dp/B006R0MEOW) | cargo tub, track ramp | |
 | Z-scale feeder cable | [Amazon](https://www.amazon.com/dp/B01NBCZS7X) | track | Brings power to the rails. |
 | Thin hook-up wire (red, black, blue) and solder | any | wired cubes, battery case | Connector pins in order: red + "On", black - GND, blue + Bypass. |
-| CA (super) glue | any | magnet caps, connectors, panels, clover block, scenery magnets | |
+| CA (super) glue | any | lids, magnet caps and covers, connectors, panels, clover block | |
 
 Shops change their listings, so check the size and type before you order.
 
@@ -28,16 +28,19 @@ Shops change their listings, so check the size and type before you order.
 | Cube with connectors | fewer: a corner beside a connector hole has no magnet, and all six holes leave none | one per top magnet | one connector half per hole |
 | Grid 3 x 3 | 40 | 20 | |
 | Grid 4 x 4 | 56 | 28 | |
-| Battery case | 37 | 18 | 1 battery pack, 1 toggle switch with nut, 1 female connector half |
+| Battery case | 18 | 18 | 1 battery pack, 1 toggle switch with nut, 1 female connector half |
 | Door, window or fence | 4 | 4 (the cap from `panels.scad`) | |
 | Fence corner | 6 | 6 (the cap from `panels.scad`) | |
 | Clover block | 8 | 0 | |
-| Each scenery piece | 4 | 0 | these magnets are glued in; all the others stay loose |
+| Each scenery piece | 4 | 0 | 1 glued `cover` |
 | Pig, sheep or cat | 8 | 0 | 2 printed keys; the lids close over the magnets |
 | Cow | 16 | 0 | 2 keys, 4 `magnet_cover` from `animals.scad`, 4 legs with a `magnet_cover` each from `horse.scad` |
 | Horse | 16 | 6 | 4 legs with a `magnet_cover` each |
-| Wolf or dog | 4 | 0 | 4 `cover` |
+| Wolf or dog | 4 | 0 | 2 glued `plate` |
 | Chicken, frog, lizard or axolotl | 0 | 0 | |
+
+All magnets stay loose in their chambers. **Glue every lid, cap and cover that closes a magnet chamber**, with a few drops of super glue: on a cube the
+snap lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids. The battery case lid stays unglued so the pack can come out, so that block has magnets at the top only (`magnet_bottom = false`).
 
 These counts are for 3 x 2 mm magnets. For cubes, grids and the battery case OpenSCAD prints the exact numbers for your settings in its console.
 

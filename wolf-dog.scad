@@ -2,7 +2,10 @@
 // Slimmer than a block and standing on four real legs. Both parts print standing on their feet without support: everything that
 // sticks out starts with a 45 degree slope. The dog's paws and collar fill whole layers, so only the faces mix colors.
 // The wolf has long thin legs, a thick mane, a wide head with small square ears and a straight tail.
-// The magnets sit side by side in the joint, closed by glued covers (part = cover, one per magnet). They do not follow the block grid.
+// The magnets sit side by side in the joint. They do not follow the block grid.
+// ASSEMBLY: each half gets a joint plate (part = plate, two per animal, printed as it comes out, flat side down). Drop one magnet into each
+// pocket, spread super glue on the whole back of the plate, press it on (its four low bars slide into the pockets) and let it dry.
+// The plate is all that keeps the magnets in, so glue it all the way around before a child gets the toy.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
 include <settings.scad>
@@ -10,8 +13,8 @@ include <settings.scad>
 /* [Wolf and dog] */
 // Which animal
 animal = "wolf"; // [wolf, dog]
-// What to render. front_color_N / rear_color_N = one filament's part of that half (load them together as one object); cover = closes a magnet pocket, four per animal.
-part = "assembled"; // [assembled, front_color_1, front_color_2, front_color_3, front_color_4, rear_color_1, rear_color_2, cover]
+// What to render. front_color_N / rear_color_N = one filament's part of that half (load them together as one object); plate = closes both magnet pockets of a half, glued on, two per animal.
+part = "assembled"; // [assembled, front_color_1, front_color_2, front_color_3, front_color_4, rear_color_1, rear_color_2, plate]
 
 /* [Hidden] */
 eps = 0.01;
@@ -33,15 +36,24 @@ module bump(x0, x1, y0, y1, z0, z1) translate([0, y1, 0]) rotate([90, 0, 0]) lin
   polygon([[x0, z0], [x1, z0 + x1 - x0], [x1, z1 - (x1 - x0)/2], [x0, z1]]);
 module notch(x, y, z, h = 1.8) both() b(x - 0.4, x + 5, y, y + 0.8, z, z + h);                               // carved fur on the sides
 
-// ---- magnets: pocket and seat for the cover
-cover_t = 0.6; cover_w = magnet_pocket + 0.3;
-mag_x = 0.5; mag_z = 9.8;
-assert(mag_x + magnet_pocket + 0.25 + 0.6 < waist + 0.01 && mag_z + magnet_pocket + 0.8 < back_z, "The magnet is too big for the wolf and the dog");
-mag_up = dog ? 0 : 2;             // the wolf's body is higher
-module magnet_cut() translate([0, 0, mag_up]) both() {
-  b(mag_x, mag_x + magnet_pocket, -1, cover_t + 0.1 + magnet_pocket, mag_z, mag_z + magnet_pocket);
-  b(mag_x - 0.25, mag_x + magnet_pocket + 0.25, -1, cover_t + 0.1, mag_z - 0.25, mag_z + magnet_pocket + 0.25);
+// ---- magnets: two pockets in each half, closed by one plate over the whole joint
+plate_t = 1.0; skin = magnet_wall;     // thickness of the plate, and what is left of it in front of a magnet
+mag_x = 0.6; mag_z = dog ? 9.6 : 11.8; // inner and lower edge of a pocket
+bar_t = 0.6; bar_l = 0.8; bar_up = 0.5; // bars on the plate that slide into the pockets and line it up
+assert(mag_x + magnet_pocket + 0.8 < waist + 0.01 && mag_z + magnet_pocket + bar_up + 0.8 < (dog ? 15.6 : 18.6) && magnet_pocket < 4.5, "The magnet is too big for the wolf and the dog: they are drawn for 3 x 2 mm magnets");
+module magnet_cut() both() {
+  b(mag_x, mag_x + magnet_pocket, -1, skin + magnet_pocket + 0.1, mag_z, mag_z + magnet_pocket);
+  b(mag_x, mag_x + magnet_pocket, -1, plate_t + bar_l + 0.2, mag_z, mag_z + magnet_pocket + bar_up);
 }
+// The plate is the first plate_t of a half, cut from the same outline (front and rear are alike there). Drawn standing, like the halves.
+module joint_plate() {
+  difference() {
+    side(-waist, waist, dog ? [[0, belly_z], [plate_t, belly_z - plate_t], [plate_t, back_z], [0, back_z]] : [[0, w_belly], [plate_t, w_belly - plate_t], [plate_t, w_back], [0, w_back]]);
+    both() b(mag_x + 0.1, mag_x + magnet_pocket - 0.1, skin, 5, mag_z + bar_t + 0.1, mag_z + magnet_pocket + bar_up - bar_t - 0.1);
+  }
+  both() for (z = [mag_z + 0.1, mag_z + magnet_pocket + bar_up - bar_t - 0.1]) b(mag_x + 0.1, mag_x + magnet_pocket - 0.1, plate_t - eps, plate_t + bar_l, z, z + bar_t);
+}
+module without_plate() difference() { children(); b(-30, 30, -10, plate_t, -1, 60); }
 module legs(paw0, paw1) both() {
   b(2.2, chest, leg_y0, leg_y1, 0, 9);
   difference() { b(1.9, chest + 0.3, paw0, paw1, 0, paw_z); for (x = [3.4, 5.1]) b(x, x + 0.5, paw1 > leg_y1 ? paw1 - 1 : paw0 - 1, paw1 > leg_y1 ? paw1 + 1 : paw0 + 0.9, -1, 9); }
@@ -136,11 +148,12 @@ module front_zone(k) {
 }
 nf = dog ? 4 : 3;
 nr = dog ? 2 : 1;
-module front(k) { if (k == 1) difference() { front_shape(); for (j = [2:nf]) front_zone(j); } else if (k <= nf) intersection() { front_shape(); front_zone(k); } }
-module rear(k) { if (k == 1) difference() { rear_shape(); paws(); } else intersection() { rear_shape(); paws(); } }
+module front(k) without_plate() { if (k == 1) difference() { front_shape(); for (j = [2:nf]) front_zone(j); } else if (k <= nf) intersection() { front_shape(); front_zone(k); } }
+module rear(k) without_plate() { if (k == 1) difference() { rear_shape(); paws(); } else intersection() { rear_shape(); paws(); } }
 if (part == "assembled") {
   for (k = [1:nf]) color(colors[k - 1]) render() front(k);
   for (k = [1:nr]) color(colors[k - 1]) render() mirror([0, 1, 0]) rear(k);
+  color(colors[0]) render() { joint_plate(); mirror([0, 1, 0]) joint_plate(); }
 }
 for (k = [1:4]) { if (part == str("front_color_", k)) front(k); if (part == str("rear_color_", k) && k <= nr) rear(k); }
-if (part == "cover") cube([cover_w, cover_w, cover_t]);
+if (part == "plate") rotate([90, 0, 0]) joint_plate();

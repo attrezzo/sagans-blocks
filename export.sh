@@ -2,8 +2,10 @@
 # Writes every printable part to stl/. Usage: bash export.sh   (set OPENSCAD to the program's path if it is not found)
 cd "$(dirname "$0")" || exit 1
 OPENSCAD=${OPENSCAD:-openscad}
-JOBS=${JOBS:-$(nproc)}            # how many parts to write at the same time
-out() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done; make_part "$@" & }
+"$OPENSCAD" --version >/dev/null 2>&1 || { echo "OpenSCAD not found. Set OPENSCAD to the program's path, for example: OPENSCAD=/path/to/openscad bash export.sh" >&2; exit 1; }
+"$OPENSCAD" --help 2>&1 | grep -q -- "--backend" || { echo "This OpenSCAD is too old: export.sh needs 2025 or newer" >&2; exit 1; }
+JOBS=${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}            # how many parts to write at the same time
+out() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n 2>/dev/null || wait; done; make_part "$@" & }
 make_part() { # folder/name file settings...
   local o="stl/$1.stl" f="$2"; shift 2; mkdir -p "$(dirname "$o")"
   local a=(); for d in "$@"; do a+=(-D "$d"); done
@@ -30,9 +32,10 @@ for p in shell_color_1 shell_color_2 lid; do
   out "grid-4x4/$p" grid.scad "part=\"$p\"" cubes_x=4 cubes_y=4
 done
 for p in shell_color_1 shell_color_2 lid base handle slider; do out "battery-case/$p" battery-case.scad "part=\"$p\""; done
-for p in lamp_color_1 lamp_color_2; do out "battery-case/lamp_instead_of_switch/$p" battery-case.scad 'power_top="lamp"' "part=\"$p\""; done
+for p in shell_color_1 shell_color_2 lamp_color_1 lamp_color_2; do out "battery-case/lamp_instead_of_switch/$p" battery-case.scad 'power_top="lamp"' "part=\"$p\""; done
 for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir lichen_stones flame_vent round_steps roof_lantern wall_ladder; do
   for k in 1 2 3 4; do out "scenery/${s}_color_$k" scenery.scad "piece=\"$s\"" "part=\"color_$k\""; done
+  out "scenery/${s}_cover" scenery.scad "piece=\"$s\"" 'part="cover"'
 done
 for p in frame pane; do out "panels/diamond_window_$p" panels.scad 'piece="diamond_window"' "part=\"$p\""; done
 out panels/swing_door panels.scad 'part="print"'
@@ -51,8 +54,9 @@ a small-parts/key animals.scad 'part="key"'
 a small-parts/cow_magnet_cover animals.scad 'part="magnet_cover"'
 for k in 1 2 3; do a "axolotl/axolotl_color_$k" axolotl.scad "part=\"color_$k\""; done
 for n in frog lizard chicken; do for k in 1 2 3 4; do a "$n/${n}_color_$k" small-animals.scad "animal=\"$n\"" "part=\"color_$k\""; done; done
-for n in wolf dog; do for p in front_color_1 front_color_2 front_color_3 front_color_4 rear_color_1 rear_color_2 cover; do a "$n/${n}_$p" wolf-dog.scad "animal=\"$n\"" "part=\"$p\""; done; done
-out cart/cargo-tub cargo-tub.scad
+for n in wolf dog; do for p in front_color_1 front_color_2 front_color_3 front_color_4 rear_color_1 rear_color_2 plate; do a "$n/${n}_$p" wolf-dog.scad "animal=\"$n\"" "part=\"$p\""; done; done
+out cart/cargo-tub cargo-tub.scad 'part="print"'
 out cart/track-ramp track-ramp.scad
 wait
-echo "$(find stl -name '*.stl' | wc -l) files in stl/"
+n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"
+[ "$n" -ge 208 ] || { echo "Some parts are missing: expected 208 files" >&2; exit 1; }

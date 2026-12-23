@@ -174,7 +174,7 @@ magnets = true;
 // Top corners (open cups, a cap is glued on)
 magnet_top = true;
 // Bottom corners (closed by the lid)
-magnet_bottom = true;
+magnet_bottom = false;   // off: the lid must open for the pack, so it cannot be glued to hold loose magnets
 
 /* [Colours] */
 // Slider color
@@ -187,6 +187,7 @@ show_names = false;
 /* [Hidden] */
 // Settings of the base block that this file fixes (everything else follows base-cube.scad):
 cube_standalone = false;
+two_lids = false;   // this block has one lid; the base cube option must not leak in
 corner_magnets = false;       // this file places the magnet pockets itself (see "Corner magnets" above)
 boss_w = 10;                  // switch boss: narrower than on a cube, to stay clear of the OUT connector
 magnet_texture = "keep";      // the pockets always keep magnet_wall under the deepest texture

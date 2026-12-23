@@ -13,12 +13,12 @@ include <base-cube.scad>
 /* [Scenery] */
 // Which piece to make
 piece = "cave_spires"; // [cave_spires, hanging_spires, frost_crystals, geode, snow_figure, snowy_fir, lichen_stones, flame_vent, round_steps, roof_lantern, wall_ladder, all]
-// "assembled" = all colors; color_N = one filament's body (load them together as one object)
-part = "assembled"; // [assembled, color_1, color_2, color_3, color_4]
-// Pockets for glued magnets under the base plate
+// "assembled" = all colors; color_N = one filament's body (load them together as one object); cover = closes the magnet chambers, one per piece
+part = "assembled"; // [assembled, color_1, color_2, color_3, color_4, cover]
+// Chambers for loose magnets in the base plate
 scenery_magnets = true;
-// Thickness of the base plate (mm); it must leave a floor over the magnet pockets
-plate_t = 3; // [2.8:0.2:5]
+// Thickness of the cover under the magnets (mm). It holds them in, so don't go below 0.8.
+cover_t = 1.0; // [0.8:0.2:1.4]
 
 /* [Hidden] */
 cube_standalone = false;
@@ -27,11 +27,19 @@ side_1_top = "none"; side_2_north = "none"; side_3_east = "none"; side_4_south =
 c_rock = "#6f6a86"; c_ice = color_ice; c_white = color_white; c_navy = color_navy; c_coral = color_coral;
 c_fir = "#2c8a86"; c_gem = color_mint; c_lichen = color_lime; c_flame = color_pink; c_yellow = color_signal;
 sc_xy = (mag_xi + mag_xo) / 2;                 // magnet centers, straight over the ones in the cube
-assert(plate_t >= magnet_thickness + 0.2 + 0.6, "plate too thin for the magnets: raise plate_t");
+plate_t = ceil((cover_t + magnet_pocket + 0.8) / 0.2 - 0.001) * 0.2;     // base plate with its cover: whole 0.2 mm layers
+rib = [16, 2.4, 1.2, 0.15];                    // rib on the cover that lines it up: length, width, height, gap around it
 
-module plate(r = 1.5) difference() {
-  hull() for (x = [-1, 1], y = [-1, 1]) translate([x*(S/2 - r), y*(S/2 - r), 0]) cylinder(r = r, h = plate_t, $fn = 24);
-  if (scenery_magnets) for (x = [-1, 1], y = [-1, 1]) translate([x*sc_xy, y*sc_xy, -1]) cylinder(d = magnet_diameter + 0.2, h = magnet_thickness + 1.2, $fn = 32);
+module slab(z0, z1, r = 1.5) hull() for (x = [-1, 1], y = [-1, 1]) translate([x*(S/2 - r), y*(S/2 - r), z0]) cylinder(r = r, h = z1 - z0, $fn = 24);
+// The magnets are loose, like the ones in the cubes, so they turn to grab the magnets below. The cover closes all four chambers.
+module plate() difference() {
+  slab(cover_t, plate_t);
+  if (scenery_magnets) for (x = [-1, 1], y = [-1, 1]) translate([x*sc_xy - magnet_pocket/2, y*sc_xy - magnet_pocket/2, cover_t - 1]) cube([magnet_pocket, magnet_pocket, magnet_pocket + 1]);
+  translate([-rib[0]/2 - rib[3], -rib[1]/2 - rib[3], cover_t - 1]) cube([rib[0] + 2*rib[3], rib[1] + 2*rib[3], rib[2] + 1.2]);
+}
+module cover(p) difference() {
+  union() { slab(0, cover_t); translate([-rib[0]/2, -rib[1]/2, cover_t - eps]) cube([rib[0], rib[1], rib[2] + eps]); }
+  if (p == "wall_ladder") ladder_gaps();
 }
 // Everything here is kept short, with tips about 5 mm wide, so it stands up better to being stepped on.
 // A spire: a five-sided cone in three steps with a blunt tip
@@ -87,7 +95,7 @@ module solid(p, k) {
   }
   else if (p == "snowy_fir") {
     // three eight-sided tiers; each skirt opens at 45 degrees or steeper, so nothing hangs in the air
-    if (k == 0) { plate(); translate([0, 0, plate_t - eps]) cylinder(r = 4, h = 2, $fn = 8);
+    if (k == 0) { plate(); translate([0, 0, plate_t - eps]) cylinder(r1 = 5.2, r2 = 6.7, h = 1.5 + 2*eps, $fn = 8);
       for (i = [0:2]) translate([0, 0, plate_t + 1.5 + i*4.6]) rotate(i*22.5) { r = 8.6 - i*1.6; r2 = max(2.8, r - 4.4); w = 1.9; cylinder(r1 = r - w, r2 = r, h = w + eps, $fn = 8); translate([0, 0, w]) cylinder(r1 = r, r2 = r2, h = 5, $fn = 8); } }
     else for (i = [0:2]) translate([0, 0, plate_t + 1.5 + i*4.6]) rotate(i*22.5) { r = 8.6 - i*1.6; r2 = max(2.8, r - 4.4); q = i == 2 ? 2 : 1.2; translate([0, 0, 1.9 + q]) cylinder(r1 = r + (r2 - r)*q/5 + eps, r2 = r2 + eps, h = 5 - q, $fn = 8); }
   }
@@ -111,18 +119,19 @@ module solid(p, k) {
     if (k == 0) { plate(); difference() { translate([0, 0, plate_t - eps]) cylinder(r1 = 8.6, r2 = 6, h = 5, $fn = 8); translate([0, 0, plate_t + 1]) cylinder(r1 = 3.2, r2 = 5, h = 5, $fn = 8); } }
     // twisted flame tongues
     if (k == 1) translate([0, 0, plate_t + 1 - eps]) linear_extrude(height = 9, twist = 70, scale = 0.62, slices = 40) flame2d(4.4);
-    if (k == 2) translate([0, 0, plate_t + 1 - eps]) linear_extrude(height = 12, twist = 95, scale = 0.85, slices = 40) flame2d(2.7);
+    if (k == 2) translate([0, 0, plate_t + 1 - eps]) linear_extrude(height = 12, twist = 95, scale = 0.85, slices = 40) flame2d(3.6);
   }
 }
 // Steps, one cube high: curved treads around the middle of the back edge
 module round_steps() { plate(); translate([0, 0, plate_t - eps]) intersection() {
   linear_extrude(S) offset(r = 1.5, $fn = 24) square(S - 3, center = true);   // same outline as the plate
-  translate([0, S/2, 0]) for (q = [[40, 5], [16, 10], [11.5, 15], [7, 20]]) cylinder(r = q[0], h = q[1] - plate_t + eps, $fn = 96);
+  translate([0, S/2, 0]) for (q = [[16, 10.8], [11.5, 15.4], [7, 20]]) cylinder(r = q[0], h = q[1] - plate_t + eps, $fn = 96);
 } }
 // Ladder: prints on its back and holds onto the side of a cube. The end gaps are half gaps, so ladders stack.
+module ladder_gaps() for (i = [-1.5:1:1.5]) translate([-3.6, i*S/3 - 1.9, -1]) cube([7.2, 3.8, plate_t + 2]);
 module wall_ladder() {
-  gap = 6.8 / 2 + 0.4; pitch = S / 3;
-  difference() { plate(); for (i = [-1.5:1:1.5]) translate([-4.4, i*pitch - gap/2, -1]) cube([8.8, gap, plate_t + 2]); }
+  pitch = S / 3;
+  difference() { plate(); ladder_gaps(); }
   difference() { union() {
     for (x = [-6.6, 6.6]) translate([x, 0, plate_t - eps]) rotate([90, 0, 0]) cylinder(r = 1.8, h = S, center = true, $fn = 32);
     for (y = [-pitch, 0, pitch]) translate([0, y, plate_t - eps]) rotate([0, 90, 0]) cylinder(r = 1.2, h = 13.2, center = true, $fn = 24);
@@ -132,9 +141,11 @@ module sphere_at(z, r) translate([0, 0, z]) sphere(r = r, $fn = 40);
 module flame2d(r) for (a = [0, 120, 240]) rotate(a) hull() { circle(r = r*0.55, $fn = 24); translate([r*0.72, 0]) circle(r = r*0.28, $fn = 16); }
 // Filament k of a piece: later filaments win where two overlap
 module body(p, k) difference() { solid(p, k); for (j = [k+1:1:len(colors(p))-1]) solid(p, j); }
-module show(p) for (k = [0:len(colors(p))-1]) color(colors(p)[k]) render(convexity = 6) body(p, k);
+module show(p) { color(colors(p)[0]) render() cover(p); show_top(p); }
+module show_top(p) for (k = [0:len(colors(p))-1]) color(colors(p)[k]) render(convexity = 6) body(p, k);
 
 all_pieces = ["cave_spires", "hanging_spires", "frost_crystals", "geode", "snow_figure", "snowy_fir", "lichen_stones", "flame_vent", "round_steps", "roof_lantern", "wall_ladder"];
 if (piece == "all") for (i = [0:len(all_pieces)-1]) translate([(i % 4)*28, -floor(i/4)*32, 0]) show(all_pieces[i]);
 else if (part == "assembled") show(piece);
-else for (k = [1:4]) if (part == str("color_", k) && k <= len(colors(piece))) body(piece, k - 1);
+else if (part == "cover") cover(piece);
+else for (k = [1:4]) if (part == str("color_", k) && k <= len(colors(piece))) translate([0, 0, -cover_t]) body(piece, k - 1);     // stands on the bed

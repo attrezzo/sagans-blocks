@@ -17,6 +17,9 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 `base-cube.scad` opens with a connector hole in every side. For a plain cube like these, also set `side_1_top`, `side_2_north`, `side_3_east`,
 `side_4_south`, `side_5_west` and `lid_connector` to `none`. A plain cube needs four magnet caps.
 
+**Glue the lid.** Drop the bottom magnets in, snap the lid on and glue it shut with a few drops of super glue. The lid is all that keeps the bottom magnets in.
+With `two_lids`, glue both lids. This goes for the grids too. Only the battery case keeps an unglued lid, so the pack can come out: check that its lid sits tight.
+
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
 | <img src="pictures/each/shoreline.png" width="170" alt="shoreline"> | **shoreline** | `base-cube.scad` | `block = "shoreline"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
@@ -69,28 +72,29 @@ A block without a third color has no `shell_color_3` or `top_lid_color_3`.
 
 ## Scenery
 
-Each piece takes four glued magnets.
+Each piece stands on a plate with four loose magnets. Turn the piece over, drop one magnet into each chamber, then glue the `cover` on with a few drops of super glue.
+The wall ladder needs its own cover (pick it, then export `cover`).
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/s_cave_spires.png" width="170" alt="cave_spires"> | **cave_spires** | `scenery.scad` | `piece = "cave_spires"` | `color_1` |
-| <img src="pictures/each/s_hanging_spires.png" width="170" alt="hanging_spires"> | **hanging_spires** | `scenery.scad` | `piece = "hanging_spires"` | `color_1`. Shown as printed; it hangs upside down in use. |
-| <img src="pictures/each/s_frost_crystals.png" width="170" alt="frost_crystals"> | **frost_crystals** | `scenery.scad` | `piece = "frost_crystals"` | `color_1`, `color_2` |
-| <img src="pictures/each/s_geode.png" width="170" alt="geode"> | **geode** | `scenery.scad` | `piece = "geode"` | `color_1`, `color_2` |
-| <img src="pictures/each/s_snow_figure.png" width="170" alt="snow_figure"> | **snow_figure** | `scenery.scad` | `piece = "snow_figure"` | `color_1`, `color_2`, `color_3` |
-| <img src="pictures/each/s_snowy_fir.png" width="170" alt="snowy_fir"> | **snowy_fir** | `scenery.scad` | `piece = "snowy_fir"` | `color_1`, `color_2` |
-| <img src="pictures/each/s_lichen_stones.png" width="170" alt="lichen_stones"> | **lichen_stones** | `scenery.scad` | `piece = "lichen_stones"` | `color_1`, `color_2` |
-| <img src="pictures/each/s_flame_vent.png" width="170" alt="flame_vent"> | **flame_vent** | `scenery.scad` | `piece = "flame_vent"` | `color_1`, `color_2`, `color_3` |
-| <img src="pictures/each/s_round_steps.png" width="170" alt="round_steps"> | **round_steps** | `scenery.scad` | `piece = "round_steps"` | `color_1` |
-| <img src="pictures/each/s_roof_lantern.png" width="170" alt="roof_lantern"> | **roof_lantern** | `scenery.scad` | `piece = "roof_lantern"` | `color_1`, `color_2` |
-| <img src="pictures/each/s_wall_ladder.png" width="170" alt="wall_ladder"> | **wall_ladder** | `scenery.scad` | `piece = "wall_ladder"` | `color_1`. Shown as printed; it goes upright on the side of a cube. |
+| <img src="pictures/each/s_cave_spires.png" width="170" alt="cave_spires"> | **cave_spires** | `scenery.scad` | `piece = "cave_spires"` | `color_1`, `cover` |
+| <img src="pictures/each/s_hanging_spires.png" width="170" alt="hanging_spires"> | **hanging_spires** | `scenery.scad` | `piece = "hanging_spires"` | `color_1`, `cover`. Shown as printed; it hangs upside down in use. |
+| <img src="pictures/each/s_frost_crystals.png" width="170" alt="frost_crystals"> | **frost_crystals** | `scenery.scad` | `piece = "frost_crystals"` | `color_1`, `color_2`, `cover` |
+| <img src="pictures/each/s_geode.png" width="170" alt="geode"> | **geode** | `scenery.scad` | `piece = "geode"` | `color_1`, `color_2`, `cover` |
+| <img src="pictures/each/s_snow_figure.png" width="170" alt="snow_figure"> | **snow_figure** | `scenery.scad` | `piece = "snow_figure"` | `color_1`, `color_2`, `color_3`, `cover` |
+| <img src="pictures/each/s_snowy_fir.png" width="170" alt="snowy_fir"> | **snowy_fir** | `scenery.scad` | `piece = "snowy_fir"` | `color_1`, `color_2`, `cover` |
+| <img src="pictures/each/s_lichen_stones.png" width="170" alt="lichen_stones"> | **lichen_stones** | `scenery.scad` | `piece = "lichen_stones"` | `color_1`, `color_2`, `cover` |
+| <img src="pictures/each/s_flame_vent.png" width="170" alt="flame_vent"> | **flame_vent** | `scenery.scad` | `piece = "flame_vent"` | `color_1`, `color_2`, `color_3`, `cover` |
+| <img src="pictures/each/s_round_steps.png" width="170" alt="round_steps"> | **round_steps** | `scenery.scad` | `piece = "round_steps"` | `color_1`, `cover` |
+| <img src="pictures/each/s_roof_lantern.png" width="170" alt="roof_lantern"> | **roof_lantern** | `scenery.scad` | `piece = "roof_lantern"` | `color_1`, `color_2`, `cover` |
+| <img src="pictures/each/s_wall_ladder.png" width="170" alt="wall_ladder"> | **wall_ladder** | `scenery.scad` | `piece = "wall_ladder"` | `color_1`, `cover`. Shown as printed; it goes upright on the side of a cube. |
 
 ## Door, window and fences
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
 | <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps) |
-| <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `frame`, `pane`, `cap` (4 caps) |
+| <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `frame`, `pane`, `cap` (4 caps). Load frame and pane together as one object. |
 | <img src="pictures/each/p_cross_fence.png" width="170" alt="cross_fence"> | **cross_fence** | `panels.scad` | `piece = "cross_fence"` | `print`, `cap` (4 caps) |
 | <img src="pictures/each/p_cross_corner.png" width="170" alt="cross_corner"> | **cross_corner** | `panels.scad` | `piece = "cross_corner"` | `corner_long`, `corner_short`, `cap` (6 caps) |
 
@@ -98,6 +102,7 @@ Each piece takes four glued magnets.
 
 Pig, sheep, cat, cow and horse are two blocks long. Their front and rear hold together with magnets, and so do the legs of the cow and the horse.
 Wolf and dog are a front and a rear half with two magnets each. Frog, lizard, chicken and axolotl print in one piece and have no magnets.
+Glue the lid at each joint shut once the magnets are in, and glue every magnet cover and joint plate. They are all that holds the magnets.
 
 **These are not for children under three.** Frog, lizard, axolotl, chicken and the loose legs are small enough to swallow or choke on, and the other animals hold magnets, which are dangerous if swallowed.
 
@@ -110,8 +115,8 @@ Print them with supports off. Use a brim for the wolf, the dog, the chicken and 
 | <img src="pictures/each/a_cat.png" width="170" alt="cat"> | **cat** | `animals.scad` | `block = "cat_front"`<br>`block = "cat_rear"` | `body_color_1`, `body_color_2`, `body_color_3`, `body_color_4`, `lid`, `key`. Export the colors and the lid once for each `block`. Two keys, 8 magnets. |
 | <img src="pictures/each/a_cow.png" width="170" alt="cow"> | **cow** | `animals.scad` | `block = "cow_front"`<br>`block = "cow_rear"` | `body_color_1`, `body_color_2`, `body_color_3`, `lid`, `key`, `magnet_cover`. Export the colors and the lid once for each `block`. Two keys, four covers. The four legs are the parts `leg_color_1`, `leg_color_2` and `magnet_cover` of `horse.scad`. 16 magnets. |
 | <img src="pictures/each/a_horse.png" width="170" alt="horse"> | **horse** | `horse.scad` | `block = "horse_front"`<br>`block = "horse_rear"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`, `leg_color_1`, `leg_color_2`, `magnet_cover`. Export the shell and the lid once for each `block`. Six caps, four legs, four covers. 16 magnets. |
-| <img src="pictures/each/a_wolf.png" width="170" alt="wolf"> | **wolf** | `wolf-dog.scad` | `animal = "wolf"` | `front_color_1`, `front_color_2`, `front_color_3`, `rear_color_1`, `cover` (4 covers, 4 magnets) |
-| <img src="pictures/each/a_dog.png" width="170" alt="dog"> | **dog** | `wolf-dog.scad` | `animal = "dog"` | `front_color_1`, `front_color_2`, `front_color_3`, `front_color_4`, `rear_color_1`, `rear_color_2`, `cover` (4 covers, 4 magnets) |
+| <img src="pictures/each/a_wolf.png" width="170" alt="wolf"> | **wolf** | `wolf-dog.scad` | `animal = "wolf"` | `front_color_1`, `front_color_2`, `front_color_3`, `rear_color_1`, `plate`. Two plates and four magnets for each animal: each half gets two magnets and one plate, glued on all the way around. |
+| <img src="pictures/each/a_dog.png" width="170" alt="dog"> | **dog** | `wolf-dog.scad` | `animal = "dog"` | `front_color_1`, `front_color_2`, `front_color_3`, `front_color_4`, `rear_color_1`, `rear_color_2`, `plate`. Two plates and four magnets for each animal: each half gets two magnets and one plate, glued on all the way around. |
 | <img src="pictures/each/a_chicken.png" width="170" alt="chicken"> | **chicken** | `small-animals.scad` | `animal = "chicken"` | `color_1`, `color_2`, `color_3`, `color_4`. No magnets. About the size of one cube. |
 | <img src="pictures/each/a_frog.png" width="170" alt="frog"> | **frog** | `small-animals.scad` | `animal = "frog"` | `color_1`, `color_2`. No magnets. Small enough to swallow. |
 | <img src="pictures/each/a_lizard.png" width="170" alt="lizard"> | **lizard** | `small-animals.scad` | `animal = "lizard"` | `color_1`, `color_2`. No magnets. Small enough to swallow. |
@@ -121,5 +126,5 @@ Print them with supports off. Use a brim for the wolf, the dog, the chicken and 
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/cargo-tub.png" width="170" alt="cargo tub"> | **cargo tub** | `cargo-tub.scad` | nothing to pick | `solid` (the default; the picture shows `scene`, with rails and a cube) |
+| <img src="pictures/each/cargo-tub.png" width="170" alt="cargo tub"> | **cargo tub** | `cargo-tub.scad` | nothing to pick | `print` (rim on the bed; the picture shows `scene`, with rails and a cube) |
 | <img src="pictures/each/track-ramp.png" width="170" alt="track ramp"> | **track ramp** | `track-ramp.scad` | nothing to pick | the file as it opens |

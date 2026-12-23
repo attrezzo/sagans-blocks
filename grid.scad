@@ -54,6 +54,7 @@ lid_connector = "none"; // [none, male, female]
 /* [Hidden] */
 // Settings of the base block that this file fixes (everything else follows base-cube.scad):
 cube_standalone = false;
+two_lids = false;   // this block has one lid; the base cube option must not leak in
 corner_magnets = false;       // the grid places the magnet pockets itself
 magnet_texture = "keep";      // the pockets always keep magnet_wall under the deepest texture
 

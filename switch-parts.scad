@@ -68,10 +68,11 @@ switch_stl_offset = [0, 0, 0];
 switch_stl_scale = 1.02; // [1:0.005:1.1]
 
 /* [Hidden] */
+include <settings.scad>
 panel_t = top_thickness + boss_h;
-shoulder_z = S - panel_t;                    // top of the switch body
+shoulder_z = cube_size - panel_t;                    // top of the switch body
 bush_top_z = shoulder_z + bushing_len;       // top of the bushing
-base_h = bush_top_z - S - base_top_gap;      // the base stands on the block top
+base_h = bush_top_z - cube_size - base_top_gap;      // the base stands on the block top
 pivot_z = bush_top_z;                        // lever pivot taken at the bushing top
 handle_z0 = pivot_z + lever_len - handle_hole_depth;   // handle bottom, measured along the lever
 nut_ac = nut_af / cos(30);
@@ -118,7 +119,7 @@ module base_part() {
     cylinder(d1 = base_x, d2 = base_x - 1.5, h = base_h, $fn = 96);
     translate([0, 0, -1]) cylinder(d = bushing_hole_d, h = base_h + 2);
     translate([0, 0, -eps]) cylinder(d = nut_ac + 2*nut_clear/cos(30), h = nut_h + 0.3, $fn = 6);
-    if (switch_stl != "") translate([0, 0, -S]) at_switch() switch_model(0);
+    if (switch_stl != "") translate([0, 0, -cube_size]) at_switch() switch_model(0);
   }
 }
 

@@ -4,12 +4,13 @@
 // It has no hollow box, snap lid or magnet caps. Three pieces are glued into a sandwich:
 //   face   (print TWO)  outside face on the bed, magnet chambers open upward, a cross-shaped rib on top
 //   middle (print ONE)  closes the chambers of both faces; the ribs fit its two cross slots
-// Drop one magnet into each of the eight chambers, then glue the faces on with CA glue. No supports anywhere.
+// Drop one magnet into each of the eight chambers, then glue the faces on with super glue all over. No supports anywhere.
+// The glue is all that keeps the magnets in, so don't leave it out.
 //
 // RECOMMENDED SLICER SETTINGS (0.4 mm nozzle, 0.2 mm layers), for this block only:
-//   Sparse infill pattern: Gyroid        Sparse infill density: 15 %
-//   Wall loops: 3                        Top and bottom shell layers: 4 each
-//   Lighter: 10 % (reaches further, weaker underfoot).  Stronger: 25 % and 4 wall loops (heavier).
+//   Sparse infill pattern: Gyroid        Sparse infill density: 10 %
+//   Wall loops: 2                        Top and bottom shell layers: 2 each
+//   That comes to about 3.7 g, against 5.3 g for the normal cube. Stronger: 15 % and 3 wall loops (about 5 g, so it reaches less far).
 //   Avoid Lightning infill: it only holds up the top skin and leaves the block empty underneath.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
@@ -31,6 +32,7 @@ clover_depth_flat = 0.6; // [0.2:0.2:1.0]
 texture_deep = 0.2;
 texture_shallow = 0.2;
 side_1_top = "none"; side_2_north = "none"; side_3_east = "none"; side_4_south = "none"; side_5_west = "none"; lid_connector = "none";
+two_lids = false;
 corner_magnets = false;      // this block places its own chambers
 cube_standalone = false;
 
@@ -54,7 +56,14 @@ module hollows() {
 }
 module outside() difference() {
   translate([-S/2, -S/2, 0]) cube(S);
-  if (texture_on) texture_cuts();
+  if (texture_on) {
+    side_texture_cuts();
+    // top and bottom: both print on the bed, so the texture stays away from the edge there
+    for (z = [-1, S - texture_shallow]) translate([0, 0, z]) linear_extrude(1 + texture_shallow) intersection() {
+      square(S - 2*max(bed_rim, texture_deep + bed_rim), center = true);
+      union() for (lv = ["#", "-"]) map2d(face_tex(z < 0 ? "bottom" : "top"), lv, z < 0);
+    }
+  }
   if (clover_hollows) hollows();
 }
 module rib(g) for (a = [0, 90]) rotate(a) square([rib_l + 2*g, rib_w + 2*g], center = true);
