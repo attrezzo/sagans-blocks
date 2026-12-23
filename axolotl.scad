@@ -23,16 +23,16 @@ module shape() difference() {
   union() {
     b(-4.5, 4.5, 0, 5, 0, head_z);                           // head
     b(-2.5, 2.5, 5 - eps, 11.2, 0, 3);                       // body
-    b(-1.4, 1.4, 11.2 - eps, 13.6, 0, 3);                    // tail root
-    b(-0.9, 0.9, 9, 11, 3 - eps, 4); b(-0.9, 0.9, 11 - eps, 16, 0, 5.4); b(-0.9, 0.9, 16 - eps, 17, 0, 4);      // tail fin
+    b(-1.9, 1.9, 11.2 - eps, 13.6, 0, 3);                    // tail root
+    b(-1.3, 1.3, 9, 11, 3 - eps, 4); b(-1.3, 1.3, 11 - eps, 16, 0, 5.4); b(-1.3, 1.3, 16 - eps, 17, 0, 4);      // tail fin
     both() {
-      b(4.5 - eps, 7.4, 3.2, 5, 0, 3);                       // gills: a low web with three upright fingers
-      b(6, 7.4, 3.2, 5, 0, 5); b(3.8, 5.2, 3.2, 5, 0, 6); b(1.6, 3, 3.2, 5, head_z - eps, 6.8);
-      b(2.5 - eps, 4.6, 5.8, 7.4, 0, 1.2); b(2.5 - eps, 4.6, 9.2, 10.8, 0, 1.2);                                 // legs
+      b(4.5 - eps, 8.1, 2.2, 5.2, 0, 3);                     // gills: a low web with three upright fingers
+      b(6.1, 8.1, 2.2, 5.2, 0, 5); b(3.6, 5.6, 2.2, 5.2, 0, 5.8); b(1.1, 3.1, 2.2, 5.2, 0, 6.4);
+      b(2.5 - eps, 4.6, 5.6, 7.6, 0, 2); b(2.5 - eps, 4.6, 9.4, 11.4, 0, 2);                                 // legs
     }
   }
   b(-2, 2, -1, 0.5, 1.4, 2);                                 // mouth
-  both() { for (y = [7.8, 8.8]) b(2.1, 3, y, y + 0.5, 1.4, 4); b(0.6, 1, 12.2, 12.8, 3.2, 6); b(0.6, 1, 14, 14.6, 1, 6); }   // carved lines on body and fin
+  both() { for (y = [7.8, 8.8]) b(2.1, 3, y, y + 0.5, 1.4, 4); b(1, 2, 12.2, 12.8, 3.2, 6); b(1, 2, 14, 14.6, 1, 6); }   // carved lines on body and fin
 }
 module eyes() both() b(3.1, 5, -1, 1.4, head_z - 0.8, head_z + 0.001);
 module region(k) {

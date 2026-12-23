@@ -52,8 +52,8 @@ module lizard() difference() {
     b(-1.6, 1.6, 11.8 - eps, 14, 0, lizard_top); b(-0.4, 2.4, 13.6, 16, 0, lizard_top); b(1, 3.4, 15.6, 18.2, 0, 2.4);        // tail, bending away
     both() {
       b(1.2, 2.6, 1.6, 3.2, 0, 4);                           // eyes
-      b(2.4, 5.6, 6, 7.4, 0, 1.4); b(4.4, 6.2, 4.6, 7.4, 0, 1);              // front leg and foot
-      b(2.4, 5.6, 9.8, 11.4, 0, 1.4); b(4.4, 6.2, 9.8, 12.8, 0, 1);          // hind leg and foot
+      b(2.4, 5.6, 5.6, 7.8, 0, 2); b(4.4, 6.2, 4.6, 7.8, 0, 1.2);             // front leg and foot
+      b(2.4, 5.6, 9.4, 11.6, 0, 2); b(4.4, 6.2, 9.4, 12.8, 0, 1.2);         // hind leg and foot
     }
     for (y = [5.8, 7.8, 9.8]) b(-0.7, 0.7, y, y + 1.2, lizard_top - eps, 4);  // crest
     b(-0.7, 0.7, 12, 13.2, lizard_top - eps, 3.8); b(0.3, 1.7, 14.2, 15.4, lizard_top - eps, 3.6);

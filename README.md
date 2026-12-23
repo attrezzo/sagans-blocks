@@ -6,7 +6,7 @@ The blocks are inspired by Minecraft. The patterns are our own, not exact copies
 
 *NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.*
 
-Printable 20 mm snap-lid cubes that stick together with magnets, plus animals, scenery, a battery-powered switch block, and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
+Printable 20 mm snap-lid cubes that stick together with magnets, plus animals, scenery, a battery-powered switch block, and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL and 3MF files are in [`stl/`](stl).
 
 **[See every piece](BLOCKS.md)**, with a picture, its name in the menus, the file to open and the parts to export.
 
@@ -34,7 +34,7 @@ Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIS
 ## Print your first cube
 
 1. Pick a block in `stl/blocks/`, for example `shoreline`.
-2. Load all of its `color_N` files into the slicer together, as one object with several parts, and give each part a filament.
+2. For a block with several colors, open its `.3mf` in Bambu Studio or OrcaSlicer and set each filament number to your color (`color_1` is filament 1). In another slicer, load all of its `color_N` STL files together, as one object with several parts, and give each part a filament.
 3. Print the `lid` separately in one color. Print one `magnet_cap` for each top corner that gets a magnet.
 4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
 5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on and glue it shut with a few drops of super glue. If the cube has connectors, wire and test them first. **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
@@ -73,7 +73,7 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 
 To use a different magnet, set `magnet_diameter` and `magnet_thickness` in `settings.scad`. To print every block in one filament, set `color_detail` to `"carved"`, which turns the color patterns into grooves.
 
-To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's path if it is not found.
+To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Python 3. Set `OPENSCAD` to the program's path if it is not found.
 
 ![Animals](pictures/animals.png)
 

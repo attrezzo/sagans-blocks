@@ -92,7 +92,7 @@ module dog_rear() difference() {
     side(-waist, waist, concat(belly, [[leg_y1, belly_z - leg_y0], [leg_y1, 6], [12.6, 7.6], [12.6, back_z - 0.8], [11.8, back_z], [0, back_z]]));
     both() side(waist - eps, chest, [[4, 5.6], [leg_y0, 3.6], [leg_y1, 3.6], [leg_y1, 6], [12, 7], [12, 13], [10.8, 14.2], [6, 14.2], [4, 12.2]]);         // thighs
     legs(4.8, leg_y1);
-    if (dog) side(-1.4, 1.4, [[12, 10], [15.2, 13.2], [15.2, 20], [12.7, 20], [12.7, back_z - 0.8], [12, back_z - 0.8]]);            // tail up
+    if (dog) side(-2.1, 2.1, [[12, 9], [16, 13], [16, 19.6], [12.1, 19.6], [12.1, back_z - 0.8], [12, back_z - 0.8]]);            // tail up
     else { side(-1.8, 1.8, [[11.8, 6.8], [15.8, 10.8], [16.2, 14.4], [15, 15.4], [12, 15.4]]); }                      // bushy tail, hanging
   }
   magnet_cut();
@@ -112,16 +112,16 @@ module w_legs() both() { b(1.8, 5.8, w_leg[0], w_leg[1], 0, 11); b(1.6, 6, w_leg
 module wolf_front() difference() {
   union() {
     side(-waist, waist, [[0, w_belly], [w_leg[0], w_belly - w_leg[0]], [w_leg[1], w_belly - w_leg[0]], [w_leg[1], 7.5], [12.6, 10.1], [12.6, w_back], [0, w_back]]);
-    both() intersection() { bump(waist - eps, 7.4, 1.6, 12.6, 8.2, 22.2); side(0, 20, [[1.6, 9.2], [w_leg[0], 4.8], [12.6, 10.1], [12.6, 40], [1.6, 40]]); }        // mane
+    both() intersection() { bump(waist - eps, 7.4, 1.6, 12.6, 8.2, 22.2); side(0, 20, [[1.6, 9.2], [w_leg[0], 4.8], [12.6, 10.1], [12.6, 21.8], [1.6, 21.8]]); }        // mane, its upper edge cut flat
     b(-waist, waist, 1.6, 12.6, w_back - eps, 21.4);
     w_legs();
     side(-5.2, 5.2, [[9.6, 12], [12.6, 12], [w_face, 12 + w_face - 12.6], [w_face, w_top], [9.6, w_top]]);                   // head
     side(-2.6, 2.6, [[12.6, 12], [w_nose, 12 + w_nose - 12.6], [w_nose, w_snout], [12.6, w_snout]]);                      // snout
-    both() b(2.4, 5.2, 11, 13.2, w_top - eps, w_top + 2.8);                                                              // ears
+    both() b(1.7, 5.2, 10.2, 13.6, w_top - eps, w_top + 2.8);                                                              // ears
   }
   magnet_cut();
   b(-3, 3, w_nose - 0.5, 30, 19.4, 19.8);                      // mouth
-  both() { b(3.2, 4.4, 12.7, 14, w_top + 0.6, w_top + 2.2); }  // inside of the ears
+  both() { b(2.7, 4.2, 13.2, 14.4, w_top + 0.6, w_top + 2.2); }  // inside of the ears
   for (q = [[2.6, 13], [4.4, 16.4], [5.8, 11.6], [7.4, 14.6], [9.2, 17.6], [10.6, 12.8]]) notch(7.4, q[0], q[1], 2.2);   // mane
   for (q = [[-4.6, 3], [-1.4, 4.6], [2.2, 2.8], [4, 5.6], [-3.6, 6.4]]) b(q[0], q[0] + 0.9, q[1], q[1] + 2, 20.9, 23);
 }
@@ -129,7 +129,7 @@ module wolf_rear() difference() {
   union() {
     side(-waist, waist, [[0, w_belly], [w_leg[0], w_belly - w_leg[0]], [w_leg[1], w_belly - w_leg[0]], [w_leg[1], 8], [12, 10], [12, w_back], [0, w_back]]);
     w_legs();
-    side(-1.6, 1.6, [[11.5, 12.8], [18.6, 19.9], [18.6, 21.2], [17, 21.2], [11.5, 16.4]]);              // tail, straight and raised
+    side(-2.3, 2.3, [[11.5, 11.2], [18.8, 18.5], [18.8, 21.4], [16, 21.4], [11.5, 16.9]]);              // tail, straight and raised
   }
   magnet_cut();
   for (q = [[5.5, 14.6], [7, 12], [8.6, 15.4], [10.2, 12.6]]) notch(waist, q[0], q[1], 2);

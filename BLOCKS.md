@@ -8,7 +8,7 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 2. Show the Customizer panel: in the Window menu, make sure Customizer is not hidden.
 3. Set what the "Pick" column says. The panel shows spaces instead of underscores: `red_dust_trail` is listed as "red dust trail".
 4. Set `part` to the first name in the "Export" column, press F6 to render, then F7 to save the STL. Repeat for each name in the column.
-5. In the slicer, load all `color` files of one piece together as one object with several parts, and give each its own filament. Print the other parts separately. Don't use the colored 3MF that OpenSCAD can export: it only stores colors on the surface, so the slicer guesses how deep they go and gets the layers above the first one wrong.
+5. In the slicer, open the piece's `.3mf` from `stl/` (`export.sh` makes it): every color is its own body with its own filament number, `color_1` = filament 1. Or load all `color` STL files of one piece together as one object with several parts, and give each its own filament. Print the other parts separately. Don't use the colored 3MF that OpenSCAD can export: it only stores colors on the surface, so the slicer guesses how deep they go and gets the layers above the first one wrong.
 
 `bash export.sh` does all of this for every piece and writes the files to `stl/`. Colors, magnet size and fit for the whole set are in `settings.scad`. To change the colors, detail or texture of one block, edit its line in `block-looks.scad`.
 

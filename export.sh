@@ -61,3 +61,11 @@ out cart/track-ramp track-ramp.scad
 wait
 n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"
 [ "$n" -ge 208 ] || { echo "Some parts are missing: expected 208 files" >&2; exit 1; }
+# One 3MF per piece of several colors: one object with every color as its own body and filament (see tools/make-3mf.py)
+if python3 --version >/dev/null 2>&1; then
+  find stl -name '*.3mf' -delete
+  find stl -name '*color_2.stl' | sed 's/_*color_2\.stl$//' | sort | while read -r p; do
+    python3 tools/make-3mf.py "$p.3mf" "$p"_color_[1-4].stl >/dev/null || echo "Could not write $p.3mf" >&2
+  done
+  echo "$(find stl -name '*.3mf' | wc -l | tr -d " ") pieces with several colors as .3mf"
+else echo "Python 3 not found, so no .3mf files were written. The STL files are complete."; fi
