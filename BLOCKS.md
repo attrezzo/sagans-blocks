@@ -102,7 +102,7 @@ The wall ladder needs its own cover (pick it, then export `cover`).
 
 Pig, sheep, cat, cow and horse are two blocks long. Their front and rear hold together with magnets, and so do the legs of the cow and the horse.
 Wolf and dog are a front and a rear half with two magnets each. Frog, lizard, chicken and axolotl print in one piece and have no magnets.
-Glue the lid at each joint shut once the magnets are in, and glue every magnet cover and joint plate. They are all that holds the magnets.
+Glue the lid at each joint shut (the snap-in lids of the horse too) once the magnets are in, and glue every magnet cover and joint plate. They are all that holds the magnets.
 
 **These are not for children under three.** Frog, lizard, axolotl, chicken and the loose legs are small enough to swallow or choke on, and the other animals hold magnets, which are dangerous if swallowed.
 

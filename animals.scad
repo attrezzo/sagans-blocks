@@ -63,12 +63,15 @@ module cow_head() difference() {
   for (x = [-3, 2]) hb(x, x + 1, 8, 9, cow_step + 1.6, 10);       // nostrils
   hb(-2, 2, 10.4, 11, cow_step + 2.1, 10);                        // mouth
 }
+// Cover above a leg: as wide as the ceiling of the cutout, so it has a lot of glue area. One corner is cut off at 45 degrees, so the seat prints without support.
+seat_x = S/2 - leg_w - recess_fit; seat_w = mag_xo - seat_x; seat_h = leg_w + recess_fit - mag_zb;
+module cover_outline(w, h) { c = max(0, mag_xi - 1 - seat_x); polygon([[0, 0], [w, 0], [w, h], [c, h], [0, h - c]]); }
 module magnets_cut() for (s = [0, 1]) mirror([s, 0, 0]) {
   translate([mag_xi, mag_zb, mag_zb]) cube([magnet_pocket, magnet_pocket, magnet_pocket + eps]);                       // joint, bottom corner
   translate([mag_xi, S/2 + mag_xi, mag_zb]) cube([magnet_pocket, magnet_pocket, magnet_pocket + eps]);                // joint, top corner
   if (legs_cut) {
     translate([mag_xi, leg_recess - 1, S - mag_zb - magnet_pocket]) cube([magnet_pocket, 1 + mag_zb + magnet_pocket, magnet_pocket]);     // above the leg, open below
-    translate([S/2 - leg_w - recess_fit, leg_recess - 1, S - leg_w - recess_fit]) cube([mag_xo - (S/2 - leg_w - recess_fit), 1 + cover_t, S - mag_zb - (S - leg_w - recess_fit)]);    // seat for its cover
+    translate([seat_x, leg_recess + cover_t, S - leg_w - recess_fit]) rotate([90, 0, 0]) linear_extrude(1 + cover_t) cover_outline(seat_w, seat_h);    // seat for its cover
     translate([S/2 - leg_w - recess_fit, -1, S - leg_w - recess_fit]) cube([S, 1 + leg_recess, S]);                  // cutout for the leg
   }
 }
@@ -95,7 +98,7 @@ module body(k) {
   else difference() { intersection() { zcut(zs, 2*S); color_zone(k); } for (j = [k+1:1:nk-1]) { inlaid(j); if (sa[7] == 2 && j == 2) cow_eyes(); } }
 }
 module joint_plate() zcut(-1, zs);
-module magnet_cover() cube([mag_xo - (S/2 - leg_w - recess_fit) - 0.2, leg_w + recess_fit - mag_zb - 0.2, cover_t]);
+module magnet_cover() linear_extrude(cover_t) offset(delta = -0.1) cover_outline(seat_w, seat_h);
 module key() translate([-key_w/2 + 0.1, -key_w/2 + 0.1, 0]) cube([key_w - 0.2, key_w - 0.2, 2*key_d - 0.3]);
 
 if (part == "assembled") { for (k = [0:nk-1]) color(sa[1][k][1]) render() body(k); color(sa[1][0][1]) render() joint_plate(); }
