@@ -11,7 +11,7 @@ make_part() { # folder/name file settings...
   [ -s "$o" ] || rm -f "$o"          # filament slots that a piece does not use
 }
 none=('side_1_top="none"' 'side_2_north="none"' 'side_3_east="none"' 'side_4_south="none"' 'side_5_west="none"' 'lid_connector="none"')
-for b in shoreline basketweave power_cell plasma_pool rift_stone chevron_stone seed_stone lantern_tile fern_cap driftwood facet_rock ice_ledge strata star_glass button_cap boards; do
+for b in shoreline basketweave power_cell plasma_pool rift_stone chevron_stone seed_stone lantern_tile fern_cap scallop_cap driftwood facet_rock ice_ledge strata star_glass button_cap boards; do
   for k in 1 2 3; do out "blocks/${b}_color_$k" base-cube.scad "block=\"$b\"" "part=\"shell_color_$k\"" "${none[@]}"; done
   out "blocks/${b}_lid" base-cube.scad "block=\"$b\"" 'part="lid"' "${none[@]}"
 done

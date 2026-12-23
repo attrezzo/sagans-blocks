@@ -4,7 +4,7 @@
 // Change a number here and every file follows:
 //
 //   settings.scad            <- this file
-//     patterns.scad          <- the 16 block patterns and their colors
+//     patterns.scad          <- the 17 block patterns and their colors
 //       base-cube.scad       <- the base cube (includes both)
 //         grid.scad, battery-case.scad (which also includes switch-parts.scad), scenery.scad
 //   cargo-tub.scad takes the cube size from settings.scad; track-ramp.scad stands on its own.

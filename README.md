@@ -21,7 +21,7 @@ This is a first release. An earlier version of the basic cube, with its snap lid
 
 ## What to buy
 
-Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIST.md) has every part, where to get it and how many each piece takes.
+Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIST.md) has every part, where to get it, how many each piece takes, and how to wire the 3-pin connectors.
 
 ## Print your first cube
 

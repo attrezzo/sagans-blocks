@@ -1,5 +1,5 @@
 // Sagan's Blocks: The BASE CUBE. Hollow 20 mm snap-lid cube with magnetic 3-pin connector slots, optional loose-magnet
-// chambers in the free corners, 16 patterns with full-thickness color, and an optional signal trace on top.
+// chambers in the free corners, 17 patterns with full-thickness color, and an optional signal trace on top.
 //
 // Every block file in this folder starts with
 //   include <base-cube.scad>
@@ -62,7 +62,7 @@ side_5_west = "female"; // [none, male, female]
 lid_connector = "female"; // [none, male, female]
 /* [Block type and colors] */
 // Which block to make. Each uses at most 4 filaments, one per main color; shading comes from texture, not extra colors.
-block = "shoreline"; // [shoreline, basketweave, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards]
+block = "shoreline"; // [shoreline, basketweave, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards]
 // Shallow surface texture on the outside faces
 texture_on = true;
 /* [Signal trace] */

@@ -10,11 +10,11 @@ Everything you need besides the printed parts. Plain cubes, grids, scenery and p
 | Magnetic connector, 3 contacts, male and female half | [Adafruit 5360](https://www.adafruit.com/product/5360) | cubes with connector holes, battery case | The holes are made for a 15 x 4 x 3 mm housing; measure yours before printing. One half per hole, pushed in from the inside and held with a dot of CA glue. |
 | Small LED with a built-in resistor, such as an LED sequin | [Adafruit 1755](https://www.adafruit.com/product/1755) (red), [other colors](https://www.adafruit.com/category/263) | cubes that light up | Any color works. It must be small and include a resistor. Sits inside the cube behind a translucent signal color. |
 | USB-C battery pack with a slide switch, about 60 x 40 x 16 mm | [Amazon](https://www.amazon.com/dp/B0HNH4B9Y6) | battery case | The case was measured on this pack. Another pack needs other openings. |
-| Mini toggle switch, 3 pins, ON/ON (MTS-102), with nut | [Amazon](https://www.amazon.com/dp/B0799HC3VY) | battery case | A second switch besides the one on the pack. It must be ON/ON: it sends power down one of two lines, so "off" can feed a bypass line. 6 mm threaded bushing, body 13.2 x 7.9 x 9.5 mm. |
+| Mini toggle switch, 3 pins, ON/ON (MTS-102), with nut | [Amazon](https://www.amazon.com/dp/B0799HC3VY) | battery case | A second switch besides the one on the pack. It must be ON/ON: "off" moves power from the "On" pin to the "Bypass" pin instead of cutting it. 6 mm threaded bushing, body 13.2 x 7.9 x 9.5 mm. |
 | Z-scale power chassis | [Amazon](https://www.amazon.com/dp/B076CRSCZW) | cargo tub | The tub's rough cut-out was scanned from this chassis. |
 | Z-scale track | [Amazon](https://www.amazon.com/dp/B006R0MEOW) | cargo tub, track ramp | |
 | Z-scale feeder cable | [Amazon](https://www.amazon.com/dp/B01NBCZS7X) | track | Brings power to the rails. |
-| Thin hook-up wire and solder | any | wired cubes, battery case | |
+| Thin hook-up wire (red, black, blue) and solder | any | wired cubes, battery case | Connector pins in order: red + "On", black - GND, blue + Bypass. |
 | CA (super) glue | any | magnet caps, connectors, panels, clover block, scenery magnets | |
 
 Shops change their listings, so check the size and type before you order.
@@ -35,6 +35,19 @@ Shops change their listings, so check the size and type before you order.
 | Each scenery piece | 4 | 0 | these magnets are glued in; all the others stay loose |
 
 These counts are for 3 x 2 mm magnets. For cubes, grids and the battery case OpenSCAD prints the exact numbers for your settings in its console.
+
+## Wiring
+
+The three pins of every magnetic connector, in order:
+
+| Pin | Wire | Meaning |
+|---|---|---|
+| 1 | red | + "On": lights the signal trace and runs everything that is on |
+| 2 | black | - GND |
+| 3 | blue | + Bypass: tells some devices that the signal is "off", for example a servo that has to move back |
+
+The toggle switch on the battery case comes after the pack's own switch. It is an ON/ON type: one position puts power on the red pin,
+the other on the blue pin. Both lines leave through the same connector.
 
 ## Filament
 
