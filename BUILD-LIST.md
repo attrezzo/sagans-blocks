@@ -46,6 +46,8 @@ The three pins of every magnetic connector, in order:
 | 2 | black | - GND |
 | 3 | blue | + Bypass: tells some devices that the signal is "off", for example a servo that has to move back |
 
+Ground is always the middle pin. This prevents accidental shorts.
+
 The toggle switch on the battery case comes after the pack's own switch. It is an ON/ON type: one position puts power on the red pin,
 the other on the blue pin. Both lines leave through the same connector.
 
