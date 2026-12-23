@@ -38,13 +38,12 @@ for p in shell_color_1 shell_color_2 lid base handle slider; do out "battery-cas
 for p in shell_color_1 shell_color_2 lamp_color_1 lamp_color_2; do out "battery-case/lamp_instead_of_switch/$p" battery-case.scad 'power_top="lamp"' "part=\"$p\""; done
 for p in base handle; do out "battery-case/square_switch_instead_of_switch/$p" battery-case.scad 'power_top="square_switch"' "part=\"$p\""; done
 for p in shell_color_1 shell_color_2 lamp_color_1 lamp_color_2; do out "battery-case/square_lamp_instead_of_switch/$p" battery-case.scad 'power_top="square_lamp"' "part=\"$p\""; done
-for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir lichen_stones flame_vent round_steps roof_lantern wall_ladder; do
+for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir lichen_stones flame_vent block_steps roof_lantern wall_ladder; do
   for k in 1 2 3 4; do out "scenery/${s}_color_$k" scenery.scad "piece=\"$s\"" "part=\"color_$k\""; done
   out "scenery/${s}_cover" scenery.scad "piece=\"$s\"" 'part="cover"'
 done
 for p in frame pane; do out "panels/diamond_window_$p" panels.scad 'piece="diamond_window"' "part=\"$p\""; done
 out panels/swing_door panels.scad 'part="print"'
-out panels/door_cap panels.scad 'part="cap"'
 out panels/cross_fence panels.scad 'piece="cross_fence"' 'part="print"'
 for p in corner_long corner_short cap; do out "panels/$p" panels.scad 'piece="cross_corner"' "part=\"$p\""; done
 for p in face middle; do out "clover-block/$p" clover-block.scad "part=\"$p\""; out "clover-block/leaves_$p" clover-block.scad 'block="leaves"' "part=\"$p\""; done
@@ -66,7 +65,7 @@ out cart/cargo-tub_plates cargo-tub.scad 'style="plates"' 'part="print"'
 out cart/track-ramp track-ramp.scad
 wait
 n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"
-[ "$n" -ge 269 ] || { echo "Some parts are missing: expected 269 files" >&2; exit 1; }
+[ "$n" -ge 268 ] || { echo "Some parts are missing: expected 268 files" >&2; exit 1; }
 # One 3MF per piece of several colors: one object with every color as its own body and filament (see tools/make-3mf.py)
 if python3 --version >/dev/null 2>&1; then
   find stl -name '*.3mf' -delete

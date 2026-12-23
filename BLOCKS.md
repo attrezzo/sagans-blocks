@@ -93,7 +93,7 @@ A block without a third color has no `shell_color_3` or `top_lid_color_3`.
 ## Scenery
 
 Each piece stands on a plate with four loose magnets. Turn the piece over, drop one magnet into each chamber, then glue the `cover` on with a few drops of super glue.
-The wall ladder and the snow figure need their own cover (pick the piece, then export `cover`).
+The wall ladder needs its own cover (pick it, then export `cover`); all others share the same one.
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
@@ -105,15 +105,17 @@ The wall ladder and the snow figure need their own cover (pick the piece, then e
 | <img src="pictures/each/s_snowy_fir.png" width="170" alt="snowy_fir"> | **snowy_fir** | `scenery.scad` | `piece = "snowy_fir"` | `color_1`, `color_2`, `cover` |
 | <img src="pictures/each/s_lichen_stones.png" width="170" alt="lichen_stones"> | **lichen_stones** | `scenery.scad` | `piece = "lichen_stones"` | `color_1`, `color_2`, `cover` |
 | <img src="pictures/each/s_flame_vent.png" width="170" alt="flame_vent"> | **flame_vent** | `scenery.scad` | `piece = "flame_vent"` | `color_1`, `color_2`, `color_3`, `cover` |
-| <img src="pictures/each/s_round_steps.png" width="170" alt="round_steps"> | **round_steps** | `scenery.scad` | `piece = "round_steps"` | `color_1`, `cover` |
+| <img src="pictures/each/s_block_steps.png" width="170" alt="block_steps"> | **block_steps** | `scenery.scad` | `piece = "block_steps"` | `color_1`, `cover` |
 | <img src="pictures/each/s_roof_lantern.png" width="170" alt="roof_lantern"> | **roof_lantern** | `scenery.scad` | `piece = "roof_lantern"` | `color_1`, `color_2`, `cover` |
 | <img src="pictures/each/s_wall_ladder.png" width="170" alt="wall_ladder"> | **wall_ladder** | `scenery.scad` | `piece = "wall_ladder"` | `color_1`, `cover`. Shown as printed; it goes upright on the side of a cube. |
 
 ## Door, window and fences
 
+Two magnets go in each corner pocket, and they have to point the right way: [this drawing](pictures/panel-magnets.png) shows how. Glue a cap over each pocket.
+
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps, longer than those of the other panels: `door_cap.stl`) |
+| <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps) |
 | <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `frame`, `pane`, `cap` (4 caps). Load frame and pane together as one object. |
 | <img src="pictures/each/p_cross_fence.png" width="170" alt="cross_fence"> | **cross_fence** | `panels.scad` | `piece = "cross_fence"` | `print`, `cap` (4 caps) |
 | <img src="pictures/each/p_cross_corner.png" width="170" alt="cross_corner"> | **cross_corner** | `panels.scad` | `piece = "cross_corner"` | `corner_long`, `corner_short`, `cap` (6 caps) |

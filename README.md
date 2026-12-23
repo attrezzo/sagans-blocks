@@ -47,7 +47,22 @@ The animals print with supports off. Use a brim for the wolf, the dog, the chick
 
 The panels, the clover block and the wagon print differently. Their notes are at the top of each `.scad` file.
 
-The magnets stay loose on purpose. They turn to grab the magnet in the next cube.
+The magnets in the cubes stay loose on purpose. They turn to grab the magnet in the next cube. Only the door, window and fences have fixed magnets, which have to go in the right way round.
+
+## Door, window and fences: fixed magnets
+
+The magnets in `panels.scad` don't turn, so they must go in the right way round. Each corner pocket takes two 3 x 2 mm magnets, one on top of the
+other: 8 for a door, a window or a fence, 12 for a fence corner.
+
+![Which way the magnets go](pictures/panel-magnets.png)
+
+1. Stack all your magnets into one rod and put a dot on the same end of every magnet. Use the same rod for every panel you make.
+2. In a pocket with a **+** on its floor, both dots face you. In a pocket without a +, both dots face away from you.
+3. Before gluing, hold the panel against a finished one. It has to snap on. If it pushes away, a magnet is the wrong way round.
+4. Glue one `cap` over each pocket.
+
+Placed like this, two panels always attract each other, also when one is turned around or upside down. The magnets in the cubes turn freely and
+fit themselves to the panel.
 
 ## Make your own
 
@@ -63,7 +78,7 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, or square versions of both, with `power_top`) |
 | `switch-parts.scad` | The toggle switch cut-out, housing plate and handle that the battery case uses. Draws nothing by itself |
 | `scenery.scad` | Pieces that stand on, hang from or clip to a cube, such as trees, crystals, steps, a lantern and a ladder |
-| `panels.scad` | A door on a printed hinge, a window, a fence and a fence corner, with magnets in their frames and posts |
+| `panels.scad` | A door on a printed hinge, a window, a fence and a fence corner, with fixed magnets in their frames and posts |
 | `clover-block.scad` | A light cube with clovers or leaves pressed in (`block`), printed with infill and glued together from two faces and a middle |
 | `animals.scad` | Pig, sheep, cat and cow, two blocks long, with magnets between front and rear |
 | `horse.scad` | Horse, and the legs that the horse and the cow share |

@@ -1,15 +1,21 @@
 // Sagan's Blocks: PANELS: a hinged door, a window, a fence and a fence corner for the 20 mm cubes.
 //
-// No base plates. Every part is a flat panel, one block wide, with a loose magnet in each corner of its frame or
+// No base plates. Every part is a flat panel, one block wide, with two magnets stacked in each corner of its frame or
 // posts, on the same spots as the corner magnets of the blocks. So a panel snaps onto the block below it, a block
 // snaps onto its top edge, and panels and blocks snap on at its sides. The pattern repeats every 20 mm.
+// These magnets are fixed. The loose magnets of the blocks turn until they fit. Two panels also always attract each
+// other, turned around or upside down too, because the magnets point through the panel and change direction from
+// corner to corner.
 // A panel stands along the edge of its block, flush with the block's face, like the wall of a house. It can be
 // turned around to sit on the opposite edge.
 //
 // Printing: everything lies flat on its face, no supports. That also makes the parts strong along their length.
 // The door prints in one go, already on its hinge: let it cool, then work the leaf loose gently.
-// Drop one magnet into each chamber at the back and glue a cap over it (part = cap, one per magnet; the door has its own longer cap). Use super glue on all four edges of
-// the cap and on the ledge it lies on: the glue is all that keeps the magnet in.
+// MAGNETS (3 x 2 mm discs): stack them all into one rod and put a dot on the same end of every magnet. In a pocket with
+// a + on its floor the dots face you, in a pocket without a + they face away. Use the same rod for all your panels.
+// Two magnets go in each pocket. Before you glue, hold the panel against a finished one: it has to snap on.
+// Then glue a cap over each pocket (part = cap) with super glue on all four edges and on the ledge it lies on: the
+// glue keeps the magnets in.
 // The fence corner is two pieces: glue the peg of corner_short into the slot in corner_long.
 // Recommended: 4 wall loops, 40 % gyroid infill or more, so the parts take a footstep better.
 //
@@ -21,7 +27,7 @@ include <patterns.scad>
 /* [Building part] */
 // Which part to make
 piece = "swing_door"; // [swing_door, diamond_window, cross_fence, cross_corner]
-// "all" = standing, as used. "print" = flat, as printed (door, window, fence). "corner_long" and "corner_short" are the two halves of the fence corner. "cap" closes one magnet chamber; the door has its own, longer cap. "back" shows the chambers.
+// "all" = standing, as used. "print" = flat, as printed (door, window, fence). "corner_long" and "corner_short" are the two halves of the fence corner. "cap" closes one magnet pocket, the same cap for every part. "back" shows the pockets.
 part = "all"; // [all, back, print, frame, pane, corner_long, corner_short, cap]
 // Turn the door leaf in the picture (degrees)
 door_open = -60; // [-90:5:90]
@@ -40,33 +46,37 @@ line_depth = 0.4; // [0.2:0.2:0.8]
 $fn = 48; e = 0.01;
 panel_color = color_honey; pane_color = color_mint;
 W = cube_size;
-ew = 0.8;                                   // wall between a magnet and the neighbor (two lines of a 0.4 nozzle)
-cap_t = 1.2; cap_gap = 0.1; rest = 0.7;     // the cap lies on a small ledge on the two inner sides of its chamber
-T = ew + magnet_pocket + cap_t;             // thickness of every panel
-C = ew + magnet_pocket + rest + 0.8;        // size of the solid corner around a magnet
+ew = 0.6;                                   // wall between a magnet and the neighbor
+hole = magnet_diameter + 0.2;               // pocket: a snug round hole, two magnets deep
+stack = 2*magnet_thickness + 0.2;
+face_t = 1.0;                               // material in front of the magnets
+cap_t = 1.2; cap_gap = 0.1; rest = 1.2;     // the cap lies on a ledge on one side of the hole and on its corners
+T = face_t + stack + cap_t;                 // thickness of every panel
+C = ew + hole + rest + 0.6;                 // solid corner of the window
+bar_w = ew + hole + 0.8;                    // door rails and fence posts: as slim as the magnets allow
 jamb = 2.2;                                 // window sides between the corners
 px = W/16;                                  // one square of the block patterns
 
 // ---- shared: everything is drawn lying on its face. x = across, y = up, z = thickness ----
 module box(x0, x1, y0, y1, z0 = 0, z1 = T) translate([x0, y0, z0]) cube([x1 - x0, y1 - y0, z1 - z0]);
-// Chamber in a corner; sx, sy = which way is out
-// rx, ry = ledge for the cap on the two inner sides
-module chamber(x, y, sx, sy, rx = rest, ry = rest) translate([x, y, 0]) scale([-sx, -sy, 1]) {
-  box(ew, ew + magnet_pocket, ew, ew + magnet_pocket, ew, T + 1);
-  box(ew, ew + magnet_pocket + rx, ew, ew + magnet_pocket + ry, T - cap_t, T + 1);
+// Pocket in a corner; sx, sy = which way is out. up = the ledge for the cap runs along y instead of x
+module pocket(x, y, sx, sy, up = false) translate([x, y, 0]) scale([-sx, -sy, 1]) {
+  c = ew + hole/2;
+  translate([c, c, face_t]) cylinder(d = hole, h = T);
+  box(ew, ew + hole + (up ? 0 : rest), ew, ew + hole + (up ? rest : 0), T - cap_t, T + 1);
+  if (sx*sy > 0) for (a = [0, 90]) translate([c, c, face_t]) rotate(a) cube([2, 0.6, 0.8], center = true);   // the + : dots face you
 }
-module chambers(H) for (sx = [-1, 1], y = [0, H]) chamber(sx*W/2, y, sx, y == 0 ? -1 : 1);
-module cap() { a = magnet_pocket - 2*cap_gap; cube(piece == "swing_door" ? [a + door_rest, a, cap_t] : [a + rest, a + rest, cap_t]); }
+module pockets(H, up = false, sides = [-1, 1]) for (sx = sides, y = [0, H]) pocket(sx*W/2, y, sx, y == 0 ? -1 : 1, up);
+module cap() cube([hole + rest - 2*cap_gap, hole - 2*cap_gap, cap_t]);
 // Carved lines, the same on front and back
 module line(x0, x1, y0, y1, t = T) for (z = [-1, t - line_depth]) box(x0, x1, y0, y1, z, z + 1 + line_depth);
 
 // ---- door: frame and leaf in one print ----
 // The leaf turns on two cones that stand on the top and bottom rail and reach into its rounded edge. So there are no
-// hinge knuckles in the opening and the leaf fills it. The rails are as low as the magnets in their ends allow.
+// hinge knuckles in the opening and the leaf fills it. The rails are as low as the 3 mm magnets in their ends allow.
 door_h = 2*W;
 post_w = 1.6;                               // the two upright sides of the frame
-rail_h = ew + magnet_pocket + 1.2;          // top and bottom rail; the 1.2 mm wall under each magnet carries the hinge
-door_rest = 1.4;                            // ledge under a cap, only toward the middle of the rail
+rail_h = bar_w;                             // top and bottom rail
 leaf_t = T - 0.8; hz = leaf_t/2;            // thickness of the leaf; hinge axis in the middle of it
 hr = hz + 0.4;                              // radius of the leaf's rounded edge
 hx = -W/2 + post_w + hinge_gap + hr;        // hinge axis
@@ -74,13 +84,11 @@ ly0 = rail_h + hinge_gap; ly1 = door_h - rail_h - hinge_gap; lx1 = W/2 - post_w 
 cone_h = 1.8; cone_r = 2.0; cone_tip = 0.4;
 foot = 0.25;                                // more room around the leaf in the first layers, which spread on the bed
 module cone(y, d, g = 0) translate([hx, y, hz]) rotate([d > 0 ? -90 : 90, 0, 0]) translate([0, 0, -e]) cylinder(r1 = cone_r + g, r2 = cone_tip + g, h = cone_h + g);
-module door_chambers() for (sx = [-1, 1], y = [0, door_h]) chamber(sx*W/2, y, sx, y == 0 ? -1 : 1, door_rest, 0);
 module door_frame() {
   difference() {
     box(-W/2, W/2, 0, door_h);
     box(-W/2 + post_w, W/2 - post_w, rail_h, door_h - rail_h, -1, T + 1);
-    door_chambers();
-    for (y = [rail_h/2, door_h - rail_h/2]) line(-2.4, 2.4, y - 1.2, y + 1.2);
+    pockets(door_h);
   }
   cone(rail_h, 1); cone(door_h - rail_h, -1);
 }
@@ -113,7 +121,7 @@ module window_frame() {
   difference() {
     box(-W/2, W/2, 0, W);
     opening(); if (window_pane) intersection() { opening(0.6); box(-W, W, -1, W + 1, -1, pane_t); }
-    chambers(W);
+    pockets(W);
   }
   if (window_pane) bars_in_pane(); else bars();
 }
@@ -125,17 +133,17 @@ module window_pane() difference() {
 
 // ---- fence: a post at each end, crossed bars between them ----
 rail_t = T - 1.2;
-bar_w = 3.4;
+cross_w = 3.4;
 module rails(x0, x1) intersection() { box(x0, x1, 0, W, 0, rail_t);
-  linear_extrude(rail_t) for (s = [-1, 1]) hull() { translate([x0, s < 0 ? bar_w/2 : W - bar_w/2]) circle(d = bar_w); translate([x1, s < 0 ? W - bar_w/2 : bar_w/2]) circle(d = bar_w); } }
-module post(s) difference() { box(min(s*W/2, s*(W/2 - C)), max(s*W/2, s*(W/2 - C)), 0, W); line(s*(W/2 - C/2) - 0.4, s*(W/2 - C/2) + 0.4, C, W - C); }
-module fence() difference() { union() { rails(-W/2 + C - 1, W/2 - C + 1); post(-1); post(1); } chambers(W); }
+  linear_extrude(rail_t) for (s = [-1, 1]) hull() { translate([x0, s < 0 ? cross_w/2 : W - cross_w/2]) circle(d = cross_w); translate([x1, s < 0 ? W - cross_w/2 : cross_w/2]) circle(d = cross_w); } }
+module post(s, w = bar_w) difference() { box(min(s*W/2, s*(W/2 - w)), max(s*W/2, s*(W/2 - w)), 0, W); line(s*(W/2 - w/2) - 0.4, s*(W/2 - w/2) + 0.4, C, W - C); }
+module fence(left = bar_w) difference() { union() { rails(-W/2 + bar_w - 1, W/2 - bar_w + 1); post(-1, left); post(1); } pockets(W, true); }
 // Corner: a full fence with a slot in its back, and a shorter one with a peg
 peg_l = 1.4; peg_w = 4; peg_g = 0.15;
-module corner_long() difference() { fence(); box(-W/2 + 1.2 - peg_g, -W/2 + T - 1.2 + peg_g, W/2 - peg_w/2 - peg_g, W/2 + peg_w/2 + peg_g, T - peg_l - 0.2, T + 1); }
+module corner_long() difference() { fence(T); box(-W/2 + 1.2 - peg_g, -W/2 + T - 1.2 + peg_g, W/2 - peg_w/2 - peg_g, W/2 + peg_w/2 + peg_g, T - peg_l - 0.2, T + 1); }
 module corner_short() {
   xs = -W/2 + T;                             // starts at the back of the long panel
-  difference() { union() { rails(xs, W/2 - C + 1); post(1); box(xs, xs + 2.4, 0, W); } for (y = [0, W]) chamber(W/2, y, 1, y == 0 ? -1 : 1); }
+  difference() { union() { rails(xs, W/2 - bar_w + 1); post(1); box(xs, xs + 2.4, 0, W); } pockets(W, true, [1]); }
   // peg, sloped below so it prints without support
   translate([0, W/2 + peg_w/2, 0]) rotate([90, 0, 0]) linear_extrude(peg_w) polygon([[xs + e, 1.2], [xs - peg_l, 1.2 + peg_l], [xs - peg_l, T - 1.2], [xs + e, T - 1.2]]);
 }
