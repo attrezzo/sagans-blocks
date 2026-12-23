@@ -31,6 +31,7 @@ color_tan = "#c9a27a";
 color_honey = "#dba65a";
 color_ice = "#a9dcf5";
 color_blue = "#2f6fd6";
+color_soil = "#7b5a41";
 
 // [filaments, slot of the top, slot of everything not listed in a map (the main color), slot of the lid,
 //  color map top, color map side, texture top, texture side, texture bottom, keep "-" squares on the bed faces]
@@ -98,8 +99,8 @@ function pattern(b) =
       ".....-#.....",
       "..........#."],
      true] :
-  // Basketweave
-  b == "basketweave" ? [[["slate", color_slate]], 0, 0, 0,
+  // Cobblestone
+  b == "cobblestone" ? [[["slate", color_slate]], 0, 0, 0,
      ["000000000000",
       "000000000000",
       "000000000000",
@@ -1106,8 +1107,8 @@ function pattern(b) =
       "........#...",
       "............"],
      true] :
-  // Sand bank
-  /* sand_bank */ [[["sand", color_sand]], 0, 0, 0,
+  // Dirt
+  /* dirt */ [[["soil", color_soil]], 0, 0, 0,
      ["000000000000",
       "000000000000",
       "000000000000",

@@ -62,7 +62,7 @@ side_5_west = "female"; // [none, male, female]
 lid_connector = "female"; // [none, male, female]
 /* [Block type and colors] */
 // Which block to make. Each uses at most 4 filaments, one per main color; shading comes from texture, not extra colors.
-block = "shoreline"; // [shoreline, basketweave, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, sand_bank]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, dirt]
 // Snow on top of the block, reaching down the sides. Works with every block.
 snow_top = false;
 // Lower edge of the snow: "arched" = deeper at the corners (two rows of squares mix colors), "flat" = straight (no mixed layers)
