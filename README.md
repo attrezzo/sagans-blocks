@@ -85,7 +85,7 @@ To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Pytho
 
 **If you didn't change the block,** use the ready-made `.3mf` files in `stl/`. In those, every color is a separate body with its own filament number.
 
-**If you changed the block on Windows,** save the `.scad` file with your picks in it, then drag it onto `Export block for slicer.bat`. It needs only OpenSCAD. The new folder `export/`, then the file's name, holds the `.3mf` and the single-color parts, such as the lid. This tool is new, so if it fails, please open an issue and use one of the ways below.
+**If you changed the block on Windows,** save the `.scad` file with your picks in it, then drag it onto `Export block for slicer.bat`. It needs only OpenSCAD. The new folder `export/`, then the file's name, holds the `.3mf` and the single-color parts, such as the lid. If it doesn't work for you, use one of the ways below.
 
 **If you changed the block on Linux or macOS,** or prefer the command line, make the 3MF with the script in `tools/`. It needs [Python 3](https://www.python.org/downloads/) and nothing else.
 
