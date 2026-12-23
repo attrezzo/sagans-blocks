@@ -13,7 +13,7 @@ Printable 20 mm snap-lid cubes that stick together with magnets, plus animals, s
 ![The block patterns](pictures/blocks.png)
 
 > [!WARNING]
-> **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls and glued caps, and a dropped or badly printed cube can let them out. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked. If you think someone swallowed a magnet, get emergency medical care right away.
+> **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls, glued caps and lids, and a dropped or badly printed cube can let them out. The lids only snap on, so glue them shut. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked. If you think someone swallowed a magnet, get emergency medical care right away.
 >
 > **Small parts are a choking hazard. Not for children under three.** The frog, lizard, axolotl, chicken and loose animal legs are small enough to swallow or choke on, even where they hold no magnet. The other animals hold magnets, so the magnet warning covers them too.
 >
@@ -37,9 +37,9 @@ Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIS
 2. Load all of its `color_N` files into the slicer together, as one object with several parts, and give each part a filament.
 3. Print the `lid` separately in one color. Print one `magnet_cap` for each top corner that gets a magnet.
 4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
-5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on.
+5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on and glue it shut with a few drops of super glue. If the cube has connectors, wire and test them first. **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
 
-The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs.
+The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs. Glue on every lid and magnet cover, including the lids where the front and rear halves meet: they are all that keeps the magnets in.
 
 The panels, the clover block and the wagon print differently. Their notes are at the top of each `.scad` file.
 
@@ -87,7 +87,7 @@ To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's 
 
 ## Before you print the battery case or wagon
 
-Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down and needs supports inside.
+Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Its lid stays unglued so you can reach the pack, which means the magnets in its bottom corners are held by a snap lid only. Leave those bottom magnets out if children will handle it. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down, so flip it if your slicer shows it rim up. It needs supports inside.
 
 **The wagon's chassis cut-out is rough.** It comes from an early 3D scan (`chassis_cut.stl`), so expect to trim or sand it to fit. A cleaner one will replace it after a better scan.
 
