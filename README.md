@@ -19,6 +19,10 @@ Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, a
 
 This is a first release. An earlier version of the basic cube, with its snap lid and corner magnets, has been printed and put together. The new patterns and most of the other pieces have only been checked on the computer, so print one before you print twenty.
 
+## Made with AI
+
+This project makes extensive use of [Claude Code](https://claude.com/claude-code) and AI, including for the OpenSCAD code, the block patterns and this README.
+
 ## What to buy
 
 Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIST.md) has every part, where to get it, how many each piece takes, and how to wire the 3-pin connectors.
