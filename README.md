@@ -52,7 +52,8 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | File | What it makes |
 |---|---|
 | `settings.scad` | Shared sizes: cube, walls, snap fit, magnets, connectors, print settings, colors |
-| `patterns.scad` | The block patterns and their colors |
+| `block-looks.scad` | Change how a block looks: colors, detail and texture, one line per block |
+| `patterns.scad` | The block patterns. You don't need to edit it |
 | `base-cube.scad` | One cube, with optional connectors, red dust trail, snow on top (`snow_top`) and a second lid (`two_lids`) |
 | `grid.scad` | Several cubes printed as one piece, 3 x 3 or 4 x 4 for example |
 | `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, with `power_top`) |

@@ -9,33 +9,12 @@
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
 
 /* [Hidden] */
-// Filament colors of the patterns (color_signal is in settings.scad)
-color_teal = "#1fa7a0";
-color_sand = "#ead9ae";
-color_slate = "#5b7c99";
-color_pink = "#ff5fa2";
-color_indigo = "#3a2f7d";
-color_white = "#f4f4f0";
-color_lime = "#a8e23c";
-color_navy = "#1e2f55";
-color_olive = "#8a8f3c";
-color_cream = "#fff0c9";
-color_mint = "#8fe3c0";
-color_coral = "#ff7759";
-color_peach = "#f7b98b";
-color_drift = "#9aa7ad";
-color_magenta = "#c4309b";
-color_tan = "#c9a27a";
-color_honey = "#dba65a";
-color_ice = "#a9dcf5";
-color_blue = "#2f6fd6";
-color_soil = "#7b5a41";
-color_green = "#5d9b3a";
-color_gray = "#7f7f7f";
+// Colors, color detail and textures of the blocks: edit that file to change how a block looks
+include <block-looks.scad>
 
 // [filaments, slot of the top, slot of everything not listed in a map (the main color), slot of the lid,
 //  color map top, color map side, texture top, texture side, texture bottom, keep "-" squares on the bed faces]
-function pattern(b) =
+function own_pattern(b) =
   // Shoreline
   b == "shoreline" ? [[["teal", color_teal], ["sand", color_sand]], 0, 1, 1,
      ["000000000000",
@@ -1336,3 +1315,19 @@ function pattern(b) =
       ".....-#.....",
       "..........#."],
      true];
+
+// The pattern of block b with its line of block-looks.scad applied
+function look_of(b) = let(i = search([b], block_looks)[0]) is_num(i) ? block_looks[i] : undef;
+function pattern(b) = let(p = own_pattern(b), l = look_of(b)) l == undef ? p :
+  assert(len(l) == 4, str("block-looks.scad: the line of ", b, " needs four entries"))
+  assert(is_list(l[1]) && len(l[1]) == len(p[0]), str("block-looks.scad: ", b, " needs ", len(p[0]), " color(s)"))
+  assert(l[2] == "default" || l[2] == "color" || l[2] == "carved", str("block-looks.scad: ", b, ": detail must be default, color or carved"))
+  assert(l[3] == "own" || l[3] == "none" || look_of(l[3]) != undef, str("block-looks.scad: ", b, ": there is no texture called ", l[3]))
+  let(n = len(p[6]), t = l[3] == "own" || l[3] == "none" ? p : own_pattern(l[3]))
+  [[for (i = [0:len(p[0])-1]) [p[0][i][1] == l[1][i] ? p[0][i][0] : "own color", l[1][i]]], p[1], p[2], p[3], p[4], p[5],
+   for (i = [6:8]) l[3] == "none" ? regrid([for (r = [1:n]) "."], n, true) : regrid(t[i], n), t[9]];
+// Fits a texture onto a grid of n x n squares (the textures have 12 or 16 squares along an edge)
+function text_of(v, i = 0) = i >= len(v) ? "" : str(v[i], text_of(v, i + 1));
+function regrid(m, n, flat = false) = !flat && len(m) == n ? m :
+  [for (r = [0:n-1]) text_of([for (c = [0:n-1]) flat ? "." : m[floor(r * len(m) / n)][floor(c * len(m) / n)]])];
+function detail_of(b) = let(l = look_of(b)) l == undef || l[2] == "default" ? color_detail : l[2];

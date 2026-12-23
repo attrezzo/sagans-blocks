@@ -519,7 +519,7 @@ function join(v, i = 0) = i >= len(v) ? "" : str(v[i], join(v, i + 1));
 function carved(cm, tx, k) = [for (r = [0:pixels-1]) join([for (c = [0:pixels-1])
   cm[r][c] == k && max([for (o = [[1,0],[-1,0],[0,1],[0,-1]]) px_at(cm, r + o[0], c + o[1], k) == k ? 0 : 1]) == 1 ? "#" : tx[r][c]])];
 plain_map = [for (r = [0:pixels-1]) join([for (c = [0:pixels-1]) "0"])];
-bd_plain = color_detail != "carved" || len(bd_color[0]) == 1 ? bd_color :
+bd_plain = detail_of(block) != "carved" || len(bd_color[0]) == 1 ? bd_color :
   [[bd_color[0][bd_color[2]]], 0, 0, 0, plain_map, plain_map,
    carved(bd_color[4], bd_color[6], bd_color[4][0][0]), carved(bd_color[5], bd_color[7], str(bd_color[2])), bd_color[8], bd_color[9]];
 // snow_top: snow over the top and a band of it on the sides. It takes its own filament, or shares the one of a block that

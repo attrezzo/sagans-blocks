@@ -10,7 +10,7 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 4. Set `part` to the first name in the "Export" column, press F6 to render, then F7 to save the STL. Repeat for each name in the column.
 5. In the slicer, load all `color` files of one piece together as one object with several parts, and give each its own filament. Print the other parts separately.
 
-`bash export.sh` does all of this for every piece and writes the files to `stl/`. Colors, magnet size and fit for the whole set are in `settings.scad` and `patterns.scad`.
+`bash export.sh` does all of this for every piece and writes the files to `stl/`. Colors, magnet size and fit for the whole set are in `settings.scad`. To change the colors, detail or texture of one block, edit its line in `block-looks.scad`.
 
 ## Blocks
 
