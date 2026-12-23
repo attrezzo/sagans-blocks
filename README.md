@@ -12,6 +12,10 @@ Printable 20 mm snap-lid cubes that stick together with magnets, plus animals, s
 
 ![The block patterns](pictures/blocks.png)
 
+**Eleven animals** go with the blocks: a pig, sheep, cat and cow (`animals.scad`), a horse (`horse.scad`), a wolf and a dog (`wolf-dog.scad`), a chicken, frog and lizard (`small-animals.scad`), and an axolotl (`axolotl.scad`). Ready-to-print files are in [`stl/animals/`](stl/animals).
+
+![Animals](pictures/animals.png)
+
 > [!WARNING]
 > **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls, glued caps and lids, and a dropped or badly printed cube can let them out. The lids only snap on, so glue them shut. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked. If you think someone swallowed a magnet, get emergency medical care right away.
 >
@@ -95,7 +99,7 @@ To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Pytho
 
 **Without the script,** load all the color STL files into the slicer at once. When it asks, choose to load them as one object with several parts, then give each part its filament.
 
-![Animals](pictures/animals.png)
+## More pictures
 
 ![Grids, battery case with switch, and wagon](pictures/machines.png)
 
