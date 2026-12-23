@@ -2,7 +2,7 @@
 
 Sagan is a little 6-year-old boy who loves playing with blocks like these. This project is my Christmas present to him, and now it's yours too.
 
-The blocks are inspired by Minecraft. The names, patterns and colors are our own.
+The blocks are inspired by Minecraft. The patterns are our own, not exact copies.
 
 *NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.*
 
