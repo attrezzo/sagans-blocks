@@ -1,0 +1,72 @@
+# Sagan's Blocks
+
+Sagan is a little 6-year-old boy who loves playing with blocks like these. This project is my Christmas present to him, and now it's yours too.
+
+The blocks are inspired by Minecraft. The names, patterns and colors are our own.
+
+*NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.*
+
+Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, switches, a battery case and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
+
+![The block patterns](pictures/blocks.png)
+
+> [!WARNING]
+> **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls and glued caps, and a dropped or badly printed cube can let them out. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked. If you think someone swallowed a magnet, get emergency medical care right away.
+>
+> This is a hobby design. It has not been tested against any toy safety standard. If you sell or give away prints, meeting the rules where you live is up to you.
+
+## Status
+
+This is a first release. An earlier version of the basic cube, with its snap lid and corner magnets, has been printed and put together. The new patterns and most of the other pieces have only been checked on the computer, so print one before you print twenty.
+
+## Print your first cube
+
+1. Pick a block in `stl/blocks/`, for example `shoreline`.
+2. Load all of its `color_N` files into the slicer together, as one object with several parts, and give each part a filament.
+3. Print the `lid` separately in one color. Print one `magnet_cap` for each top corner that gets a magnet.
+4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
+5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on.
+
+The panels, the clover block and the wagon print differently. Their notes are at the top of each `.scad` file.
+
+The magnets stay loose on purpose. They turn to grab the magnet in the next cube.
+
+## Make your own
+
+Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep all the files in one folder, because they include each other. A change in `settings.scad` or `base-cube.scad` reaches every block built on it.
+
+| File | What it makes |
+|---|---|
+| `settings.scad` | Shared sizes: cube, walls, snap fit, magnets, connectors, print settings, colors |
+| `patterns.scad` | The block patterns and their colors |
+| `base-cube.scad` | One cube, with optional connectors, signal trace and a second lid on top (`two_lids`) |
+| `grid.scad` | Several cubes printed as one piece, 3 x 3 or 4 x 4 for example |
+| `switch-cube.scad` | A cube with an MTS-102 mini toggle switch |
+| `switch-trace-2x1.scad` | A switch cube joined to a signal-trace cube |
+| `battery-case.scad` | A 4 x 3 block for a USB-C battery pack, with a switch slider and lamp |
+| `scenery.scad` | Pieces that stand on, hang from or clip to a cube, such as trees, crystals, steps, a lantern and a ladder |
+| `panels.scad` | A door on a printed hinge, a window, a fence and a fence corner, with magnets in their frames and posts |
+| `clover-block.scad` | A light cube printed with infill, glued together from two faces and a middle |
+| `cargo-tub.scad` | A rail wagon body for a small Z-scale power chassis |
+| `track-ramp.scad` | A ramp that guides the wagon onto the rails |
+
+To use a different magnet, set `magnet_diameter` and `magnet_thickness` in `settings.scad`. To print every block in one filament, set `color_detail` to `"carved"`, which turns the color patterns into grooves.
+
+To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's path if it is not found.
+
+![Grids, switches, battery case and wagon](pictures/machines.png)
+
+![Scenery](pictures/scenery.png)
+
+## Before you print the battery case or wagon
+
+Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down and needs supports inside.
+
+**The wagon's chassis cut-out is rough.** It comes from an early 3D scan (`chassis_cut.stl`), so expect to trim or sand it to fit. A cleaner one will replace it after a better scan.
+
+## License
+
+**The files stay free. The prints can be sold.**
+
+- **Files** (the .scad code, STLs and pictures): [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](LICENSE). Use, change and share them for free, with credit to Sagan's Blocks and under the same license. They can't be sold or become part of a commercial library.
+- **Prints:** you may sell physical objects you make from the files. See [PRINTS.md](PRINTS.md).
