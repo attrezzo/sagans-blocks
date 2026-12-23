@@ -19,7 +19,7 @@ pack_stl = "pack_preview.stl";
 
 /* [Block] */
 // Block look (texture and colours)
-block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, dirt]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt]
 // Cubes along X
 cubes_x = 4; // [3:1:5]
 // Cubes along Y

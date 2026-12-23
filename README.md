@@ -49,7 +49,7 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 |---|---|
 | `settings.scad` | Shared sizes: cube, walls, snap fit, magnets, connectors, print settings, colors |
 | `patterns.scad` | The block patterns and their colors |
-| `base-cube.scad` | One cube, with optional connectors, signal trace, snow on top (`snow_top`) and a second lid (`two_lids`) |
+| `base-cube.scad` | One cube, with optional connectors, red dust trail, snow on top (`snow_top`) and a second lid (`two_lids`) |
 | `grid.scad` | Several cubes printed as one piece, 3 x 3 or 4 x 4 for example |
 | `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, with `power_top`) |
 | `switch-parts.scad` | The toggle switch cut-out, housing plate and handle that the battery case uses. Draws nothing by itself |
@@ -68,6 +68,8 @@ To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's 
 ![Scenery](pictures/scenery.png)
 
 ![Blocks with snow on top](pictures/snow.png)
+
+![Blocks with a red dust trail](pictures/red-dust-trail.png)
 
 ## Before you print the battery case or wagon
 

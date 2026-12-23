@@ -1,5 +1,5 @@
 // Sagan's Blocks: The BASE CUBE. Hollow 20 mm snap-lid cube with magnetic 3-pin connector slots, optional loose-magnet
-// chambers in the free corners, 18 patterns with full-thickness color, and an optional signal trace on top.
+// chambers in the free corners, 20 patterns with full-thickness color, and an optional red dust trail on top.
 //
 // Every block file in this folder starts with
 //   include <base-cube.scad>
@@ -62,36 +62,46 @@ side_5_west = "female"; // [none, male, female]
 lid_connector = "female"; // [none, male, female]
 /* [Block type and colors] */
 // Which block to make. Each uses at most 4 filaments, one per main color; shading comes from texture, not extra colors.
-block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, dirt]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt]
 // Snow on top of the block, reaching down the sides. Works with every block.
 snow_top = false;
 // Lower edge of the snow: "arched" = deeper at the corners (two rows of squares mix colors), "flat" = straight (no mixed layers)
 snow_edge = "arched"; // [arched, flat]
 // Shallow surface texture on the outside faces
 texture_on = true;
-/* [Signal trace] */
-// Draw a signal trace on the top (side 1): a square pad in the center and straight tracks out to the sides you pick
-trace_on = false;
-// Track from the pad to side 2 (north)
-trace_to_side_2 = true;
-// Track from the pad to side 3 (east)
-trace_to_side_3 = false;
-// Track from the pad to side 4 (south)
-trace_to_side_4 = true;
-// Track from the pad to side 5 (west)
-trace_to_side_5 = false;
-// How deep the trace color goes into the top (mm). 0 = the full top thickness, so a translucent filament can glow from inside.
-trace_depth = 0;
-// Size of the center pad (mm)
-trace_pad = 6;
-// Size of the square opening in the pad, which shows the block color (mm). 0 = solid pad.
-trace_pad_hole = 2;
-// Track width (mm)
-trace_width = 2.0;
-// Sideways step in each track (mm). The track always meets the edge in the middle. 0 = straight.
-trace_jog = 2.0; // [0:0.5:3.5]
-// The trace only shows on the top face: within this distance of the cube's edge it is one layer deep (mm)
-trace_edge_skin = 0.8;
+/* [Red dust trail] */
+// Red dust trail on the top (side 1): a blob in the center and a poured-looking trail out to the sides you pick. Works with every block.
+red_dust_trail = false;
+// "red_dust" = the red dust trail. "yellow_track" = a square pad with straight yellow tracks in its place.
+trail_look = "red_dust"; // [red_dust, yellow_track]
+// Trail from the center to side 2 (north)
+trail_to_side_2 = true;
+// Trail from the center to side 3 (east)
+trail_to_side_3 = false;
+// Trail from the center to side 4 (south)
+trail_to_side_4 = true;
+// Trail from the center to side 5 (west)
+trail_to_side_5 = false;
+// How deep the trail color goes into the top (mm). 0 = the full top thickness, so a translucent filament can glow from inside.
+trail_depth = 0;
+// Yellow track only: size of the center pad (mm)
+trail_pad = 6;
+// Yellow track only: size of the square opening in the pad, which shows the block color (mm). 0 = solid pad.
+trail_pad_hole = 2;
+// Trail width (mm)
+trail_width = 2.0;
+// Yellow track only: sideways step in each track (mm). The track always meets the edge in the middle. 0 = straight.
+trail_jog = 2.0; // [0:0.5:3.5]
+// The trail only shows on the top face: within this distance of the cube's edge it is one layer deep (mm)
+trail_edge_skin = 0.8;
+// Red dust only: radius of the blob in the center (mm)
+trail_blob_radius = 2.6;
+// Red dust only: how far the trail wanders side to side (mm). It always meets the edge in the middle.
+trail_wander = 1.2; // [0:0.1:3]
+// Red dust only: loose specks beside each trail (0 = none)
+trail_specks = 3; // [0:6]
+// Red dust only: change this to get a different messy trail
+trail_seed = 4;
 
 /* [Hidden] */
 // true when this file is opened by itself. Files that include it set this to false, so only their own part is drawn.
@@ -499,6 +509,8 @@ module lid_solid() {
 // The chosen pattern (see patterns.scad):
 // [filaments, top slot, main slot, lid slot, color map top, color map side, texture top, side, bottom, keep "-" on bed faces]
 // ---------------------------------------------------------------------------
+// Squares along one edge of the chosen pattern (12, or 16 for grassy_dirt and gray_cobblestone)
+pixels = len(pattern(block)[6]);
 pxs = S / pixels;
 bd_color = pattern(block);
 // color_detail = "carved": one filament. Squares of the main color that touch another color become a groove around it.
@@ -513,7 +525,7 @@ bd_plain = color_detail != "carved" || len(bd_color[0]) == 1 ? bd_color :
 // snow_top: snow over the top and a band of it on the sides. It takes its own filament, or shares the one of a block that
 // already has that color. Colors that the snow covers completely drop out of the list.
 function hex_slot(v, hex, i = 0) = i >= len(v) ? len(v) : v[i][1] == hex ? i : hex_slot(v, hex, i + 1);
-function snow_at(r, c) = r < (snow_edge == "flat" ? 3 : [4, 4, 3, 3, 2, 2, 2, 2, 3, 3, 4, 4][floor(c * 12 / pixels)]);
+function snow_at(r, c) = r * 12 / pixels < (snow_edge == "flat" ? 3 : [4, 4, 3, 3, 2, 2, 2, 2, 3, 3, 4, 4][floor(c * 12 / pixels)]);
 function seen(m, k) = max([for (r = m) for (c = r) c == str(k) ? 1 : 0]) == 1;
 function snowed(b) = let(s = hex_slot(b[0], color_snow), all = s < len(b[0]) ? b[0] : concat(b[0], [["snow", color_snow]]),
     side = [for (r = [0:pixels-1]) [for (c = [0:pixels-1]) snow_at(r, c) ? str(s) : b[5][r][c]]],
@@ -527,12 +539,13 @@ function snowed(b) = let(s = hex_slot(b[0], color_snow), all = s < len(b[0]) ? b
 bd = snow_top ? snowed(bd_plain) : bd_plain;
 base_slots = bd[0];
 function find_slot(slots, hex, i = 0) = i >= len(slots) ? -1 : slots[i][1] == hex ? i : find_slot(slots, hex, i + 1);
-trace_existing = find_slot(base_slots, color_signal);
-slots = (trace_on && trace_existing < 0) ? concat(base_slots, [["signal", color_signal]]) : base_slots;
+trace_color = trail_look == "red_dust" ? color_trail : color_signal;
+trace_existing = find_slot(base_slots, trace_color);
+slots = (red_dust_trail && trace_existing < 0) ? concat(base_slots, [[trail_look == "red_dust" ? "red dust" : "signal", trace_color]]) : base_slots;
 trace_slot = trace_existing >= 0 ? trace_existing : len(slots) - 1;
 top_slot = bd[1]; main_slot = bd[2]; lid_slot = bd[3];
 // Trace the same color as the top can't show as color, so it becomes a recess instead
-trace_as_relief = trace_on && trace_slot == top_slot;
+trace_as_relief = red_dust_trail && trace_slot == top_slot;
 assert(len(slots) <= 4, "More than 4 filaments needed");
 echo(str("Filaments: ", [for (i = [0:len(slots)-1]) str(i + 1, " = ", slots[i][0], " ", slots[i][1])], "  lid: ", slots[lid_slot][0]));
 
@@ -677,34 +690,77 @@ module color_part(k) {
   }
 }
 
-// Signal trace, drawn ONLY on the top face (side 1), in world X/Y. Each track leaves the center pad, steps sideways by
-// trace_jog at 45 degrees, comes back, and meets the middle of its edge, so it lines up with the track on the next cube.
-trace_sides = [for (sd = [[2, trace_to_side_2, 0], [3, trace_to_side_3, -90], [4, trace_to_side_4, 180], [5, trace_to_side_5, 90]]) if (sd[1]) sd[2]];
+// Yellow track (trail_look = "yellow_track"), drawn ONLY on the top face (side 1), in world X/Y. Each track leaves the center pad, steps sideways by
+// trail_jog at 45 degrees, comes back, and meets the middle of its edge, so it lines up with the track on the next cube.
+trace_sides = [for (sd = [[2, trail_to_side_2, 0], [3, trail_to_side_3, -90], [4, trail_to_side_4, 180], [5, trail_to_side_5, 90]]) if (sd[1]) sd[2]];
 module trace_track2d() {
-  j = min(trace_jog, S/2 - trace_pad/2 - 2.4);
-  y0 = trace_pad/2 - 0.5; y3 = S/2 - 1.2;
-  pts = j <= 0 ? [[0, y0], [0, S/2 + 1]] : let(m = (S/2 + trace_pad/2) / 2)
-    [[min(j, trace_pad/2 - trace_width/2), y0], [j, y0 + max(0, j - (trace_pad/2 - trace_width/2)) + 0.01], [j, max(y3 - j, y0 + 0.5)], [0, y3], [0, S/2 + 1]];
-  for (i = [0:len(pts)-2]) hull() for (p = [pts[i], pts[i+1]]) translate(p) circle(d = trace_width, $fn = 8);
+  j = min(trail_jog, S/2 - trail_pad/2 - 2.4);
+  y0 = trail_pad/2 - 0.5; y3 = S/2 - 1.2;
+  pts = j <= 0 ? [[0, y0], [0, S/2 + 1]] : let(m = (S/2 + trail_pad/2) / 2)
+    [[min(j, trail_pad/2 - trail_width/2), y0], [j, y0 + max(0, j - (trail_pad/2 - trail_width/2)) + 0.01], [j, max(y3 - j, y0 + 0.5)], [0, y3], [0, S/2 + 1]];
+  for (i = [0:len(pts)-2]) hull() for (p = [pts[i], pts[i+1]]) translate(p) circle(d = trail_width, $fn = 8);
 }
-module trace2d() {
+// Red dust: a blob in the center and a poured-looking trail to the middle of each edge you pick. In between it waves a
+// little, never more than 5 mm to either side of the straight line.
+function edge_mid(side) = side == 2 ? [0, S/2] : side == 3 ? [S/2, 0] : side == 4 ? [0, -S/2] : [-S/2, 0];
+wavy_sides = [for (sd = [[2, trail_to_side_2], [3, trail_to_side_3], [4, trail_to_side_4], [5, trail_to_side_5]]) if (sd[1]) sd[0]];
+trail_wander_c = min(trail_wander, 5 - trail_width * 0.6 - 0.3);   // keeps every trail inside the lane
+module wavy_track2d(sd) {
+  u = edge_mid(sd) / (S/2); perp = [-u[1], u[0]];
+  n = 24;
+  rr = rands(0, 1, n + 5 + 3*6, trail_seed * 31 + sd * 7);
+  f1 = 1.0 + rr[n+1]; f2 = 2.5 + 1.5 * rr[n+2];
+  function off(t) = sin(180 * t) * trail_wander_c * (0.65 * sin(360 * (f1 * t + rr[n+3])) + 0.35 * sin(360 * (f2 * t + rr[n+4])));
+  pts = concat([for (i = [0:n]) let(t = i / n) u * (S/2) * t + perp * off(t)], [u * (S/2 + 1)]);
+  rad = concat([for (i = [0:n]) trail_width / 2 * (0.85 + 0.3 * rr[i])], [trail_width / 2]);
+  intersection() {
+    // the lane: 5 mm either side of the straight line
+    translate(u * S/4) square([abs(u[0]) * S/2 + abs(u[1]) * 10 + 2, abs(u[1]) * S/2 + abs(u[0]) * 10 + 2], center = true);
+    union() {
+      for (i = [0:n]) hull() {
+        translate(pts[i]) circle(r = rad[i], $fn = 20);
+        translate(pts[i+1]) circle(r = rad[i+1], $fn = 20);
+      }
+      if (trail_specks > 0) for (k = [0:trail_specks-1]) let(b = n + 5 + 3*k, t = 0.25 + 0.6 * rr[b], sgn = rr[b+1] < 0.5 ? -1 : 1)
+        translate(u * (S/2) * t + perp * (off(t) + sgn * (trail_width * 0.5 + 0.7 + 0.8 * rr[b+2])))
+          circle(r = 0.3 + 0.2 * rr[b+2], $fn = 12);
+    }
+  }
+}
+module wavy_trail2d() {
+  intersection() {
+    square(S - 2*eps, center = true);
+    union() {
+      // center blob: a main puddle plus a few lumps
+      circle(r = trail_blob_radius, $fn = 40);
+      lumps = rands(0, 1, 18, trail_seed);
+      for (i = [0:5]) {
+        ang = lumps[3*i] * 360; d = trail_blob_radius * (0.5 + 0.3 * lumps[3*i+1]);
+        translate([d * cos(ang), d * sin(ang)]) circle(r = trail_blob_radius * (0.35 + 0.2 * lumps[3*i+2]), $fn = 24);
+      }
+      for (sd = wavy_sides) wavy_track2d(sd);
+    }
+  }
+}
+module trace2d() { if (trail_look == "red_dust") wavy_trail2d(); else straight_trace2d(); }
+module straight_trace2d() {
   intersection() {
     square(S - 2*eps, center = true);
     difference() {
       union() {
-        square(trace_pad, center = true);
+        square(trail_pad, center = true);
         for (a = trace_sides) rotate(a) trace_track2d();
       }
-      if (trace_pad_hole > 0) square(trace_pad_hole, center = true);
+      if (trail_pad_hole > 0) square(trail_pad_hole, center = true);
     }
   }
 }
-trace_d = trace_depth <= 0 ? top_thickness + 2*eps : trace_depth;
-// Full depth away from the cube's edges; only a thin top layer within trace_edge_skin of an edge,
+trace_d = trail_depth <= 0 ? top_thickness + 2*eps : trail_depth;
+// Full depth away from the cube's edges; only a thin top layer within trail_edge_skin of an edge,
 // so the trace reaches the edge on the top face without showing on the side faces.
 module region_trace(depth) {
   translate([0, 0, S - depth]) linear_extrude(depth + 1)
-    intersection() { trace2d(); square(S - 2*trace_edge_skin, center = true); }
+    intersection() { trace2d(); square(S - 2*trail_edge_skin, center = true); }
   translate([0, 0, S - min(depth, first_layer_height)]) linear_extrude(min(depth, first_layer_height) + 1) trace2d();
 }
 
@@ -725,13 +781,13 @@ module shell_textured() {
 }
 module lid_textured() { difference() { lid_solid(); difference() { if (texture_on) texture_cuts(for_lid = true); mag_flat_zones(lid = true); } } }
 
-module body_trace()  { if (trace_on && !trace_as_relief) intersection() { shell_textured(); region_trace(trace_d); } }
+module body_trace()  { if (red_dust_trail && !trace_as_relief) intersection() { shell_textured(); region_trace(trace_d); } }
 // All of the shell that prints in filament slot k (0-based)
 module shell_slot(k) {
-  if (trace_on && !trace_as_relief && trace_slot == k) body_trace();
+  if (red_dust_trail && !trace_as_relief && trace_slot == k) body_trace();
   if (k < len(base_slots)) difference() {
     color_part(k) shell_textured();
-    if (trace_on && !trace_as_relief) region_trace(trace_d);
+    if (red_dust_trail && !trace_as_relief) region_trace(trace_d);
   }
 }
 
@@ -806,14 +862,14 @@ module top_lid_textured() {
     difference() { union() { if (texture_on) texture_cuts(); if (trace_as_relief) trace_relief(); } mag_flat_zones(); }
   }
 }
-// The top lid prints in the color of the top; the pattern on it and a signal trace add their own filaments.
+// The top lid prints in the color of the top; the pattern on it and a trail add their own filaments.
 module top_lid_slot(k) {
   n = len(base_slots);
-  if (trace_on && !trace_as_relief && trace_slot == k) intersection() { top_lid_textured(); region_trace(trace_d); }
+  if (red_dust_trail && !trace_as_relief && trace_slot == k) intersection() { top_lid_textured(); region_trace(trace_d); }
   if (k < n) difference() {
     if (k == top_slot) top_lid_textured(); else intersection() { top_lid_textured(); color_top(k); }
     if (n > 1) for (j = [0:n-1]) if (j != top_slot && (k == top_slot || j > k)) color_top(j);
-    if (trace_on && !trace_as_relief) region_trace(trace_d);
+    if (red_dust_trail && !trace_as_relief) region_trace(trace_d);
   }
 }
 module place_top_lid() {

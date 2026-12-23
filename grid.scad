@@ -18,7 +18,7 @@ cubes_x = 3; // [1:1:6]
 cubes_y = 3; // [1:1:6]
 // (the groove between cubes, seam_w and seam_d, is set in settings.scad)
 // Which block the cubes are
-block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, dirt]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt]
 // Loose magnets at every cube corner on the outside edge of the grid. Corners inside the grid never get one.
 grid_magnets = true;
 // Top corners: open cups, the magnet drops in and a printed cap is glued into the socket on top
@@ -149,7 +149,7 @@ module grid_shell() {
 // Color regions: every cube carries the pattern; the space under the top takes the top color
 module color_cubes() per_cube() children();
 module color_core() translate([-in_x, -in_y, core_z]) cube([2*in_x, 2*in_y, S - top_thickness - core_z + eps]);
-m_trace = trace_on && !trace_as_relief;
+m_trace = red_dust_trail && !trace_as_relief;
 module m_reg_trace() per_cube() region_trace(trace_d);
 module grid_slot(k) {
   if (m_trace && trace_slot == k) intersection() { grid_shell(); m_reg_trace(); }

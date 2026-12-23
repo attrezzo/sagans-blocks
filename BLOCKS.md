@@ -6,7 +6,7 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 
 1. Keep all files of this folder together. Open the file from the "Open" column in OpenSCAD (2025 or newer).
 2. Show the Customizer panel: in the Window menu, make sure Customizer is not hidden.
-3. Set what the "Pick" column says. The panel shows spaces instead of underscores: `trace_on` is listed as "trace on".
+3. Set what the "Pick" column says. The panel shows spaces instead of underscores: `red_dust_trail` is listed as "red dust trail".
 4. Set `part` to the first name in the "Export" column, press F6 to render, then F7 to save the STL. Repeat for each name in the column.
 5. In the slicer, load all `color` files of one piece together as one object with several parts, and give each its own filament. Print the other parts separately.
 
@@ -36,17 +36,22 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 | <img src="pictures/each/star_glass.png" width="170" alt="star_glass"> | **star_glass** | `base-cube.scad` | `block = "star_glass"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
 | <img src="pictures/each/button_cap.png" width="170" alt="button_cap"> | **button_cap** | `base-cube.scad` | `block = "button_cap"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
 | <img src="pictures/each/boards.png" width="170" alt="boards"> | **boards** | `base-cube.scad` | `block = "boards"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/grassy_dirt.png" width="170" alt="grassy_dirt"> | **grassy_dirt** | `base-cube.scad` | `block = "grassy_dirt"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/gray_cobblestone.png" width="170" alt="gray_cobblestone"> | **gray_cobblestone** | `base-cube.scad` | `block = "gray_cobblestone"` | `shell_color_1`, `lid`, `magnet_cap` |
 | <img src="pictures/each/dirt.png" width="170" alt="dirt"> | **dirt** | `base-cube.scad` | `block = "dirt"` | `shell_color_1`, `lid`, `magnet_cap` |
 | <img src="pictures/each/p_clover.png" width="170" alt="clover block"> | **clover block** | `clover-block.scad` | nothing to pick | `face`, `middle` (print two faces and one middle) |
 
 ## Cube options
 
-These work with every block above. The trace and connector pictures use `shoreline`, the last one uses `plasma_pool` taken apart (`part = exploded`).
+These work with every block above. The yellow track and connector pictures use `shoreline`, the last one uses `plasma_pool` taken apart (`part = exploded`).
 A block without a third color has no `shell_color_3` or `top_lid_color_3`.
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/cube_trace.png" width="170" alt="signal trace"> | **signal trace** | `base-cube.scad` | `trace_on = true`<br>`trace_to_side_2 = true`<br>`trace_to_side_3 = true`<br>`trace_to_side_4 = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. The trace is the last color. |
+| <img src="pictures/each/cube_trail.png" width="170" alt="red dust trail"> | **red dust trail** | `base-cube.scad` | `block = "grassy_dirt"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. Works with every `block`; [this picture](pictures/red-dust-trail.png) shows them all. Set `trail_to_side_2` to `trail_to_side_5` for the sides it leads to. The trail is the last color. |
+| <img src="pictures/each/grassy_dirt_connectors_trail.png" width="170" alt="connector holes and red dust trail"> | **connector holes and red dust trail** | `base-cube.scad` | `block = "grassy_dirt"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`. The file opens with a hole in every side; set the ones you do not need to `none`. |
+| <img src="pictures/each/gray_cobblestone_connectors_trail.png" width="170" alt="connector holes and red dust trail"> | **connector holes and red dust trail** | `base-cube.scad` | `block = "gray_cobblestone"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `lid`. As above, on the gray stone. |
+| <img src="pictures/each/cube_trace.png" width="170" alt="yellow track"> | **yellow track** | `base-cube.scad` | `red_dust_trail = true`<br>`trail_look = "yellow_track"`<br>`trail_to_side_3 = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. Straight tracks in place of the red dust. |
 | <img src="pictures/each/snow_dirt.png" width="170" alt="snow top"> | **snow top** | `base-cube.scad` | `snow_top = true`<br>`block = "dirt"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap`. Works with any `block`; [this picture](pictures/snow.png) shows them all. If the block already has white, it needs no extra filament. |
 | <img src="pictures/each/cube_connectors.png" width="170" alt="connector holes"> | **connector holes** | `base-cube.scad` | `side_1_top = "male"`<br>`side_2_north = "male"`<br>`side_3_east = "male"`<br>`side_4_south = "female"`<br>`side_5_west = "female"`<br>`lid_connector = "female"` | `shell_color_1`, `shell_color_2`, `lid`. Use only the holes you need; set the others to `none`. |
 | <img src="pictures/each/two_lids.png" width="170" alt="two lids"> | **two lids** | `base-cube.scad` | `two_lids = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `top_lid_color_1`, `top_lid_color_2`, `top_lid_color_3`. For a top in one color use `top_lid`. No magnet caps. |

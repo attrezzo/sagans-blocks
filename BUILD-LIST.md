@@ -42,7 +42,7 @@ The three pins of every magnetic connector, in order:
 
 | Pin | Wire | Meaning |
 |---|---|---|
-| 1 | red | + "On": lights the signal trace and runs everything that is on |
+| 1 | red | + "On": lights the red dust trail and runs everything that is on |
 | 2 | black | - GND |
 | 3 | blue | + Bypass: tells some devices that the signal is "off", for example a servo that has to move back |
 
@@ -53,7 +53,7 @@ the other on the blue pin. Both lines leave through the same connector.
 
 ## Filament
 
-PLA, 0.4 mm nozzle, 0.2 mm layers. A block uses 1 to 3 colors, 4 with a signal trace.
+PLA, 0.4 mm nozzle, 0.2 mm layers. A block uses 1 to 3 colors, one more with a red dust trail.
 
 ## Safety
 
