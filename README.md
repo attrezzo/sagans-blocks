@@ -8,6 +8,8 @@ The blocks are inspired by Minecraft. The names, patterns and colors are our own
 
 Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, a battery-powered switch block, and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
 
+**[See every piece](BLOCKS.md)**, with a picture, its name in the menus, the file to open and the parts to export.
+
 ![The block patterns](pictures/blocks.png)
 
 > [!WARNING]

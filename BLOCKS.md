@@ -1,0 +1,95 @@
+# Block guide
+
+Every piece of the set, with the file to open, what to pick and what to export. The names are the ones in the files' menus.
+
+## How to configure and export a piece
+
+1. Keep all files of this folder together. Open the file from the "Open" column in OpenSCAD (2025 or newer).
+2. Show the Customizer panel: in the Window menu, make sure Customizer is not hidden.
+3. Set what the "Pick" column says. The panel shows spaces instead of underscores: `trace_on` is listed as "trace on".
+4. Set `part` to the first name in the "Export" column, press F6 to render, then F7 to save the STL. Repeat for each name in the column.
+5. In the slicer, load all `color` files of one piece together as one object with several parts, and give each its own filament. Print the other parts separately.
+
+`bash export.sh` does all of this for every piece and writes the files to `stl/`. Colors, magnet size and fit for the whole set are in `settings.scad` and `patterns.scad`.
+
+## Blocks
+
+`base-cube.scad` opens with a connector hole in every side. For a plain cube like these, also set `side_1_top`, `side_2_north`, `side_3_east`,
+`side_4_south`, `side_5_west` and `lid_connector` to `none`. A plain cube needs four magnet caps.
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/shoreline.png" width="170" alt="shoreline"> | **shoreline** | `base-cube.scad` | `block = "shoreline"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/basketweave.png" width="170" alt="basketweave"> | **basketweave** | `base-cube.scad` | `block = "basketweave"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/power_cell.png" width="170" alt="power_cell"> | **power_cell** | `base-cube.scad` | `block = "power_cell"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/plasma_pool.png" width="170" alt="plasma_pool"> | **plasma_pool** | `base-cube.scad` | `block = "plasma_pool"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap` |
+| <img src="pictures/each/rift_stone.png" width="170" alt="rift_stone"> | **rift_stone** | `base-cube.scad` | `block = "rift_stone"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/chevron_stone.png" width="170" alt="chevron_stone"> | **chevron_stone** | `base-cube.scad` | `block = "chevron_stone"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/seed_stone.png" width="170" alt="seed_stone"> | **seed_stone** | `base-cube.scad` | `block = "seed_stone"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/lantern_tile.png" width="170" alt="lantern_tile"> | **lantern_tile** | `base-cube.scad` | `block = "lantern_tile"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/fern_cap.png" width="170" alt="fern_cap"> | **fern_cap** | `base-cube.scad` | `block = "fern_cap"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap` |
+| <img src="pictures/each/scallop_cap.png" width="170" alt="scallop_cap"> | **scallop_cap** | `base-cube.scad` | `block = "scallop_cap"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/driftwood.png" width="170" alt="driftwood"> | **driftwood** | `base-cube.scad` | `block = "driftwood"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/facet_rock.png" width="170" alt="facet_rock"> | **facet_rock** | `base-cube.scad` | `block = "facet_rock"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/ice_ledge.png" width="170" alt="ice_ledge"> | **ice_ledge** | `base-cube.scad` | `block = "ice_ledge"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/strata.png" width="170" alt="strata"> | **strata** | `base-cube.scad` | `block = "strata"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap` |
+| <img src="pictures/each/star_glass.png" width="170" alt="star_glass"> | **star_glass** | `base-cube.scad` | `block = "star_glass"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/button_cap.png" width="170" alt="button_cap"> | **button_cap** | `base-cube.scad` | `block = "button_cap"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/boards.png" width="170" alt="boards"> | **boards** | `base-cube.scad` | `block = "boards"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/p_clover.png" width="170" alt="clover block"> | **clover block** | `clover-block.scad` | nothing to pick | `face`, `middle` (print two faces and one middle) |
+
+## Cube options
+
+These work with every block above. The first two pictures use `shoreline`, the third uses `plasma_pool` taken apart (`part = exploded`).
+A block without a third color has no `shell_color_3` or `top_lid_color_3`.
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/cube_trace.png" width="170" alt="signal trace"> | **signal trace** | `base-cube.scad` | `trace_on = true`<br>`trace_to_side_2 = true`<br>`trace_to_side_3 = true`<br>`trace_to_side_4 = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. The trace is the last color. |
+| <img src="pictures/each/cube_connectors.png" width="170" alt="connector holes"> | **connector holes** | `base-cube.scad` | `side_1_top = "male"`<br>`side_2_north = "male"`<br>`side_3_east = "male"`<br>`side_4_south = "female"`<br>`side_5_west = "female"`<br>`lid_connector = "female"` | `shell_color_1`, `shell_color_2`, `lid`. Use only the holes you need; set the others to `none`. |
+| <img src="pictures/each/two_lids.png" width="170" alt="two lids"> | **two lids** | `base-cube.scad` | `two_lids = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `top_lid_color_1`, `top_lid_color_2`, `top_lid_color_3`. For a top in one color use `top_lid`. No magnet caps. |
+
+## Grids and battery case
+
+`block` picks the pattern here too.
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/grid.png" width="170" alt="grid 3 x 3"> | **grid 3 x 3** | `grid.scad` | `cubes_x = 3`<br>`cubes_y = 3` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` (20 caps) |
+| <img src="pictures/each/grid_4x4.png" width="170" alt="grid 4 x 4"> | **grid 4 x 4** | `grid.scad` | `cubes_x = 4`<br>`cubes_y = 4` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` (28 caps) |
+| <img src="pictures/each/battery-case.png" width="170" alt="battery case with switch"> | **battery case with switch** | `battery-case.scad` | `power_top = "switch"` | `shell_color_1`, `shell_color_2`, `lid`, `base`, `handle`, `slider`, `magnet_cap` (18 caps) |
+| <img src="pictures/each/battery_lamp.png" width="170" alt="battery case with lamp"> | **battery case with lamp** | `battery-case.scad` | `power_top = "lamp"` | `shell_color_1`, `shell_color_2`, `lid`, `lamp_color_1`, `lamp_color_2`, `slider`, `magnet_cap` (18 caps) |
+
+## Scenery
+
+Each piece takes four glued magnets.
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/s_cave_spires.png" width="170" alt="cave_spires"> | **cave_spires** | `scenery.scad` | `piece = "cave_spires"` | `color_1` |
+| <img src="pictures/each/s_hanging_spires.png" width="170" alt="hanging_spires"> | **hanging_spires** | `scenery.scad` | `piece = "hanging_spires"` | `color_1`. Shown as printed; it hangs upside down in use. |
+| <img src="pictures/each/s_frost_crystals.png" width="170" alt="frost_crystals"> | **frost_crystals** | `scenery.scad` | `piece = "frost_crystals"` | `color_1`, `color_2` |
+| <img src="pictures/each/s_geode.png" width="170" alt="geode"> | **geode** | `scenery.scad` | `piece = "geode"` | `color_1`, `color_2` |
+| <img src="pictures/each/s_snow_figure.png" width="170" alt="snow_figure"> | **snow_figure** | `scenery.scad` | `piece = "snow_figure"` | `color_1`, `color_2`, `color_3` |
+| <img src="pictures/each/s_snowy_fir.png" width="170" alt="snowy_fir"> | **snowy_fir** | `scenery.scad` | `piece = "snowy_fir"` | `color_1`, `color_2` |
+| <img src="pictures/each/s_lichen_stones.png" width="170" alt="lichen_stones"> | **lichen_stones** | `scenery.scad` | `piece = "lichen_stones"` | `color_1`, `color_2` |
+| <img src="pictures/each/s_flame_vent.png" width="170" alt="flame_vent"> | **flame_vent** | `scenery.scad` | `piece = "flame_vent"` | `color_1`, `color_2`, `color_3` |
+| <img src="pictures/each/s_round_steps.png" width="170" alt="round_steps"> | **round_steps** | `scenery.scad` | `piece = "round_steps"` | `color_1` |
+| <img src="pictures/each/s_roof_lantern.png" width="170" alt="roof_lantern"> | **roof_lantern** | `scenery.scad` | `piece = "roof_lantern"` | `color_1`, `color_2` |
+| <img src="pictures/each/s_wall_ladder.png" width="170" alt="wall_ladder"> | **wall_ladder** | `scenery.scad` | `piece = "wall_ladder"` | `color_1`. Shown as printed; it goes upright on the side of a cube. |
+
+## Door, window and fences
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps) |
+| <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `frame`, `pane`, `cap` (4 caps) |
+| <img src="pictures/each/p_cross_fence.png" width="170" alt="cross_fence"> | **cross_fence** | `panels.scad` | `piece = "cross_fence"` | `print`, `cap` (4 caps) |
+| <img src="pictures/each/p_cross_corner.png" width="170" alt="cross_corner"> | **cross_corner** | `panels.scad` | `piece = "cross_corner"` | `corner_long`, `corner_short`, `cap` (6 caps) |
+
+## Wagon and ramp
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/cargo-tub.png" width="170" alt="cargo tub"> | **cargo tub** | `cargo-tub.scad` | nothing to pick | `solid` (the default; the picture shows `scene`, with rails and a cube) |
+| <img src="pictures/each/track-ramp.png" width="170" alt="track ramp"> | **track ramp** | `track-ramp.scad` | nothing to pick | the file as it opens |
