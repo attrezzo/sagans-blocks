@@ -8,9 +8,9 @@ Everything you need besides the printed parts. Plain cubes, grids, scenery and p
 |---|---|---|---|
 | Neodymium magnets, 3 mm diameter x 2 mm | [Amazon](https://www.amazon.com/dp/B0F13MN2SC) | almost every piece | Choose the 3 x 2 mm size. For another size, change `magnet_diameter` and `magnet_thickness` in `settings.scad`. |
 | Magnetic connector, 3 contacts, male and female half | [Adafruit 5360](https://www.adafruit.com/product/5360) | cubes with connector holes, battery case | The holes are made for a 15 x 4 x 3 mm housing; measure yours before printing. One half per hole, pushed in from the inside and held with a dot of CA glue. |
-| LED sequins | [Adafruit](https://www.adafruit.com/category/263) | cubes that light up | Sits inside the cube behind a translucent signal color. |
+| Small LED with a built-in resistor, such as an LED sequin | [Adafruit 1755](https://www.adafruit.com/product/1755) (red), [other colors](https://www.adafruit.com/category/263) | cubes that light up | Any color works. It must be small and include a resistor. Sits inside the cube behind a translucent signal color. |
 | USB-C battery pack with a slide switch, about 60 x 40 x 16 mm | [Amazon](https://www.amazon.com/dp/B0HNH4B9Y6) | battery case | The case was measured on this pack. Another pack needs other openings. |
-| Mini toggle switch, 3 pins, ON/ON (MTS-102), with nut | [Amazon](https://www.amazon.com/dp/B0799HC3VY) | battery case | 6 mm threaded bushing, body 13.2 x 7.9 x 9.5 mm. |
+| Mini toggle switch, 3 pins, ON/ON (MTS-102), with nut | [Amazon](https://www.amazon.com/dp/B0799HC3VY) | battery case | A second switch besides the one on the pack. It must be ON/ON: it sends power down one of two lines, so "off" can feed a bypass line. 6 mm threaded bushing, body 13.2 x 7.9 x 9.5 mm. |
 | Z-scale power chassis | [Amazon](https://www.amazon.com/dp/B076CRSCZW) | cargo tub | The tub's rough cut-out was scanned from this chassis. |
 | Z-scale track | [Amazon](https://www.amazon.com/dp/B006R0MEOW) | cargo tub, track ramp | |
 | Z-scale feeder cable | [Amazon](https://www.amazon.com/dp/B01NBCZS7X) | track | Brings power to the rails. |

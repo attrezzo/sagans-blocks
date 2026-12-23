@@ -63,7 +63,7 @@ To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's 
 
 ## Before you print the battery case or wagon
 
-Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down and needs supports inside.
+Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down and needs supports inside.
 
 **The wagon's chassis cut-out is rough.** It comes from an early 3D scan (`chassis_cut.stl`), so expect to trim or sand it to fit. A cleaner one will replace it after a better scan.
 

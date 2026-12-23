@@ -120,7 +120,7 @@ pad_size = 6; // [3:0.5:12]
 
 /* [Step guard] */
 // Walls around the pack, from the inside of the TOP (+Z) down to just above the lid. A foot on the block is carried by these walls and the lid to the floor, not by the pack.
-pack_guard = true;
+pack_guard = false;
 // Guard wall thickness (mm)
 guard_wall = 1.6; // [1:0.2:3]
 // Room between the guard walls and the pack (mm)
