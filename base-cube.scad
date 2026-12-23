@@ -99,11 +99,13 @@ trail_flat_margin = 0.3;
 // How thick the trail color stays under the trail (mm). The inside of the top is hollowed out over the trail down to this, so light gets through. 0 = no hollow, full thickness.
 trail_skin = 0.6; // [0:0.2:2.2]
 // Ribs across the hollow, like slicer infill, to keep the top strong: rib width (mm)
-trail_rib = 0.45; // [0:0.05:1.2]
+trail_rib = 0.8; // [0:0.05:1.2]
+// true = only the skin is in the trail color, and the ribs and rim behind it are in the color of the top: fewer filament changes, but less light
+trail_red_skin_only = false;
 // Distance between ribs (mm)
 trail_rib_gap = 3.0; // [1:0.2:6]
-// Solid rim left around the hollow, inside the trail outline (mm)
-trail_rim = 0.25; // [0.05:0.05:0.6]
+// Solid rim left around the hollow, inside the trail outline (mm). 0.05 is too thin to print, so the light reaches the edge of the trail; it only keeps the shape valid
+trail_rim = 0.05; // [0.05:0.05:0.6]
 // Red dust only: radius of the blob in the center (mm)
 trail_blob_radius = 2.6;
 // Red dust only: how far the trail wanders side to side (mm). It always meets the edge in the middle.
@@ -769,7 +771,11 @@ module straight_trace2d() {
     }
   }
 }
-trace_d_full = trail_depth <= 0 ? top_thickness + 2*eps : trail_depth;
+trace_color_on = red_dust_trail && !trace_as_relief;
+trace_thin_on = trace_color_on && trail_skin > 0 && trail_skin < top_thickness - 0.19;
+// trail_depth 0: red through the full top, so the ribs and the rim over the trail are red too and pass
+// light. trail_red_skin_only: red only as deep as trail_skin (ribs and rim in the top's colour).
+trace_d_full = trail_depth > 0 ? trail_depth : (trail_red_skin_only && trace_thin_on) ? trail_skin : top_thickness + 2*eps;
 // With two lids the trail's light path is in the top lid. On the sleeve's rim the red is only a few
 // layers deep, so it does not run down into the lid seat (hidden, and extra filament changes).
 trace_d = two_lids ? min(trace_d_full, max(first_layer_height, trail_skin > 0 ? trail_skin : 0.6)) : trace_d_full;
@@ -783,7 +789,6 @@ module region_trace(depth) {
 
 // The bed face stays flat (no texture) on the trail and a little around it, so the first layer of the
 // trail is solid red against the build plate.
-trace_color_on = red_dust_trail && !trace_as_relief;
 module trace_flat_zone() {
   if (trace_color_on) translate([0, 0, S - 1]) linear_extrude(2) offset(delta = trail_flat_margin) trace2d();
 }
@@ -791,7 +796,6 @@ module trace_flat_zone() {
 // (like slicer infill). It opens into the box, so it prints without support. Stays clear of the walls,
 // the top connector and the corner magnet cups. With two lids the hollow is in the top lid, inside
 // its plug walls, and the top lid gets no centre post (the light and the LED need that room).
-trace_thin_on = trace_color_on && trail_skin > 0 && trail_skin < top_thickness - 0.19;
 trace_thin_w = two_lids ? ci - 2 * (plug_clearance + plug_wall + 0.4) : ci - 1.2;
 module trace_thin2d() {
   keep = corner_magnets && magnet_top_corners ? magnet_pocket + magnet_cup_wall + (two_lids ? 1.0 : 0.6) : 0;

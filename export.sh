@@ -42,10 +42,12 @@ for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir l
   for k in 1 2 3 4; do out "scenery/${s}_color_$k" scenery.scad "piece=\"$s\"" "part=\"color_$k\""; done
   out "scenery/${s}_cover" scenery.scad "piece=\"$s\"" 'part="cover"'
 done
-for p in frame pane; do out "panels/diamond_window_$p" panels.scad 'piece="diamond_window"' "part=\"$p\""; done
+out panels/diamond_window panels.scad 'piece="diamond_window"' 'part="print"'
 out panels/swing_door panels.scad 'part="print"'
+out panels/door_window_cap panels.scad 'part="cap"'
+out panels/fence_cap panels.scad 'piece="cross_fence"' 'part="cap"'
 out panels/cross_fence panels.scad 'piece="cross_fence"' 'part="print"'
-for p in corner_long corner_short cap; do out "panels/$p" panels.scad 'piece="cross_corner"' "part=\"$p\""; done
+for p in corner_long corner_short; do out "panels/$p" panels.scad 'piece="cross_corner"' "part=\"$p\""; done
 for p in face middle; do out "clover-block/$p" clover-block.scad "part=\"$p\""; out "clover-block/leaves_$p" clover-block.scad 'block="leaves"' "part=\"$p\""; done
 # animals: load all color files of one part together
 a() { out "animals/$1" "$2" "${@:3}"; }

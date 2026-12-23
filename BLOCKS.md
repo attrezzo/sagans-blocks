@@ -111,12 +111,12 @@ The wall ladder needs its own cover (pick it, then export `cover`); all others s
 
 ## Door, window and fences
 
-Two magnets go in each corner pocket, and they have to point the right way: [this drawing](pictures/panel-magnets.png) shows how. Glue a cap over each pocket.
+Door and window: two magnets go in each corner pocket, and they have to point the right way: [this drawing](pictures/panel-magnets.png) shows how. Fences: one loose magnet in each corner. Glue a cap over every pocket: `door_window_cap.stl` for doors and windows, the bigger `fence_cap.stl` for fences.
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
 | <img src="pictures/each/p_swing_door.png" width="170" alt="swing_door"> | **swing_door** | `panels.scad` | `piece = "swing_door"` | `print`, `cap` (4 caps) |
-| <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `frame`, `pane`, `cap` (4 caps). Load frame and pane together as one object. |
+| <img src="pictures/each/p_diamond_window.png" width="170" alt="diamond_window"> | **diamond_window** | `panels.scad` | `piece = "diamond_window"` | `print`, `cap` (4 caps). The panes are open. For a clear pane set `window_pane = true`, export `frame` and `pane` instead of `print`, and load both as one object. |
 | <img src="pictures/each/p_cross_fence.png" width="170" alt="cross_fence"> | **cross_fence** | `panels.scad` | `piece = "cross_fence"` | `print`, `cap` (4 caps) |
 | <img src="pictures/each/p_cross_corner.png" width="170" alt="cross_corner"> | **cross_corner** | `panels.scad` | `piece = "cross_corner"` | `corner_long`, `corner_short`, `cap` (6 caps) |
 

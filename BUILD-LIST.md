@@ -29,8 +29,9 @@ Shops change their listings, so check the size and type before you order.
 | Grid 3 x 3 | 40 | 20 | |
 | Grid 4 x 4 | 56 | 28 | |
 | Battery case | 18 | 18 | 1 battery pack, 1 toggle switch with nut, 1 female connector half |
-| Door, window or fence | 8 | 4 (the cap from `panels.scad`) | |
-| Fence corner | 12 | 6 (the cap from `panels.scad`) | |
+| Door or window | 8 | 4 (`door_window_cap`) | |
+| Fence | 4 | 4 (`fence_cap`) | |
+| Fence corner | 6 | 6 (`fence_cap`) | |
 | Clover or leaves block | 8 | 0 | |
 | Each scenery piece | 4 | 0 | 1 glued `cover` |
 | Pig, sheep or cat | 8 | 0 | 2 printed keys; the lids close over the magnets |
@@ -39,7 +40,7 @@ Shops change their listings, so check the size and type before you order.
 | Wolf or dog | 4 | 0 | 2 glued `plate` |
 | Chicken, frog, lizard or axolotl | 0 | 0 | |
 
-The magnets stay loose in their chambers, except in the door, window and fences: there they are fixed, and [README.md](README.md#door-window-and-fences-fixed-magnets) shows which way they go. **Glue every lid, cap and cover that closes a magnet chamber**, with a few drops of super glue: on a cube the
+The magnets stay loose in their chambers, except in the door and the window: there they are fixed, and [README.md](README.md#door-and-window-fixed-magnets) shows which way they go. **Glue every lid, cap and cover that closes a magnet chamber**, with a few drops of super glue: on a cube the
 snap lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids. The battery case lid stays unglued so the pack can come out, so that block has magnets at the top only (`magnet_bottom = false`).
 
 These counts are for 3 x 2 mm magnets. For cubes, grids and the battery case OpenSCAD prints the exact numbers for your settings in its console.

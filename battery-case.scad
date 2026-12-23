@@ -189,9 +189,10 @@ show_names = false;
 // Settings of the base block that this file fixes (everything else follows base-cube.scad):
 cube_standalone = false;
 two_lids = false;   // this block has one lid; the base cube option must not leak in
-assert(!two_lids, "two_lids only works on the single cube (base-cube.scad)");
-red_dust_trail = false;
-assert(!red_dust_trail, "the battery case has no trail");
+red_dust_trail = false;    // no trail on this block (it would hollow the top of all twelve cubes)
+assert(!two_lids, "battery-case.scad has one lid: leave two_lids off");
+assert(!red_dust_trail, "battery-case.scad has no trail: leave red_dust_trail off");
+if (magnets && magnet_bottom) echo("WARNING: bottom magnets are on. They sit loose behind the lid, which is not glued on this block because the pack must come out. Glue a cover over each, or turn magnet_bottom off.");
 pry_notch = true;   // this lid has to come off again: the pack lives under it
 corner_magnets = false;       // this file places the magnet pockets itself (see "Corner magnets" above)
 boss_w = 10;                  // switch boss: narrower than on a cube, to stay clear of the OUT connector
