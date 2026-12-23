@@ -23,9 +23,8 @@ for p in shell_color_1 shell_color_2 lid; do
   out "grid-3x3/$p" grid.scad "part=\"$p\""
   out "grid-4x4/$p" grid.scad "part=\"$p\"" cubes_x=4 cubes_y=4
 done
-for p in shell_color_1 shell_color_2 lid base handle; do out "switch-cube/$p" switch-cube.scad "part=\"$p\""; done
-for p in shell_color_1 shell_color_2 shell_color_3 lid base handle; do out "switch-trace-2x1/$p" switch-trace-2x1.scad "part=\"$p\""; done
-for p in shell_color_1 shell_color_2 lid lamp_color_1 lamp_color_2 slider; do out "battery-case/$p" battery-case.scad "part=\"$p\""; done
+for p in shell_color_1 shell_color_2 lid base handle slider; do out "battery-case/$p" battery-case.scad "part=\"$p\""; done
+for p in lamp_color_1 lamp_color_2; do out "battery-case/lamp_instead_of_switch/$p" battery-case.scad 'power_top="lamp"' "part=\"$p\""; done
 for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir lichen_stones flame_vent round_steps roof_lantern wall_ladder; do
   for k in 1 2 3 4; do out "scenery/${s}_color_$k" scenery.scad "piece=\"$s\"" "part=\"color_$k\""; done
 done

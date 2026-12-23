@@ -1,15 +1,17 @@
 // Sagan's Blocks: Battery case: a 4 x 3 block that holds a USB-C battery pack, with a USB-C opening, a flush switch slider,
-// a connector output and a signal lamp on top. The pack positions below were measured on one specific pack; measure yours.
+// a connector output and a toggle switch on top. The pack positions below were measured on one specific pack; measure yours.
 //
 // Frame: millimetres. Origin = center of the BOTTOM (lid) face. LEFT/RIGHT = -X/+X, FRONT/BACK = -Y/+Y, TOP = +Z.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
 
 include <base-cube.scad>
+// The toggle switch with its housing plate and handle comes from switch-parts.scad in the same folder.
+include <switch-parts.scad>
 
 /* [Part to render] */
-// What to render. Print parts come out in print orientation: shell_color_1/2 (flipped, load together), lid, lamp_color_1/2 (load together), slider, magnet caps.
-part = "assembled"; // [assembled, exploded, section, port_section, fit, plate, shell, shell_color_1, shell_color_2, shell_color_3, shell_color_4, lid, lamp_color_1, lamp_color_2, slider, magnet_cap]
+// What to render. Print parts come out in print orientation: shell_color_1/2 (flipped, load together), lid, base (housing plate), handle, slider, magnet_cap, and lamp_color_1/2 (load together) if you pick the lamp.
+part = "assembled"; // [assembled, exploded, section, port_section, fit, plate, shell, shell_color_1, shell_color_2, shell_color_3, shell_color_4, lid, base, handle, lamp_color_1, lamp_color_2, slider, magnet_cap]
 // Show the scanned pack inside in the preview (preview only; no scan is included, so put your own beside this file)
 show_pack = false;
 // File name of the scan, beside this file
@@ -125,7 +127,9 @@ guard_wall = 1.6; // [1:0.2:3]
 guard_clear = 0.8; // [0.3:0.1:2]
 // Gap between the guard walls and the lid (mm)
 guard_lid_gap = 0.3; // [0.1:0.05:1]
-// Opening in the guard wall at the LEFT (-X) end for the wires to OUT (mm)
+// Also a wall across the LEFT (-X) end of the pack (off: only the two long walls)
+guard_end_wall = false;
+// Opening in that end wall for the wires to OUT (mm)
 guard_wire_gap = 12; // [4:1:30]
 
 /* [Output connector] */
@@ -134,9 +138,19 @@ out_gender = "female"; // [female, male]
 // Which cube along Y carries OUT (0 = FRONT row)
 out_row = 1; // [0:1:3]
 
+/* [Top switch] */
+// What stands on the TOP (+Z) near OUT: the toggle switch (print parts base and handle), a signal lamp, or nothing
+power_top = "switch"; // [switch, lamp, none]
+// Switch distance in from the LEFT (-X) face (mm). The switch body hangs between the OUT connector and the pack.
+toggle_in = 10.7; // [9:0.1:14]
+// Show a grey stand-in of the switch in the preview views
+show_switch = true;
+// Switch position in the preview, degrees (the real switch tilts about 12 each way)
+show_throw = 12; // [-12:1:12]
+
 /* [Lamp] */
 // Lamp on (a separate print that presses into a socket in the TOP (+Z))
-lamp_on = true;
+lamp_on = true;   // (only used when power_top is "lamp")
 // Lamp post diameter (mm)
 lamp_w = 3; // [2:0.25:5]
 // Post height above the block (mm)
@@ -174,6 +188,7 @@ show_names = false;
 // Settings of the base block that this file fixes (everything else follows base-cube.scad):
 cube_standalone = false;
 corner_magnets = false;       // this file places the magnet pockets itself (see "Corner magnets" above)
+boss_w = 10;                  // switch boss: narrower than on a cube, to stay clear of the OUT connector
 magnet_texture = "keep";      // the pockets always keep magnet_wall under the deepest texture
 side_1_top = "none"; side_2_north = "none"; side_3_east = "none"; side_4_south = "none"; side_5_west = "none"; lid_connector = "none";
 
@@ -223,6 +238,13 @@ plate_z0 = top_in - port_plate_h;
 
 out_c = [-BX/2, cy(out_row), ew_center_z];
 lamp_c = [-BX/2 + lamp_in, cy(out_row), S];
+toggle_on = power_top == "switch";
+lamp_show = power_top == "lamp" && lamp_on;
+toggle_c = [-BX/2 + toggle_in, cy(out_row)];
+// the switch pieces are drawn with the throw along X; here the throw runs along Y (FRONT/BACK), the switch body's short side along X
+module at_toggle() translate([toggle_c.x, toggle_c.y, 0]) rotate([0, 0, 90]) children();
+assert(!toggle_on || toggle_c.x - body_y/2 >= -BX/2 + wall + conn_depth + 0.5, "switch: the switch body hits the OUT connector, raise toggle_in");
+assert(!toggle_on || toggle_c.x + body_y/2 <= pdx - 0.5, "switch: the switch body hits the pack, lower toggle_in");
 pins = [for (x = pins_near ? hole_scan_x : [hole_scan_x[0]], y = hole_scan_y) from_scan([x, y, 0])];
 
 NAMES = [
@@ -259,6 +281,7 @@ function boxes_hit(A, B) = A[0].x < B[1].x && B[0].x < A[1].x && A[0].y < B[1].y
 keep_out = [
   [[plate_x0 - 0.6, plate_y[0] - 0.6, plate_z0 - 1], [BX/2, plate_y[1] + 0.6, S]],   // inner wall layer, USB, slider slot
   [[pdx, pdy - 0.5, S/2 + 0.8], [board_x + 0.3, pdy + 40.9, S]],                      // the pack (board and cell): no top pocket over it
+  if (power_top == "switch") [[-BX/2 + toggle_in - body_y/2 - 1.2, cy(out_row) - body_x/2 - 1, lid_thickness], [-BX/2 + toggle_in + body_y/2 + 1.2, cy(out_row) + body_x/2 + 1, S]],   // the switch
   [[-BX/2, out_c.y - conn_length/2 - 1.5, out_c.z - conn_length/2 - 1.5], [-BX/2 + wall + conn_depth + 1, out_c.y + conn_length/2 + 1.5, out_c.z + conn_length/2 + 1.5]]  // OUT
 ];
 function mag_ok(i, j, c) = len([for (k = keep_out) if (boxes_hit(mag_box(i, j, c), k)) 1]) == 0;
@@ -311,7 +334,7 @@ module port_cuts() {
   // slider slot: the slider plate plus its travel, through both layers
   translate([plate_x0 - 1, slot_lo, knob_c.z - slot_zh]) cube([BX/2 - plate_x0 + 2, slot_hi - slot_lo, 2*slot_zh]);
 }
-module lamp_socket() if (lamp_on) {
+module lamp_socket() if (lamp_show) {
   translate([lamp_c.x, lamp_c.y, top_in - 1]) cylinder(d = lamp_w + 2*lamp_clear, h = top_thickness + 2);
 }
 // Walls around the pack that carry a step from the TOP (+Z) to the lid (they stand straight up when printing)
@@ -322,7 +345,7 @@ module pack_guard_walls() if (pack_guard) {
   z0 = lid_thickness + guard_lid_gap; h = top_in - z0 + eps;
   gx = -in_x + plug_clearance + plug_wall + bead_depth + 0.6;     // clear of the lid's clip wall along the LEFT (-X) wall
   for (y = [guard_y0 - guard_wall, guard_y1]) translate([gx, y, z0]) cube([board_x - 1 - gx, guard_wall, h]);
-  for (s = [-1, 1]) translate([guard_x0 - guard_wall, s > 0 ? guard_wire_gap/2 : guard_y0 - eps, z0])
+  if (guard_end_wall) for (s = [-1, 1]) translate([guard_x0 - guard_wall, s > 0 ? guard_wire_gap/2 : guard_y0 - eps, z0])
     cube([guard_wall, (s > 0 ? guard_y1 + eps : -guard_wire_gap/2) - (s > 0 ? guard_wire_gap/2 : guard_y0 - eps), h]);
 }
 module pins_add() for (p = pins) translate([p.x, p.y, top_in - pin_h]) {
@@ -354,11 +377,13 @@ module shell4() {
       }
       port_plate();
       pack_guard_walls();
+      if (toggle_on) at_toggle() boss();
     }
     seam_grooves();
     port_cuts();
     at_face(out_face) conn_slot_local(wall);
     lamp_socket();
+    if (toggle_on) at_toggle() bushing_cut();
     for (i = [0:NX-1], j = [0:NY-1]) translate([cx(i), cy(j), 0]) {
       mag_shell_cut(mtop(i, j), mbot(i, j));
       for (k = ["x", "y"]) edge_cut(k, etop(i, j, k), ebot(i, j, k));
@@ -435,8 +460,13 @@ module scan_pack() translate([pdx, pdy, pdz]) import(pack_stl);
 module assembly4(dz = 0) {
   for (k = [0:len(slots)-1]) color(slots[k][1]) render(convexity = 10) shell4_slot(k);
   translate([0, 0, -dz]) color(slots[lid_slot][1]) render(convexity = 10) lid4();
-  if (lamp_on) translate([lamp_c.x, lamp_c.y, S + lamp_peg - top_thickness + dz*0.6]) {
+  if (lamp_show) translate([lamp_c.x, lamp_c.y, S + lamp_peg - top_thickness + dz*0.6]) {
     color(color_handle) lamp_body(0); color(color_signal) lamp_body(1);
+  }
+  if (toggle_on) at_toggle() {
+    translate([0, 0, S + dz*0.6]) color(color_housing) render(convexity = 10) base_part();
+    place_handle(show_throw, dz * 1.2) color(color_handle) render(convexity = 10) handle_part();
+    if (show_switch) color("silver") at_switch() switch_model(show_throw);
   }
   translate([dz * 0.6, 0, 0]) at_knob() color(color_slider) slider_part();
   for (i = [0:NX-1], j = [0:NY-1]) translate([cx(i), cy(j), dz*0.4]) color("#e8e8e8") { mag_caps_placed(mtop(i, j)); for (k = ["x", "y"]) edge_caps_placed(k, etop(i, j, k)); }
@@ -447,6 +477,9 @@ module cutter() translate([-BX, -BY, -30]) cube([2*BX, BY + knob_c.y, S + 60]);
 module place_shell4() translate([0, 0, S]) rotate([180, 0, 0]) children();
 module place_lid4() translate([0, -(BY + 8), 0]) children();
 module place_lamp4() translate([BX/2 + 10, BY/2 + 8, lamp_peg]) children();
+// base prints top down, handle with its closed end on the bed (hole opening up)
+module place_base4() translate([BX/2 + 14, BY/2 + 12, base_h]) rotate([180, 0, 0]) children();
+module place_handle4() translate([BX/2 + 30, BY/2 + 12, handle_len]) rotate([180, 0, 0]) children();
 // slider prints with its outside face on the bed: +X (outside) turned to -Z
 module place_slider4() translate([BX/2 + 20, BY/2 + 8, 0]) rotate([0, 90, 0]) children();
 
@@ -463,7 +496,8 @@ else if (part == "fit") {   // the pack in place; the block and lid cut open thr
 else if (part == "plate") {
   place_shell4() for (k = [0:len(slots)-1]) color(slots[k][1]) render(convexity = 10) shell4_slot(k);
   place_lid4() color(slots[lid_slot][1]) render(convexity = 10) lid4();
-  if (lamp_on) place_lamp4() { color(color_handle) lamp_body(0); color(color_signal) lamp_body(1); }
+  if (lamp_show) place_lamp4() { color(color_handle) lamp_body(0); color(color_signal) lamp_body(1); }
+  if (toggle_on) { place_base4() color(color_housing) base_part(); place_handle4() color(color_handle) handle_part(); }
   place_slider4() translate([-slider_x1, 0, 0]) color(color_slider) slider_part();
   for (k = [0:1:n_caps - 1]) translate([BX/2 + 6 + (k % 4) * (mag_cap_w + 2), -BY/2 + floor(k / 4) * (mag_cap_w + 2), 0]) color("#e8e8e8") mag_cap();
 }
@@ -471,8 +505,10 @@ else if (part == "shell") render(convexity = 10) shell4();
 else if (part == "shell_color_1") place_shell4() render(convexity = 10) shell4_slot(0);
 else for (k = [2:4]) if (part == str("shell_color_", k)) place_shell4() render(convexity = 10) shell4_slot(k - 1);
 if (part == "lid") place_lid4() render(convexity = 10) lid4();
-else if (part == "lamp_color_1") place_lamp4() lamp_body(0);
-else if (part == "lamp_color_2") place_lamp4() lamp_body(1);
+else if (part == "base") { if (toggle_on) place_base4() base_part(); }
+else if (part == "handle") { if (toggle_on) place_handle4() handle_part(); }
+else if (part == "lamp_color_1") { if (lamp_show) place_lamp4() lamp_body(0); }
+else if (part == "lamp_color_2") { if (lamp_show) place_lamp4() lamp_body(1); }
 else if (part == "slider") place_slider4() translate([-slider_x1, 0, 0]) slider_part();
 else if (part == "magnet_cap") mag_cap();
 

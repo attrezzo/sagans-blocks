@@ -6,7 +6,7 @@ The blocks are inspired by Minecraft. The names, patterns and colors are our own
 
 *NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.*
 
-Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, switches, a battery case and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
+Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, a battery-powered switch block, and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
 
 ![The block patterns](pictures/blocks.png)
 
@@ -18,6 +18,10 @@ Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, s
 ## Status
 
 This is a first release. An earlier version of the basic cube, with its snap lid and corner magnets, has been printed and put together. The new patterns and most of the other pieces have only been checked on the computer, so print one before you print twenty.
+
+## What to buy
+
+Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIST.md) has every part, where to get it and how many each piece takes.
 
 ## Print your first cube
 
@@ -41,9 +45,8 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | `patterns.scad` | The block patterns and their colors |
 | `base-cube.scad` | One cube, with optional connectors, signal trace and a second lid on top (`two_lids`) |
 | `grid.scad` | Several cubes printed as one piece, 3 x 3 or 4 x 4 for example |
-| `switch-cube.scad` | A cube with an MTS-102 mini toggle switch |
-| `switch-trace-2x1.scad` | A switch cube joined to a signal-trace cube |
-| `battery-case.scad` | A 4 x 3 block for a USB-C battery pack, with a switch slider and lamp |
+| `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, with `power_top`) |
+| `switch-parts.scad` | The toggle switch cut-out, housing plate and handle that the battery case uses. Draws nothing by itself |
 | `scenery.scad` | Pieces that stand on, hang from or clip to a cube, such as trees, crystals, steps, a lantern and a ladder |
 | `panels.scad` | A door on a printed hinge, a window, a fence and a fence corner, with magnets in their frames and posts |
 | `clover-block.scad` | A light cube printed with infill, glued together from two faces and a middle |
@@ -54,7 +57,7 @@ To use a different magnet, set `magnet_diameter` and `magnet_thickness` in `sett
 
 To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's path if it is not found.
 
-![Grids, switches, battery case and wagon](pictures/machines.png)
+![Grids, battery case with switch, and wagon](pictures/machines.png)
 
 ![Scenery](pictures/scenery.png)
 

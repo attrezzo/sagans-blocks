@@ -6,7 +6,7 @@
 //   settings.scad            <- this file
 //     patterns.scad          <- the 16 block patterns and their colors
 //       base-cube.scad       <- the base cube (includes both)
-//         grid.scad, switch-cube.scad, switch-trace-2x1.scad, battery-case.scad, scenery.scad
+//         grid.scad, battery-case.scad (which also includes switch-parts.scad), scenery.scad
 //   cargo-tub.scad takes the cube size from settings.scad; track-ramp.scad stands on its own.
 //
 // Keep all the files in one folder. This file draws nothing by itself. The Customizer only lists the settings of the
