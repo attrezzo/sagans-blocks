@@ -19,7 +19,7 @@ pack_stl = "pack_preview.stl";
 
 /* [Block] */
 // Block look (texture and colours)
-block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt, molten_rock, ember_crust, cinder_rock, amber_ore, glow_crystal, moss_cinder, lichen_cinder, log, shard_ore, snowcap, sandstone, night_glass, mushroom, planks, red_dust_block]
 // Cubes along X
 cubes_x = 4; // [3:1:5]
 // Cubes along Y
@@ -139,8 +139,9 @@ out_gender = "female"; // [female, male]
 out_row = 1; // [0:1:3]
 
 /* [Top switch] */
-// What stands on the TOP (+Z) near OUT: the toggle switch (print parts base and handle), a signal lamp, or nothing
-power_top = "switch"; // [switch, lamp, none]
+// What stands on the TOP (+Z) near OUT: the toggle switch (print parts base and handle), a signal lamp, or nothing.
+// square_switch = the same switch with a plain square plate and handle; square_lamp = a square post with a red head
+power_top = "switch"; // [switch, lamp, square_switch, square_lamp, none]
 // Switch distance in from the LEFT (-X) face (mm). The switch body hangs between the OUT connector and the pack.
 toggle_in = 10.7; // [9:0.1:14]
 // Show a grey stand-in of the switch in the preview views
@@ -150,7 +151,7 @@ show_throw = 12; // [-12:1:12]
 
 /* [Lamp] */
 // Lamp on (a separate print that presses into a socket in the TOP (+Z))
-lamp_on = true;   // (only used when power_top is "lamp")
+lamp_on = true;   // (only used when power_top is a lamp)
 // Lamp post diameter (mm)
 lamp_w = 3; // [2:0.25:5]
 // Post height above the block (mm)
@@ -163,7 +164,7 @@ lamp_peg = 2; // [1:0.1:2.2]
 lamp_clear = 0.1; // [0:0.05:0.4]
 // Colored skin around the signal core of the lamp (mm); the core runs from the peg bottom up into the head so the top glows
 lamp_skin = 0.4; // [0:0.05:1.2]
-// How far the lamp head stands out past the post (mm)
+// Round lamp only: how far its head stands out past the post (mm)
 lamp_flare = 0.8; // [0:0.1:1.4]
 // Lamp distance in from the LEFT (-X) face (mm, 10 = centre of the cube)
 lamp_in = 10; // [3:0.5:17]
@@ -240,8 +241,13 @@ plate_z0 = top_in - port_plate_h;
 
 out_c = [-BX/2, cy(out_row), ew_center_z];
 lamp_c = [-BX/2 + lamp_in, cy(out_row), S];
-toggle_on = power_top == "switch";
-lamp_show = power_top == "lamp" && lamp_on;
+function switch_square() = power_top == "square_switch";
+lamp_square = power_top == "square_lamp";
+toggle_on = power_top == "switch" || switch_square();
+color_plate = switch_square() ? "#7f7f7f" : color_housing;
+color_grip = switch_square() || lamp_square ? "#9c7a4a" : color_handle;
+color_glow = lamp_square ? color_trail : color_signal;
+lamp_show = (power_top == "lamp" || lamp_square) && lamp_on;
 toggle_c = [-BX/2 + toggle_in, cy(out_row)];
 // the switch pieces are drawn with the throw along X; here the throw runs along Y (FRONT/BACK), the switch body's short side along X
 module at_toggle() translate([toggle_c.x, toggle_c.y, 0]) rotate([0, 0, 90]) children();
@@ -283,7 +289,7 @@ function boxes_hit(A, B) = A[0].x < B[1].x && B[0].x < A[1].x && A[0].y < B[1].y
 keep_out = [
   [[plate_x0 - 0.6, plate_y[0] - 0.6, plate_z0 - 1], [BX/2, plate_y[1] + 0.6, S]],   // inner wall layer, USB, slider slot
   [[pdx, pdy - 0.5, S/2 + 0.8], [board_x + 0.3, pdy + 40.9, S]],                      // the pack (board and cell): no top pocket over it
-  if (power_top == "switch") [[-BX/2 + toggle_in - body_y/2 - 1.2, cy(out_row) - body_x/2 - 1, lid_thickness], [-BX/2 + toggle_in + body_y/2 + 1.2, cy(out_row) + body_x/2 + 1, S]],   // the switch
+  if (power_top == "switch" || power_top == "square_switch") [[-BX/2 + toggle_in - body_y/2 - 1.2, cy(out_row) - body_x/2 - 1, lid_thickness], [-BX/2 + toggle_in + body_y/2 + 1.2, cy(out_row) + body_x/2 + 1, S]],   // the switch
   [[-BX/2, out_c.y - conn_length/2 - 1.5, out_c.z - conn_length/2 - 1.5], [-BX/2 + wall + conn_depth + 1, out_c.y + conn_length/2 + 1.5, out_c.z + conn_length/2 + 1.5]]  // OUT
 ];
 function mag_ok(i, j, c) = len([for (k = keep_out) if (boxes_hit(mag_box(i, j, c), k)) 1]) == 0;
@@ -337,7 +343,9 @@ module port_cuts() {
   translate([plate_x0 - 1, slot_lo, knob_c.z - slot_zh]) cube([BX/2 - plate_x0 + 2, slot_hi - slot_lo, 2*slot_zh]);
 }
 module lamp_socket() if (lamp_show) {
-  translate([lamp_c.x, lamp_c.y, top_in - 1]) cylinder(d = lamp_w + 2*lamp_clear, h = top_thickness + 2);
+  w = lamp_w + 2*lamp_clear;
+  if (lamp_square) translate([lamp_c.x - w/2, lamp_c.y - w/2, top_in - 1]) cube([w, w, top_thickness + 2]);
+  else translate([lamp_c.x, lamp_c.y, top_in - 1]) cylinder(d = lamp_w + 2*lamp_clear, h = top_thickness + 2);
 }
 // Walls around the pack that carry a step from the TOP (+Z) to the lid (they stand straight up when printing)
 guard_y0 = pdy - 0.5 - guard_clear;            // pack edges with clearance
@@ -425,8 +433,21 @@ module lid4() {
   }
 }
 
-// Lamp: a round post with a flared head and a peg, standing on its peg (print as it stands)
-module lamp_body(k) {
+// Square lamp: a square post with a square head on top, same peg and core
+module square_lamp_body(k) {
+  c = lamp_w - 2*lamp_skin;
+  if (k == 0) difference() {
+    translate([-lamp_w/2, -lamp_w/2, -lamp_peg]) cube([lamp_w, lamp_w, lamp_peg + lamp_post]);
+    if (lamp_skin > 0) translate([-c/2, -c/2, -lamp_peg - 1]) cube([c, c, lamp_peg + lamp_post + 2]);
+  } else {
+    if (lamp_skin > 0) translate([-c/2, -c/2, -lamp_peg]) cube([c, c, lamp_peg + lamp_post + eps]);
+    translate([-lamp_w/2, -lamp_w/2, lamp_post]) cube([lamp_w, lamp_w, lamp_head]);
+  }
+}
+// Both lamps stand on their peg (print them as they stand)
+module lamp_body(k) { if (lamp_square) square_lamp_body(k); else round_lamp_body(k); }
+// Round lamp: a round post with a flared head
+module round_lamp_body(k) {
   c = lamp_w - 2*lamp_skin;                    // signal core diameter
   f = min(lamp_flare, lamp_head / 3);
   if (k == 0) difference() {                     // the post: a skin around the core
@@ -463,11 +484,11 @@ module assembly4(dz = 0) {
   for (k = [0:len(slots)-1]) color(slots[k][1]) render(convexity = 10) shell4_slot(k);
   translate([0, 0, -dz]) color(slots[lid_slot][1]) render(convexity = 10) lid4();
   if (lamp_show) translate([lamp_c.x, lamp_c.y, S + lamp_peg - top_thickness + dz*0.6]) {
-    color(color_handle) lamp_body(0); color(color_signal) lamp_body(1);
+    color(color_grip) lamp_body(0); color(color_glow) lamp_body(1);
   }
   if (toggle_on) at_toggle() {
-    translate([0, 0, S + dz*0.6]) color(color_housing) render(convexity = 10) base_part();
-    place_handle(show_throw, dz * 1.2) color(color_handle) render(convexity = 10) handle_part();
+    translate([0, 0, S + dz*0.6]) color(color_plate) render(convexity = 10) base_part();
+    place_handle(show_throw, dz * 1.2) color(color_grip) render(convexity = 10) handle_part();
     if (show_switch) color("silver") at_switch() switch_model(show_throw);
   }
   translate([dz * 0.6, 0, 0]) at_knob() color(color_slider) slider_part();
@@ -498,8 +519,8 @@ else if (part == "fit") {   // the pack in place; the block and lid cut open thr
 else if (part == "plate") {
   place_shell4() for (k = [0:len(slots)-1]) color(slots[k][1]) render(convexity = 10) shell4_slot(k);
   place_lid4() color(slots[lid_slot][1]) render(convexity = 10) lid4();
-  if (lamp_show) place_lamp4() { color(color_handle) lamp_body(0); color(color_signal) lamp_body(1); }
-  if (toggle_on) { place_base4() color(color_housing) base_part(); place_handle4() color(color_handle) handle_part(); }
+  if (lamp_show) place_lamp4() { color(color_grip) lamp_body(0); color(color_glow) lamp_body(1); }
+  if (toggle_on) { place_base4() color(color_plate) base_part(); place_handle4() color(color_grip) handle_part(); }
   place_slider4() translate([-slider_x1, 0, 0]) color(color_slider) slider_part();
   for (k = [0:1:n_caps - 1]) translate([BX/2 + 6 + (k % 4) * (mag_cap_w + 2), -BY/2 + floor(k / 4) * (mag_cap_w + 2), 0]) color("#e8e8e8") mag_cap();
 }

@@ -18,7 +18,7 @@ cubes_x = 3; // [1:1:6]
 cubes_y = 3; // [1:1:6]
 // (the groove between cubes, seam_w and seam_d, is set in settings.scad)
 // Which block the cubes are
-block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt, molten_rock, ember_crust, cinder_rock, amber_ore, glow_crystal, moss_cinder, lichen_cinder, log, shard_ore, snowcap, sandstone, night_glass, mushroom, planks, red_dust_block]
 // Loose magnets at every cube corner on the outside edge of the grid. Corners inside the grid never get one.
 grid_magnets = true;
 // Top corners: open cups, the magnet drops in and a printed cap is glued into the socket on top

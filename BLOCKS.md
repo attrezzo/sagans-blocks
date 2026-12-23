@@ -10,6 +10,8 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 4. Set `part` to the first name in the "Export" column, press F6 to render, then F7 to save the STL. Repeat for each name in the column.
 5. In the slicer, open the piece's `.3mf` from `stl/` (`export.sh` makes it): every color is its own body with its own filament number, `color_1` = filament 1. Or load all `color` STL files of one piece together as one object with several parts, and give each its own filament. Print the other parts separately. Don't use the colored 3MF that OpenSCAD can export: it only stores colors on the surface, so the slicer guesses how deep they go and gets the layers above the first one wrong.
 
+On Windows there is a shorter way for steps 4 and 5: save the `.scad` file with your picks in it, then drag it onto `Export block for slicer.bat`. The `.3mf` and the other parts land in `export/`.
+
 `bash export.sh` does all of this for every piece and writes the files to `stl/`. Colors, magnet size and fit for the whole set are in `settings.scad`. To change the colors, detail or texture of one block, edit its line in `block-looks.scad`.
 
 ## Blocks
@@ -42,7 +44,23 @@ With `two_lids`, glue both lids. This goes for the grids too. Only the battery c
 | <img src="pictures/each/grassy_dirt.png" width="170" alt="grassy_dirt"> | **grassy_dirt** | `base-cube.scad` | `block = "grassy_dirt"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
 | <img src="pictures/each/gray_cobblestone.png" width="170" alt="gray_cobblestone"> | **gray_cobblestone** | `base-cube.scad` | `block = "gray_cobblestone"` | `shell_color_1`, `lid`, `magnet_cap` |
 | <img src="pictures/each/dirt.png" width="170" alt="dirt"> | **dirt** | `base-cube.scad` | `block = "dirt"` | `shell_color_1`, `lid`, `magnet_cap` |
-| <img src="pictures/each/p_clover.png" width="170" alt="clover block"> | **clover block** | `clover-block.scad` | nothing to pick | `face`, `middle` (print two faces and one middle) |
+| <img src="pictures/each/molten_rock.png" width="170" alt="molten_rock"> | **molten_rock** | `base-cube.scad` | `block = "molten_rock"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap` |
+| <img src="pictures/each/ember_crust.png" width="170" alt="ember_crust"> | **ember_crust** | `base-cube.scad` | `block = "ember_crust"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/cinder_rock.png" width="170" alt="cinder_rock"> | **cinder_rock** | `base-cube.scad` | `block = "cinder_rock"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/amber_ore.png" width="170" alt="amber_ore"> | **amber_ore** | `base-cube.scad` | `block = "amber_ore"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/glow_crystal.png" width="170" alt="glow_crystal"> | **glow_crystal** | `base-cube.scad` | `block = "glow_crystal"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/moss_cinder.png" width="170" alt="moss_cinder"> | **moss_cinder** | `base-cube.scad` | `block = "moss_cinder"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap` |
+| <img src="pictures/each/lichen_cinder.png" width="170" alt="lichen_cinder"> | **lichen_cinder** | `base-cube.scad` | `block = "lichen_cinder"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/log.png" width="170" alt="log"> | **log** | `base-cube.scad` | `block = "log"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/shard_ore.png" width="170" alt="shard_ore"> | **shard_ore** | `base-cube.scad` | `block = "shard_ore"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/snowcap.png" width="170" alt="snowcap"> | **snowcap** | `base-cube.scad` | `block = "snowcap"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/sandstone.png" width="170" alt="sandstone"> | **sandstone** | `base-cube.scad` | `block = "sandstone"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap` |
+| <img src="pictures/each/night_glass.png" width="170" alt="night_glass"> | **night_glass** | `base-cube.scad` | `block = "night_glass"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/mushroom.png" width="170" alt="mushroom"> | **mushroom** | `base-cube.scad` | `block = "mushroom"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
+| <img src="pictures/each/planks.png" width="170" alt="planks"> | **planks** | `base-cube.scad` | `block = "planks"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/red_dust_block.png" width="170" alt="red_dust_block"> | **red_dust_block** | `base-cube.scad` | `block = "red_dust_block"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/p_clover.png" width="170" alt="clover block"> | **clover block** | `clover-block.scad` | `block = "clover"` | `face`, `middle` (print two faces and one middle) |
+| <img src="pictures/each/p_leaves.png" width="170" alt="leaves block"> | **leaves block** | `clover-block.scad` | `block = "leaves"` | `face`, `middle` (print two faces and one middle) |
 
 ## Cube options
 
@@ -51,7 +69,7 @@ A block without a third color has no `shell_color_3` or `top_lid_color_3`.
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/cube_trail.png" width="170" alt="red dust trail"> | **red dust trail** | `base-cube.scad` | `block = "grassy_dirt"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. Works with every `block`; [this picture](pictures/red-dust-trail.png) shows them all. Set `trail_to_side_2` to `trail_to_side_5` for the sides it leads to. The trail is the last color. |
+| <img src="pictures/each/cube_trail.png" width="170" alt="red dust trail"> | **red dust trail** | `base-cube.scad` | `block = "grassy_dirt"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. Works with every `block` (on `mushroom` and `red_dust_block`, which are red themselves, it shows as relief in the same filament); [this picture](pictures/red-dust-trail.png) shows them all. Set `trail_to_side_2` to `trail_to_side_5` for the sides it leads to. The trail is the last color. |
 | <img src="pictures/each/grassy_dirt_connectors_trail.png" width="170" alt="connector holes and red dust trail"> | **connector holes and red dust trail** | `base-cube.scad` | `block = "grassy_dirt"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`. The file opens with a hole in each of the four sides; set the ones you do not need to `none`. Leave `side_1_top` at `none`: a hole in the top cuts the middle out of the trail. |
 | <img src="pictures/each/gray_cobblestone_connectors_trail.png" width="170" alt="connector holes and red dust trail"> | **connector holes and red dust trail** | `base-cube.scad` | `block = "gray_cobblestone"`<br>`red_dust_trail = true` | `shell_color_1`, `shell_color_2`, `lid`. As above, on the gray stone. |
 | <img src="pictures/each/cube_trace.png" width="170" alt="yellow track"> | **yellow track** | `base-cube.scad` | `red_dust_trail = true`<br>`trail_look = "yellow_track"`<br>`trail_to_side_3 = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. Straight tracks in place of the red dust. |
@@ -69,11 +87,13 @@ A block without a third color has no `shell_color_3` or `top_lid_color_3`.
 | <img src="pictures/each/grid_4x4.png" width="170" alt="grid 4 x 4"> | **grid 4 x 4** | `grid.scad` | `cubes_x = 4`<br>`cubes_y = 4` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` (28 caps) |
 | <img src="pictures/each/battery-case.png" width="170" alt="battery case with switch"> | **battery case with switch** | `battery-case.scad` | `power_top = "switch"` | `shell_color_1`, `shell_color_2`, `lid`, `base`, `handle`, `slider`, `magnet_cap` (18 caps) |
 | <img src="pictures/each/battery_lamp.png" width="170" alt="battery case with lamp"> | **battery case with lamp** | `battery-case.scad` | `power_top = "lamp"` | `shell_color_1`, `shell_color_2`, `lid`, `lamp_color_1`, `lamp_color_2`, `slider`, `magnet_cap` (18 caps) |
+| <img src="pictures/each/battery_square_switch.png" width="170" alt="battery case with square switch"> | **battery case with square switch** | `battery-case.scad` | `power_top = "square_switch"` | `shell_color_1`, `shell_color_2`, `lid`, `base`, `handle`, `slider`, `magnet_cap` (18 caps). Same switch and same hole, square plate and handle. |
+| <img src="pictures/each/battery_square_lamp.png" width="170" alt="battery case with square lamp"> | **battery case with square lamp** | `battery-case.scad` | `power_top = "square_lamp"` | `shell_color_1`, `shell_color_2`, `lid`, `lamp_color_1`, `lamp_color_2`, `slider`, `magnet_cap` (18 caps) |
 
 ## Scenery
 
 Each piece stands on a plate with four loose magnets. Turn the piece over, drop one magnet into each chamber, then glue the `cover` on with a few drops of super glue.
-The wall ladder needs its own cover (pick it, then export `cover`).
+The wall ladder and the snow figure need their own cover (pick the piece, then export `cover`).
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
@@ -126,5 +146,6 @@ Print them with supports off. Use a brim for the wolf, the dog, the chicken and 
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
-| <img src="pictures/each/cargo-tub.png" width="170" alt="cargo tub"> | **cargo tub** | `cargo-tub.scad` | nothing to pick | `print` (rim on the bed; the picture shows `scene`, with rails and a cube) |
+| <img src="pictures/each/cargo-tub.png" width="170" alt="cargo tub, planks"> | **cargo tub, planks** | `cargo-tub.scad` | `style = "planks"` | `print` (rim on the bed; the picture shows `scene`, with rails and a cube) |
+| <img src="pictures/each/tub_plates.png" width="170" alt="cargo tub, plates"> | **cargo tub, plates** | `cargo-tub.scad` | `style = "plates"` | `print` (rim on the bed) |
 | <img src="pictures/each/track-ramp.png" width="170" alt="track ramp"> | **track ramp** | `track-ramp.scad` | nothing to pick | the file as it opens |

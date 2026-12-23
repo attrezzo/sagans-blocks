@@ -14,7 +14,8 @@ make_part() { # folder/name file settings...
 }
 none=('side_1_top="none"' 'side_2_north="none"' 'side_3_east="none"' 'side_4_south="none"' 'side_5_west="none"' 'lid_connector="none"')
 all=('side_1_top="male"' 'lid_connector="female"')   # the four sides are open already
-for b in shoreline cobblestone power_cell plasma_pool rift_stone chevron_stone seed_stone lantern_tile fern_cap scallop_cap driftwood facet_rock ice_ledge strata star_glass button_cap boards dirt grassy_dirt gray_cobblestone; do
+for b in shoreline cobblestone power_cell plasma_pool rift_stone chevron_stone seed_stone lantern_tile fern_cap scallop_cap driftwood facet_rock ice_ledge strata star_glass button_cap boards dirt grassy_dirt gray_cobblestone \
+  molten_rock ember_crust cinder_rock amber_ore glow_crystal moss_cinder lichen_cinder log shard_ore snowcap sandstone night_glass mushroom planks red_dust_block; do
   for k in 1 2 3; do out "blocks/${b}_color_$k" base-cube.scad "block=\"$b\"" "part=\"shell_color_$k\"" "${none[@]}"; done
   out "blocks/${b}_lid" base-cube.scad "block=\"$b\"" 'part="lid"' "${none[@]}"
 done
@@ -35,6 +36,8 @@ for p in shell_color_1 shell_color_2 lid; do
 done
 for p in shell_color_1 shell_color_2 lid base handle slider; do out "battery-case/$p" battery-case.scad "part=\"$p\""; done
 for p in shell_color_1 shell_color_2 lamp_color_1 lamp_color_2; do out "battery-case/lamp_instead_of_switch/$p" battery-case.scad 'power_top="lamp"' "part=\"$p\""; done
+for p in base handle; do out "battery-case/square_switch_instead_of_switch/$p" battery-case.scad 'power_top="square_switch"' "part=\"$p\""; done
+for p in shell_color_1 shell_color_2 lamp_color_1 lamp_color_2; do out "battery-case/square_lamp_instead_of_switch/$p" battery-case.scad 'power_top="square_lamp"' "part=\"$p\""; done
 for s in cave_spires hanging_spires frost_crystals geode snow_figure snowy_fir lichen_stones flame_vent round_steps roof_lantern wall_ladder; do
   for k in 1 2 3 4; do out "scenery/${s}_color_$k" scenery.scad "piece=\"$s\"" "part=\"color_$k\""; done
   out "scenery/${s}_cover" scenery.scad "piece=\"$s\"" 'part="cover"'
@@ -43,7 +46,7 @@ for p in frame pane; do out "panels/diamond_window_$p" panels.scad 'piece="diamo
 out panels/swing_door panels.scad 'part="print"'
 out panels/cross_fence panels.scad 'piece="cross_fence"' 'part="print"'
 for p in corner_long corner_short cap; do out "panels/$p" panels.scad 'piece="cross_corner"' "part=\"$p\""; done
-for p in face middle; do out "clover-block/$p" clover-block.scad "part=\"$p\""; done
+for p in face middle; do out "clover-block/$p" clover-block.scad "part=\"$p\""; out "clover-block/leaves_$p" clover-block.scad 'block="leaves"' "part=\"$p\""; done
 # animals: load all color files of one part together
 a() { out "animals/$1" "$2" "${@:3}"; }
 for n in pig sheep cat cow; do for h in front rear; do
@@ -58,6 +61,7 @@ for k in 1 2 3; do a "axolotl/axolotl_color_$k" axolotl.scad "part=\"color_$k\""
 for n in frog lizard chicken; do for k in 1 2 3 4; do a "$n/${n}_color_$k" small-animals.scad "animal=\"$n\"" "part=\"color_$k\""; done; done
 for n in wolf dog; do for p in front_color_1 front_color_2 front_color_3 front_color_4 rear_color_1 rear_color_2 plate; do a "$n/${n}_$p" wolf-dog.scad "animal=\"$n\"" "part=\"$p\""; done; done
 out cart/cargo-tub cargo-tub.scad 'part="print"'
+out cart/cargo-tub_plates cargo-tub.scad 'style="plates"' 'part="print"'
 out cart/track-ramp track-ramp.scad
 wait
 n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"

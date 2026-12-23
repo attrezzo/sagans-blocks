@@ -1,5 +1,5 @@
-// Sagan's Blocks: Toggle switch parts: an MTS-102 mini toggle switch hangs under the top of a block by its threaded bushing. A round housing
-// plate hides the nut, and a six-sided handle presses onto the switch's metal lever.
+// Sagan's Blocks: Toggle switch parts: an MTS-102 mini toggle switch hangs under the top of a block by its threaded bushing. A housing
+// plate hides the nut, and a handle presses onto the switch's metal lever.
 //
 // This file draws nothing by itself. A block file includes it AFTER base-cube.scad and places the pieces:
 //   bushing_cut()  hole through the top for the bushing        boss()          extra thickness under the top
@@ -42,8 +42,10 @@ boss_h = 1.5; // [0:0.1:4]
 boss_w = 12; // [8:0.5:14]
 
 /* [Housing plate] */
-// Diameter of the round housing plate at the block
+// Diameter of the round housing plate at the block, or length of the square one along the throw
 base_x = 15; // [13.5:0.25:18]
+// Square plate only: its other side
+base_y = 12.5; // [12.5:0.25:18]
 // Gap from the base's TOP (+Z) face down to the bushing top; 0 = flush
 base_top_gap = 0; // [-1:0.1:2]
 // Clearance around the nut pocket, per side
@@ -69,6 +71,8 @@ switch_stl_scale = 1.02; // [1:0.005:1.1]
 
 /* [Hidden] */
 include <settings.scad>
+// Square housing plate and handle instead of the round ones. The battery case replaces this with its own answer.
+function switch_square() = false;
 panel_t = top_thickness + boss_h;
 shoulder_z = cube_size - panel_t;                    // top of the switch body
 bush_top_z = shoulder_z + bushing_len;       // top of the bushing
@@ -114,9 +118,10 @@ module boss() {
 // The housing plate over the nut, bottom on the block's TOP (+Z) face
 // ---------------------------------------------------------------------------
 module base_part() {
-  // round housing plate, a little narrower at the top
+  // round housing plate, a little narrower at the top, or a plain square one
   difference() {
-    cylinder(d1 = base_x, d2 = base_x - 1.5, h = base_h, $fn = 96);
+    if (switch_square()) translate([-base_x/2, -base_y/2, 0]) cube([base_x, base_y, base_h]);
+    else cylinder(d1 = base_x, d2 = base_x - 1.5, h = base_h, $fn = 96);
     translate([0, 0, -1]) cylinder(d = bushing_hole_d, h = base_h + 2);
     translate([0, 0, -eps]) cylinder(d = nut_ac + 2*nut_clear/cos(30), h = nut_h + 0.3, $fn = 6);
     if (switch_stl != "") translate([0, 0, -cube_size]) at_switch() switch_model(0);
@@ -130,8 +135,9 @@ module handle_part() {
   hd0 = lever_d_at(lever_len - handle_hole_depth) + handle_hole_clear;   // at the handle's bottom end
   hd1 = lever_tip_d + handle_hole_clear;                                 // at the bottom of the hole
   difference() {
-    // six-sided handle with a chamfered end
-    union() {
+    // six-sided handle with a chamfered end, or a plain square one
+    if (switch_square()) translate([-handle_w/2, -handle_w/2, 0]) cube([handle_w, handle_w, handle_len]);
+    else union() {
       cylinder(d = handle_w / cos(30), h = handle_len - 0.8 + eps, $fn = 6);
       translate([0, 0, handle_len - 0.8]) cylinder(d1 = handle_w / cos(30), d2 = handle_w / cos(30) - 1.6, h = 0.8, $fn = 6);
     }

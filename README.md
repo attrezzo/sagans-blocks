@@ -60,11 +60,11 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | `patterns.scad` | The block patterns. You don't need to edit it |
 | `base-cube.scad` | One cube, with optional connectors, red dust trail, snow on top (`snow_top`) and a second lid (`two_lids`) |
 | `grid.scad` | Several cubes printed as one piece, 3 x 3 or 4 x 4 for example |
-| `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, with `power_top`) |
+| `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, or square versions of both, with `power_top`) |
 | `switch-parts.scad` | The toggle switch cut-out, housing plate and handle that the battery case uses. Draws nothing by itself |
 | `scenery.scad` | Pieces that stand on, hang from or clip to a cube, such as trees, crystals, steps, a lantern and a ladder |
 | `panels.scad` | A door on a printed hinge, a window, a fence and a fence corner, with magnets in their frames and posts |
-| `clover-block.scad` | A light cube printed with infill, glued together from two faces and a middle |
+| `clover-block.scad` | A light cube with clovers or leaves pressed in (`block`), printed with infill and glued together from two faces and a middle |
 | `animals.scad` | Pig, sheep, cat and cow, two blocks long, with magnets between front and rear |
 | `horse.scad` | Horse, and the legs that the horse and the cow share |
 | `wolf-dog.scad` | Wolf and dog, each a front and a rear half |
@@ -72,7 +72,7 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | `axolotl.scad` | Axolotl in one piece, no magnets |
 | `animal-settings.scad` | Leg size and relief depth for the animals. Draws nothing by itself |
 | `animal-patterns.scad`, `horse-patterns.scad` | The surface maps of the animals. The animal files include them |
-| `cargo-tub.scad` | A rail wagon body for a small Z-scale power chassis |
+| `cargo-tub.scad` | A rail wagon body, with planks or metal plates (`style`), for a small Z-scale power chassis |
 | `track-ramp.scad` | A ramp that guides the wagon onto the rails |
 
 To use a different magnet, set `magnet_diameter` and `magnet_thickness` in `settings.scad`. To print every block in one filament, set `color_detail` to `"carved"`, which turns the color patterns into grooves.
@@ -85,7 +85,9 @@ To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Pytho
 
 **If you didn't change the block,** use the ready-made `.3mf` files in `stl/`. In those, every color is a separate body with its own filament number.
 
-**If you changed the block,** make the same kind of 3MF with the script in `tools/`. It needs [Python 3](https://www.python.org/downloads/) and nothing else.
+**If you changed the block on Windows,** save the `.scad` file with your picks in it, then drag it onto `Export block for slicer.bat`. It needs only OpenSCAD. The new folder `export/`, then the file's name, holds the `.3mf` and the single-color parts, such as the lid. This tool is new, so if it fails, please open an issue and use one of the ways below.
+
+**If you changed the block on Linux or macOS,** or prefer the command line, make the 3MF with the script in `tools/`. It needs [Python 3](https://www.python.org/downloads/) and nothing else.
 
 1. In the Customizer, set `part` to `shell_color_1`, render with F6, and export an STL named `my_block_color_1.stl` into this folder. Do the same for `shell_color_2` and every other color the block has. The number at the end of the name becomes the filament number. With `two_lids`, make a second 3MF the same way from the `top_lid_color` parts.
 2. Open a terminal in this folder and list all the color files after the name of the new 3MF:
@@ -97,7 +99,7 @@ To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Pytho
    On Windows, type `python` instead of `python3`.
 3. Open `my_block.3mf` in Bambu Studio or OrcaSlicer and set each filament number to your color. Export and print the `lid` separately.
 
-**Without the script,** load all the color STL files into the slicer at once. When it asks, choose to load them as one object with several parts, then give each part its filament.
+**By hand,** load all the color STL files into the slicer at once. When it asks, choose to load them as one object with several parts, then give each part its filament.
 
 ## More pictures
 

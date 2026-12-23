@@ -17,17 +17,24 @@
 include <base-cube.scad>
 
 /* [Clover block] */
+// What is pressed into it: clovers, or pointed leaves in the color and texture of the leaves line in block-looks.scad
+block = "clover"; // [clover, leaves]
 // What to render. Print two faces and one middle.
 part = "assembled"; // [assembled, exploded, section, face, middle]
-// Clover-shaped hollows pressed into the outside
+// Hollows pressed into the outside
 clover_hollows = true;
-// Size of one hollow across (mm)
+// Leaves only: length and width of one hollow (mm)
+leaf_l = 3.2; // [2:0.1:4]
+leaf_w = 1.7; // [1:0.1:2.5]
+// Clover only: size of one hollow across (mm)
 clover_d = 2.7; // [2:0.1:3]
 // Depth of the hollows on the sides, and on the top and bottom (mm)
 clover_depth = 1.0; // [0.2:0.1:1.6]
 clover_depth_flat = 0.6; // [0.2:0.2:1.0]
 
 /* [Hidden] */
+block_check = false;
+assert(block == "clover" || block == "leaves", "block must be clover or leaves");
 // Finer texture than the other blocks, so the magnets can sit closer to the outside
 texture_deep = 0.2;
 texture_shallow = 0.2;
@@ -37,7 +44,7 @@ corner_magnets = false;      // this block places its own chambers
 cube_standalone = false;
 
 function clover_map() = [for (r = [0:11]) r % 3 == 1 ? "..-..-..-..." : "............"];
-function pattern(b) = [[["lime", color_lime]], 0, 0, 0, clover_map(), clover_map(), clover_map(), clover_map(), clover_map(), true];
+function pattern(b) = b == "leaves" ? styled(b) : [[["lime", color_lime]], 0, 0, 0, clover_map(), clover_map(), clover_map(), clover_map(), clover_map(), true];
 
 lw = magnet_wall + texture_deep;            // chamber to the outside
 lo = S/2 - lw; li = lo - magnet_pocket;     // chamber, measured from the middle of the block
@@ -49,7 +56,8 @@ assert(li - rib_w/2 - rib_gap >= 0.8, "The magnets are too big for the rib betwe
 side_spots = [[-1.4, -6.6, 45], [1.4, -4.4, -45], [-1.4, -1.6, 45], [1.6, 0.8, -45], [-1.4, 3.8, 45], [1.4, 6.6, -45],
                [-6.6, -2.4, -45], [-4.6, 1.8, 45], [-7.2, 2.6, -45], [4.8, -1.8, 45], [7.2, -2.6, -45], [6.4, 2.2, 45]];
 flat_spots = [for (a = [0:90:270]) each [[a, -1.2, 4.7, 45], [a, 1.2, 7.0, -45]]];
-module clover2d() for (a = [90, 210, 330]) rotate(a) translate([clover_d/4, 0]) circle(d = clover_d/2, $fn = 24);
+module clover2d() if (block == "leaves") { r = (leaf_l*leaf_l + leaf_w*leaf_w) / (4*leaf_w); intersection() { translate([0, r - leaf_w/2]) circle(r, $fn = 60); translate([0, leaf_w/2 - r]) circle(r, $fn = 60); } }
+  else for (a = [90, 210, 330]) rotate(a) translate([clover_d/4, 0]) circle(d = clover_d/2, $fn = 24);
 module hollows() {
   for (a = [0:90:270]) rotate(a) for (l = side_spots) translate([l[0], -S/2 - 1, S/2 + l[1]]) rotate([-90, 0, 0]) rotate(l[2]) linear_extrude(1 + clover_depth) clover2d();
   for (z = [-1, S - clover_depth_flat]) for (l = flat_spots) translate([0, 0, z]) rotate(l[0]) translate([l[1], l[2]]) rotate(l[3]) linear_extrude(1 + clover_depth_flat) clover2d();

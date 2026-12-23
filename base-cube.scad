@@ -1,5 +1,5 @@
 // Sagan's Blocks: The BASE CUBE. Hollow 20 mm snap-lid cube with magnetic 3-pin connector slots, optional loose-magnet
-// chambers in the free corners, 20 patterns with full-thickness color, and an optional red dust trail on top.
+// chambers in the free corners, 35 patterns with full-thickness color, and an optional red dust trail on top.
 //
 // Every block file in this folder starts with
 //   include <base-cube.scad>
@@ -48,7 +48,7 @@ corner_magnets = true;
 //   female = diagonal top right to bottom left  "/"
 // A male face always lines up with a female face on the neighbor, because touching faces are mirror images.
 // Side numbers: 1 is the block's top (printed face down on the bed); 2 to 5 go clockwise around the sides seen from above.
-// Side 1: block top
+// Side 1: block top. A hole here cuts the middle out of a red dust trail (about 25 of 59 mm2 of red is lost), so it is off by default.
 side_1_top = "none"; // [none, male, female]
 // Side 2: north (+Y)
 side_2_north = "male"; // [none, male, female]
@@ -62,7 +62,7 @@ side_5_west = "female"; // [none, male, female]
 lid_connector = "none"; // [none, male, female]
 /* [Block type and colors] */
 // Which block to make. Each uses at most 4 filaments, one per main color; shading comes from texture, not extra colors.
-block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt]
+block = "shoreline"; // [shoreline, cobblestone, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, grassy_dirt, gray_cobblestone, dirt, molten_rock, ember_crust, cinder_rock, amber_ore, glow_crystal, moss_cinder, lichen_cinder, log, shard_ore, snowcap, sandstone, night_glass, mushroom, planks, red_dust_block]
 // Snow on top of the block, reaching down the sides. Works with every block.
 snow_top = false;
 // Lower edge of the snow: "arched" = deeper at the corners (two rows of squares mix colors), "flat" = straight (no mixed layers)

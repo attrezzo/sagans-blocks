@@ -29,6 +29,22 @@ color_blue = "#2f6fd6";
 color_soil = "#7b5a41";
 color_green = "#5d9b3a";
 color_gray = "#7f7f7f";
+color_orange = "#e8641b";
+color_charcoal = "#33302f";
+color_yellow = "#f6c328";
+color_maroon = "#6e2430";
+color_amber = "#eda93a";
+color_jade = "#1f9a8a";
+color_ochre = "#c9a227";
+color_brown = "#70492b";
+color_wheat = "#cda06a";
+color_azure = "#2f7fd0";
+color_dune = "#dcc48c";
+color_rust = "#b8602f";
+color_black = "#1d1b22";
+color_purple = "#7d4bb5";
+color_oak = "#b8864e";
+color_leaf = "#4f8f3c";
 
 // One line per block:
 //   colors:  one for each filament of the block, a name from the list above or your own, such as "#ff8800"
@@ -56,5 +72,21 @@ block_looks = [
   ["boards",            [color_honey],                                  "default",  "own"],
   ["grassy_dirt",       [color_green, color_soil],                      "default",  "own"],
   ["gray_cobblestone",  [color_gray],                                   "default",  "own"],
-  ["dirt",              [color_soil],                                   "default",  "own"]
+  ["dirt",              [color_soil],                                   "default",  "own"],
+  ["molten_rock",       [color_orange, color_charcoal, color_yellow],   "default",  "own"],
+  ["ember_crust",       [color_charcoal, color_orange],                 "default",  "own"],
+  ["cinder_rock",       [color_maroon],                                 "default",  "own"],
+  ["amber_ore",         [color_maroon, color_amber],                    "default",  "own"],
+  ["glow_crystal",      [color_amber, color_white],                     "default",  "own"],
+  ["moss_cinder",       [color_maroon, color_jade, color_orange],       "default",  "own"],
+  ["lichen_cinder",     [color_maroon, color_ochre],                    "default",  "own"],
+  ["log",               [color_brown, color_wheat],                     "default",  "own"],
+  ["shard_ore",         [color_gray, color_azure],                      "default",  "own"],
+  ["snowcap",           [color_brown, color_white],                     "default",  "own"],
+  ["sandstone",         [color_dune, color_rust, color_white],          "default",  "own"],
+  ["night_glass",       [color_black, color_purple],                    "default",  "own"],
+  ["mushroom",          [color_trail, color_white],                     "default",  "own"],
+  ["planks",            [color_oak],                                    "default",  "own"],
+  ["leaves",            [color_leaf],                                   "default",  "own"],
+  ["red_dust_block",    [color_trail],                                  "default",  "own"]
 ];

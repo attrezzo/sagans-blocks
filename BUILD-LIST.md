@@ -15,7 +15,7 @@ Everything you need besides the printed parts. Plain cubes, grids, scenery and p
 | Z-scale track | [Amazon](https://www.amazon.com/dp/B006R0MEOW) | cargo tub, track ramp | |
 | Z-scale feeder cable | [Amazon](https://www.amazon.com/dp/B01NBCZS7X) | track | Brings power to the rails. |
 | Thin hook-up wire (red, black, blue) and solder | any | wired cubes, battery case | Connector pins in order: red + "On", black - GND, blue + Bypass. |
-| CA (super) glue | any | lids, magnet caps and covers, connectors, panels, clover block | |
+| CA (super) glue | any | lids, magnet caps and covers, connectors, panels, clover and leaves block | |
 
 Shops change their listings, so check the size and type before you order.
 
@@ -31,7 +31,7 @@ Shops change their listings, so check the size and type before you order.
 | Battery case | 18 | 18 | 1 battery pack, 1 toggle switch with nut, 1 female connector half |
 | Door, window or fence | 4 | 4 (the cap from `panels.scad`) | |
 | Fence corner | 6 | 6 (the cap from `panels.scad`) | |
-| Clover block | 8 | 0 | |
+| Clover or leaves block | 8 | 0 | |
 | Each scenery piece | 4 | 0 | 1 glued `cover` |
 | Pig, sheep or cat | 8 | 0 | 2 printed keys; the lids close over the magnets |
 | Cow | 16 | 0 | 2 keys, 4 `magnet_cover` from `animals.scad`, 4 legs with a `magnet_cover` each from `horse.scad` |

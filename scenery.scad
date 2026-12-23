@@ -1,4 +1,4 @@
-// Sagan's Blocks: SCENERY: eleven pieces that stand on, hang from or clip to the side of a cube. Smooth faceted shapes, no supports needed.
+// Sagan's Blocks: SCENERY: eleven pieces that stand on, hang from or clip to the side of a cube. No supports needed. The snow figure is built from square blocks, the others from facets.
 //
 // Frame: millimetres. Origin = center of the underside of the base plate. The hanging spires print the same way up,
 // plate on the bed, and turn over in use. Every piece fits the 20 mm footprint and uses at most 4 filaments.
@@ -30,15 +30,15 @@ sc_xy = (mag_xi + mag_xo) / 2;                 // magnet centers, straight over 
 plate_t = ceil((cover_t + magnet_pocket + 0.8) / 0.2 - 0.001) * 0.2;     // base plate with its cover: whole 0.2 mm layers
 rib = [16, 2.4, 1.2, 0.15];                    // rib on the cover that lines it up: length, width, height, gap around it
 
-module slab(z0, z1, r = 1.5) hull() for (x = [-1, 1], y = [-1, 1]) translate([x*(S/2 - r), y*(S/2 - r), z0]) cylinder(r = r, h = z1 - z0, $fn = 24);
+module slab(z0, z1, r = 1.5) if (r == 0) translate([-S/2, -S/2, z0]) cube([S, S, z1 - z0]); else hull() for (x = [-1, 1], y = [-1, 1]) translate([x*(S/2 - r), y*(S/2 - r), z0]) cylinder(r = r, h = z1 - z0, $fn = 24);
 // The magnets are loose, like the ones in the cubes, so they turn to grab the magnets below. The cover closes all four chambers.
-module plate() difference() {
-  slab(cover_t, plate_t);
+module plate(r = 1.5) difference() {
+  slab(cover_t, plate_t, r);
   if (scenery_magnets) for (x = [-1, 1], y = [-1, 1]) translate([x*sc_xy - magnet_pocket/2, y*sc_xy - magnet_pocket/2, cover_t - 1]) cube([magnet_pocket, magnet_pocket, magnet_pocket + 1]);
   translate([-rib[0]/2 - rib[3], -rib[1]/2 - rib[3], cover_t - 1]) cube([rib[0] + 2*rib[3], rib[1] + 2*rib[3], rib[2] + 1.2]);
 }
 module cover(p) difference() {
-  union() { slab(0, cover_t); translate([-rib[0]/2, -rib[1]/2, cover_t - eps]) cube([rib[0], rib[1], rib[2] + eps]); }
+  union() { slab(0, cover_t, p == "snow_figure" ? 0 : 1.5); translate([-rib[0]/2, -rib[1]/2, cover_t - eps]) cube([rib[0], rib[1], rib[2] + eps]); }
   if (p == "wall_ladder") ladder_gaps();
 }
 // Everything here is kept short, with tips about 5 mm wide, so it stands up better to being stepped on.
@@ -57,14 +57,13 @@ module crystal(x, y, h, r, a = 0, dir = 0) intersection() {
   }
   translate([-S/2, -S/2, plate_t - eps]) cube([S, S, 40]);
 }
-module ball(z, r, cut) translate([0, 0, z]) intersection() { sphere(r = r, $fn = 40); translate([-r, -r, -cut]) cube([2*r, 2*r, r + cut]); }
 module stone(x, y, r, h, turn) translate([x, y, plate_t - eps]) rotate(turn) { cylinder(r1 = r, r2 = r*0.92, h = h*0.5 + eps, $fn = 7); translate([0, 0, h*0.5]) cylinder(r1 = r*0.92, r2 = r*0.55, h = h*0.5, $fn = 7); }
 
 // Each piece: solid(k) for filament k. Earlier filaments give way to later ones (see body()).
 function colors(p) =
   p == "cave_spires" || p == "hanging_spires" ? [c_rock] :
   p == "frost_crystals" ? [c_white, c_ice] : p == "geode" ? [c_navy, c_gem] :
-  p == "snow_figure" ? [c_white, c_navy, c_coral] : p == "snowy_fir" ? [c_fir, c_white] :
+  p == "snow_figure" ? [c_white, color_charcoal, color_trail] : p == "snowy_fir" ? [c_fir, c_white] :
   p == "lichen_stones" ? [c_rock, c_lichen] : p == "round_steps" ? [c_rock] : p == "wall_ladder" ? [color_honey] : p == "roof_lantern" ? [c_navy, c_yellow] : [c_navy, c_flame, c_yellow];
 
 module solid(p, k) {
@@ -81,17 +80,17 @@ module solid(p, k) {
     else for (q = [[0, 0, 10.5, 3.2, 0, 0], [2.8, 1.6, 8, 2.6, 10, 30], [-2.8, 1.8, 8.5, 2.6, 10, 150], [-1.6, -3, 7.5, 2.6, 10, 240], [2.2, -2.8, 7, 2.6, 10, 310]]) crystal(q[0], q[1], q[2], q[3], q[4], q[5]);
   }
   else if (p == "snow_figure") {
-    zb = plate_t + 4.8; zh = plate_t + 13.2; rb = 7; rh = 5.4;     // body and head
-    if (k == 0) { plate(); ball(zb, rb, 4.81); ball(zh, rh, 3.8); }
-    if (k == 1) {   // hat, eyes, buttons
-      translate([0, 0, zh + 3.2]) { cylinder(r1 = 4.2, r2 = 5.6, h = 1.4, $fn = 40); translate([0, 0, 1.4 - eps]) cylinder(r = 5.6, h = 0.8, $fn = 40); translate([0, 0, 2.1]) cylinder(r1 = 3.9, r2 = 3.5, h = 3.09, $fn = 40); }
-      intersection() { union() for (x = [-1.7, 1.7]) translate([x, 0, zh + 1.2]) rotate([90, 0, 0]) cylinder(d = 1.2, h = 9, $fn = 16);
-        difference() { sphere_at(zh, rh + 0.2); sphere_at(zh, rh - 0.8); } }
-      intersection() { union() for (z = [-1.2, 1.6]) translate([0, 0, zb + z]) rotate([90, 0, 0]) cylinder(d = 1.4, h = 9, $fn = 16);
-        difference() { sphere_at(zb, rb + 0.2); sphere_at(zb, rb - 0.8); } }
+    // built from square blocks: two for the body, head, hat. Eyes, mouth and buttons are carved, so every layer has one color.
+    q = S/16; zz = function(n) plate_t + n*q;                                         // one square, and the height of level n
+    if (k == 0) { plate(0);
+      difference() {
+        union() { square_block(14*q, plate_t - eps, zz(6)); square_block(12.5, zz(6) - eps, zz(12)); square_block(10, zz(13), zz(17)); }
+        for (e = [[-3, 15, 1], [2, 15, 1], [-1, 14, 2]]) translate([e[0]*q, -5 - 1, zz(e[1])]) cube([e[2]*q, 1 + carve, q]);      // eyes and mouth
+        for (z = [8, 10]) translate([-q, -6.25 - 1, zz(z)]) cube([2*q, 1 + carve, q]);                                            // buttons
+      }
     }
-    if (k == 2) translate([0, 0, zh - 4.2]) cylinder(r1 = 4.9, r2 = 5.7, h = 1.6, $fn = 40);   // scarf
-    if (k == 2) translate([0, -rh + 0.9, zh - 0.4]) hull() { translate([-0.9, 0, -0.9]) cube([1.8, 0.2, 1.8]); translate([-0.5, -1.8, 0.6]) cube([1, 0.1, 0.3]); translate([-0.9, 0, -1.7]) cube([1.8, 0.1, 0.1]); }   // nose, sloped underneath
+    if (k == 1) { square_block(10, zz(17), zz(18)); square_block(7.5, zz(18) - eps, zz(20)); }     // hat
+    if (k == 2) square_block(10, zz(12), zz(13));                                                  // scarf
   }
   else if (p == "snowy_fir") {
     // three eight-sided tiers; each skirt opens at 45 degrees or steeper, so nothing hangs in the air
@@ -137,7 +136,8 @@ module wall_ladder() {
     for (y = [-pitch, 0, pitch]) translate([0, y, plate_t - eps]) rotate([0, 90, 0]) cylinder(r = 1.2, h = 13.2, center = true, $fn = 24);
   } translate([-S, -S, plate_t - 5 - eps]) cube([2*S, 2*S, 5]); }
 }
-module sphere_at(z, r) translate([0, 0, z]) sphere(r = r, $fn = 40);
+carve = 0.6;                                   // depth of the snow figure's face and buttons
+module square_block(w, z0, z1) translate([-w/2, -w/2, z0]) cube([w, w, z1 - z0]);
 module flame2d(r) for (a = [0, 120, 240]) rotate(a) hull() { circle(r = r*0.55, $fn = 24); translate([r*0.72, 0]) circle(r = r*0.28, $fn = 16); }
 // Filament k of a piece: later filaments win where two overlap
 module body(p, k) difference() { solid(p, k); for (j = [k+1:1:len(colors(p))-1]) solid(p, j); }

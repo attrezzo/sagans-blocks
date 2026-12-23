@@ -49,6 +49,8 @@ rib_t = 1.2;         // [0.8:0.1:3]
 // Rib height down from the deck, along Z
 rib_h = 6;           // [2:0.5:12]
 /* [Decoration] */
+// "planks" = plank walls with straps and round spoked wheels, "plates" = metal plates and wheels built from squares
+style = "planks"; // [planks, plates]
 // Fake wheels on the FRONT (-Y) and BACK (+Y) sides
 wheels = true;
 // Fake wheel diameter
@@ -67,6 +69,8 @@ roadbed_w = 16.3;    // [10:0.1:24]
 wheel_x = 12.5;      // [5:0.5:26]
 // Depth of the cut-in plank grooves and rivets
 tex_d = 0.35;        // [0.1:0.05:0.6]
+// Plates only: size of the squares
+plate_square = 2.2;  // [1:0.1:4]
 // Number of planks up the sides
 planks = 6;          // [3:1:9]
 // Width of the grooves between the planks, along Z
@@ -135,7 +139,12 @@ top_z = seat_z + wall_h;                   // rim
 in_w = W - 2 * wall_t;
 in_l = L - 2 * end_t;
 band_z = deck_z + deck_t / 2;             // band line between the tub and the frame
-wheel_half = wheel_d / 2;
+wp = wheel_d / 7;                          // size of the squares of a plates-style wheel
+// half height of the plates-style wheel: the lowest row of squares whose centre fits in the circle
+function wheel_rows(k) = (pow(k + 0.5, 2) + 0.25 <= pow(wheel_d / 2 / wp, 2)) ? wheel_rows(k + 1) : k;
+wheel_half = style == "plates" ? wheel_rows(0) * wp : wheel_d / 2;
+tab_w = style == "plates" ? 4 * wp : 6;    // width of the wall tab behind a wheel
+assert(style == "planks" || style == "plates", "style must be planks or plates");
 wheel_bottom_z = max(-track_h + table_gap, rail_gap - wheel_drop);  // fake wheel bottoms (z 0 = rail top)
 wheel_zc = wheel_bottom_z + wheel_half;
 
@@ -157,7 +166,48 @@ assert(wheel_zc + wheel_d / 2 < band_z, "the fake wheels reach the band line: lo
 module box_c(s, z0) translate([-s.x / 2, -s.y / 2, z0]) cube(s);
 
 // fake wheel: round, standing out wheel_out, with a rim, six spokes and a hub
-module fake_wheel(side) {
+// (plates style: squares inside the same circle, with a smaller hub and a cross of cut-in spokes)
+module fake_wheel(side) { if (style == "plates") square_wheel(side); else round_wheel(side); }
+module square_disc(d, p, h) {
+  n = ceil(d / p / 2);
+  for (i = [-n : n - 1]) for (j = [-n : n - 1])
+    if (pow((i + 0.5) * p, 2) + pow((j + 0.5) * p, 2) <= pow(d / 2, 2)) translate([i * p, j * p, 0]) cube([p + eps, p + eps, h]);
+}
+module square_wheel(side) {
+  translate([0, side * W / 2, wheel_zc]) rotate([side * -90, 0, 0]) {
+    difference() {
+      translate([0, 0, -eps]) square_disc(wheel_d, wp, wheel_out + eps);
+      translate([-wheel_d / 2, -wp / 4, wheel_out - tex_d]) cube([wheel_d, wp / 2, 1]);
+      translate([-wp / 4, -wheel_d / 2, wheel_out - tex_d]) cube([wp / 2, wheel_d, 1]);
+    }
+    translate([0, 0, wheel_out - eps]) square_disc(wp * 2.2, wp, wheel_out / 2 + eps);
+  }
+}
+
+// Plates, cut into one face. Local frame: u along the face (0..len), z up, cuts go toward +n (into the part). The face is a grid
+// of squares: a flush frame around it, a flush band across at band_z and, on the long sides, a flush post up the middle. What is
+// left are plates cut tex_d deep, with flush rivet squares in their corners and some half-deep squares sprinkled over them.
+function is_frame(i, j, nu, nv, bj, post) =
+  i == 0 || i == nu - 1 || j == 0 || j == nv - 1 || j == bj || (post && (i == floor((nu - 1) / 2) || i == ceil((nu - 1) / 2)));
+function square_depth(i, j, nu, nv, bj, seed, post) =
+  is_frame(i, j, nu, nv, bj, post) ? 0 :
+  // rivet: a square that touches the frame on two sides (a plate corner)
+  ((is_frame(i - 1, j, nu, nv, bj, post) || is_frame(i + 1, j, nu, nv, bj, post)) &&
+   (is_frame(i, j - 1, nu, nv, bj, post) || is_frame(i, j + 1, nu, nv, bj, post))) ? 0 :
+  let(r = rands(0, 1, 1, seed + i * 131 + j * 17)[0]) r < 0.14 ? tex_d * 0.5 : tex_d;
+
+module face_plates(len, seed, post = false) {
+  z0 = rail_gap; z1 = top_z - flare_h;
+  nu = max(5, round(len / plate_square)); nv = max(5, round((z1 - z0) / plate_square));
+  pu = len / nu; pv = (z1 - z0) / nv;
+  bj = round((band_z - z0) / pv);
+  for (i = [0 : nu - 1]) for (j = [0 : nv - 1]) {
+    d = square_depth(i, j, nu, nv, bj, seed, post);
+    if (d > 0) translate([i * pu - eps, -1, z0 + j * pv - eps]) cube([pu + 2 * eps, 1 + d, pv + 2 * eps]);
+  }
+}
+
+module round_wheel(side) {
   translate([0, side * W / 2, wheel_zc]) rotate([side * -90, 0, 0]) {
     difference() {
       translate([0, 0, -eps]) cylinder(d = wheel_d, h = wheel_out + eps);
@@ -181,7 +231,16 @@ module face_planks(len, straps) {
   for (u = straps) for (k = [0:2:planks-1]) translate([u, -1, z0 + (k + 0.5) * dz]) rotate([-90, 0, 0]) cylinder(d = 1.3, h = 1 + tex_d, $fn = 24);
 }
 
-module texture() {
+module texture() { if (style == "plates") plates_texture(); else planks_texture(); }
+module plates_texture() {
+  // FRONT (-Y) and BACK (+Y) sides
+  translate([-L / 2, -W / 2, 0]) face_plates(L, 11, true);
+  translate([L / 2, W / 2, 0]) rotate([0, 0, 180]) face_plates(L, 23, true);
+  // LEFT (-X) and RIGHT (+X) ends
+  translate([-L / 2, W / 2, 0]) rotate([0, 0, -90]) face_plates(W, 37);
+  translate([L / 2, -W / 2, 0]) rotate([0, 0, 90]) face_plates(W, 41);
+}
+module planks_texture() {
   side = [strap_w / 2 + 0.6, L / 2, L - strap_w / 2 - 0.6]; ends = [strap_w / 2 + 0.6, W - strap_w / 2 - 0.6];
   // FRONT (-Y) and BACK (+Y) sides
   translate([-L / 2, -W / 2, 0]) face_planks(L, side);
@@ -288,8 +347,8 @@ module tub(hollow = false) {
       translate([x, 0, 0]) fake_wheel(sy);
       // tab of side wall behind the wheel, down to the wheel bottom, so a push on the wheel goes into the shell
       if (wheel_bottom_z < rail_gap)
-        translate([x - 3, sy > 0 ? W / 2 - wall_t : -W / 2 - eps, wheel_bottom_z])
-          cube([6, wall_t + eps, rail_gap - wheel_bottom_z + eps]);
+        translate([x - tab_w / 2, sy > 0 ? W / 2 - wall_t : -W / 2 - eps, wheel_bottom_z])
+          cube([tab_w, wall_t + eps, rail_gap - wheel_bottom_z + eps]);
     }
   }
 }
