@@ -76,7 +76,7 @@ module solid(p, k) {
     zb = plate_t + 4.8; zh = plate_t + 13.2; rb = 7; rh = 5.4;     // body and head
     if (k == 0) { plate(); ball(zb, rb, 4.81); ball(zh, rh, 3.8); }
     if (k == 1) {   // hat, eyes, buttons
-      translate([0, 0, zh + 3.2]) { cylinder(r1 = 4.2, r2 = 5.6, h = 1.4, $fn = 40); translate([0, 0, 1.4 - eps]) cylinder(r = 5.6, h = 0.8, $fn = 40); translate([0, 0, 2.2 - eps]) cylinder(r1 = 3.9, r2 = 3.5, h = 3, $fn = 40); }
+      translate([0, 0, zh + 3.2]) { cylinder(r1 = 4.2, r2 = 5.6, h = 1.4, $fn = 40); translate([0, 0, 1.4 - eps]) cylinder(r = 5.6, h = 0.8, $fn = 40); translate([0, 0, 2.1]) cylinder(r1 = 3.9, r2 = 3.5, h = 3.09, $fn = 40); }
       intersection() { union() for (x = [-1.7, 1.7]) translate([x, 0, zh + 1.2]) rotate([90, 0, 0]) cylinder(d = 1.2, h = 9, $fn = 16);
         difference() { sphere_at(zh, rh + 0.2); sphere_at(zh, rh - 0.8); } }
       intersection() { union() for (z = [-1.2, 1.6]) translate([0, 0, zb + z]) rotate([90, 0, 0]) cylinder(d = 1.4, h = 9, $fn = 16);

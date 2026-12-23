@@ -94,6 +94,29 @@ Each piece takes four glued magnets.
 | <img src="pictures/each/p_cross_fence.png" width="170" alt="cross_fence"> | **cross_fence** | `panels.scad` | `piece = "cross_fence"` | `print`, `cap` (4 caps) |
 | <img src="pictures/each/p_cross_corner.png" width="170" alt="cross_corner"> | **cross_corner** | `panels.scad` | `piece = "cross_corner"` | `corner_long`, `corner_short`, `cap` (6 caps) |
 
+## Animals
+
+Pig, sheep, cat, cow and horse are two blocks long. Their front and rear hold together with magnets, and so do the legs of the cow and the horse.
+Wolf and dog are a front and a rear half with two magnets each. Frog, lizard, chicken and axolotl print in one piece and have no magnets.
+
+**These are not for children under three.** Frog, lizard, axolotl, chicken and the loose legs are small enough to swallow or choke on, and the other animals hold magnets, which are dangerous if swallowed.
+
+Print them with supports off. Use a brim for the wolf, the dog, the chicken and the legs.
+
+| Picture | Name | Open | Pick | Export (`part`) |
+|---|---|---|---|---|
+| <img src="pictures/each/a_pig.png" width="170" alt="pig"> | **pig** | `animals.scad` | `block = "pig_front"`<br>`block = "pig_rear"` | `body_color_1`, `body_color_2`, `lid`, `key`. Export the colors and the lid once for each `block`. Two keys, 8 magnets. |
+| <img src="pictures/each/a_sheep.png" width="170" alt="sheep"> | **sheep** | `animals.scad` | `block = "sheep_front"`<br>`block = "sheep_rear"` | `body_color_1`, `body_color_2`, `lid`, `key`. Export the colors and the lid once for each `block`. Two keys, 8 magnets. |
+| <img src="pictures/each/a_cat.png" width="170" alt="cat"> | **cat** | `animals.scad` | `block = "cat_front"`<br>`block = "cat_rear"` | `body_color_1`, `body_color_2`, `body_color_3`, `body_color_4`, `lid`, `key`. Export the colors and the lid once for each `block`. Two keys, 8 magnets. |
+| <img src="pictures/each/a_cow.png" width="170" alt="cow"> | **cow** | `animals.scad` | `block = "cow_front"`<br>`block = "cow_rear"` | `body_color_1`, `body_color_2`, `body_color_3`, `lid`, `key`, `magnet_cover`. Export the colors and the lid once for each `block`. Two keys, four covers. The four legs are the parts `leg_color_1`, `leg_color_2` and `magnet_cover` of `horse.scad`. 16 magnets. |
+| <img src="pictures/each/a_horse.png" width="170" alt="horse"> | **horse** | `horse.scad` | `block = "horse_front"`<br>`block = "horse_rear"` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`, `leg_color_1`, `leg_color_2`, `magnet_cover`. Export the shell and the lid once for each `block`. Six caps, four legs, four covers. 16 magnets. |
+| <img src="pictures/each/a_wolf.png" width="170" alt="wolf"> | **wolf** | `wolf-dog.scad` | `animal = "wolf"` | `front_color_1`, `front_color_2`, `front_color_3`, `rear_color_1`, `cover` (4 covers, 4 magnets) |
+| <img src="pictures/each/a_dog.png" width="170" alt="dog"> | **dog** | `wolf-dog.scad` | `animal = "dog"` | `front_color_1`, `front_color_2`, `front_color_3`, `front_color_4`, `rear_color_1`, `rear_color_2`, `cover` (4 covers, 4 magnets) |
+| <img src="pictures/each/a_chicken.png" width="170" alt="chicken"> | **chicken** | `small-animals.scad` | `animal = "chicken"` | `color_1`, `color_2`, `color_3`, `color_4`. No magnets. About the size of one cube. |
+| <img src="pictures/each/a_frog.png" width="170" alt="frog"> | **frog** | `small-animals.scad` | `animal = "frog"` | `color_1`, `color_2`. No magnets. Small enough to swallow. |
+| <img src="pictures/each/a_lizard.png" width="170" alt="lizard"> | **lizard** | `small-animals.scad` | `animal = "lizard"` | `color_1`, `color_2`. No magnets. Small enough to swallow. |
+| <img src="pictures/each/a_axolotl.png" width="170" alt="axolotl"> | **axolotl** | `axolotl.scad` | nothing to pick | `color_1`, `color_2`, `color_3`. No magnets. Small enough to swallow. `look` changes the color of the picture. |
+
 ## Wagon and ramp
 
 | Picture | Name | Open | Pick | Export (`part`) |

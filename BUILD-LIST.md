@@ -33,6 +33,11 @@ Shops change their listings, so check the size and type before you order.
 | Fence corner | 6 | 6 (the cap from `panels.scad`) | |
 | Clover block | 8 | 0 | |
 | Each scenery piece | 4 | 0 | these magnets are glued in; all the others stay loose |
+| Pig, sheep or cat | 8 | 0 | 2 printed keys; the lids close over the magnets |
+| Cow | 16 | 0 | 2 keys, 4 `magnet_cover` from `animals.scad`, 4 legs with a `magnet_cover` each from `horse.scad` |
+| Horse | 16 | 6 | 4 legs with a `magnet_cover` each |
+| Wolf or dog | 4 | 0 | 4 `cover` |
+| Chicken, frog, lizard or axolotl | 0 | 0 | |
 
 These counts are for 3 x 2 mm magnets. For cubes, grids and the battery case OpenSCAD prints the exact numbers for your settings in its console.
 

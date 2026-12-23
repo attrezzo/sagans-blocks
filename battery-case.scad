@@ -394,7 +394,7 @@ module shell4() {
 }
 // Color regions: every cube carries the pattern; the space under the top (magnet cups, pins) takes the top color
 module color_cubes() per_cube() children();
-module color_core() translate([-in_x, -in_y, core_z]) cube([2*in_x, 2*in_y, S - top_thickness - core_z + eps]);
+module color_core() translate([-in_x + hair, -in_y + hair, core_z]) cube([2*in_x - 2*hair, 2*in_y - 2*hair, S - top_thickness - core_z + eps]);
 module shell4_slot(k) { if (k < len(base_slots)) color_part(k) shell4(); }
 
 // The lid: one cube lid per cube, joined; the plug walls inside the block are removed (nothing to clip into)

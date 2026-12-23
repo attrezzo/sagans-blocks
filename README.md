@@ -6,7 +6,7 @@ The blocks are inspired by Minecraft. The patterns are our own, not exact copies
 
 *NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.*
 
-Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, a battery-powered switch block, and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
+Printable 20 mm snap-lid cubes that stick together with magnets, plus animals, scenery, a battery-powered switch block, and a small rail wagon. Everything is parametric OpenSCAD, and ready-to-print STL files are in [`stl/`](stl).
 
 **[See every piece](BLOCKS.md)**, with a picture, its name in the menus, the file to open and the parts to export.
 
@@ -15,11 +15,13 @@ Printable 20 mm snap-lid cubes that stick together with magnets, plus scenery, a
 > [!WARNING]
 > **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls and glued caps, and a dropped or badly printed cube can let them out. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked. If you think someone swallowed a magnet, get emergency medical care right away.
 >
+> **Small parts are a choking hazard. Not for children under three.** The frog, lizard, axolotl, chicken and loose animal legs are small enough to swallow or choke on, even where they hold no magnet. The other animals hold magnets, so the magnet warning covers them too.
+>
 > This is a hobby design. It has not been tested against any toy safety standard. If you sell or give away prints, meeting the rules where you live is up to you.
 
 ## Status
 
-This is a first release. An earlier version of the basic cube, with its snap lid and corner magnets, has been printed and put together. The new patterns and most of the other pieces have only been checked on the computer, so print one before you print twenty.
+This is a first release. An earlier version of the basic cube, with its snap lid and corner magnets, has been printed and put together. The new patterns, the animals and most of the other pieces have only been checked on the computer, so print one before you print twenty.
 
 ## Made with AI
 
@@ -36,6 +38,8 @@ Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIS
 3. Print the `lid` separately in one color. Print one `magnet_cap` for each top corner that gets a magnet.
 4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
 5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on.
+
+The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs.
 
 The panels, the clover block and the wagon print differently. Their notes are at the top of each `.scad` file.
 
@@ -56,12 +60,21 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | `scenery.scad` | Pieces that stand on, hang from or clip to a cube, such as trees, crystals, steps, a lantern and a ladder |
 | `panels.scad` | A door on a printed hinge, a window, a fence and a fence corner, with magnets in their frames and posts |
 | `clover-block.scad` | A light cube printed with infill, glued together from two faces and a middle |
+| `animals.scad` | Pig, sheep, cat and cow, two blocks long, with magnets between front and rear |
+| `horse.scad` | Horse, and the legs that the horse and the cow share |
+| `wolf-dog.scad` | Wolf and dog, each a front and a rear half |
+| `small-animals.scad` | Frog, lizard and chicken in one piece, no magnets |
+| `axolotl.scad` | Axolotl in one piece, no magnets |
+| `animal-settings.scad` | Leg size and relief depth for the animals. Draws nothing by itself |
+| `animal-patterns.scad`, `horse-patterns.scad` | The surface maps of the animals. The animal files include them |
 | `cargo-tub.scad` | A rail wagon body for a small Z-scale power chassis |
 | `track-ramp.scad` | A ramp that guides the wagon onto the rails |
 
 To use a different magnet, set `magnet_diameter` and `magnet_thickness` in `settings.scad`. To print every block in one filament, set `color_detail` to `"carved"`, which turns the color patterns into grooves.
 
 To write every STL again, run `bash export.sh`. Set `OPENSCAD` to the program's path if it is not found.
+
+![Animals](pictures/animals.png)
 
 ![Grids, battery case with switch, and wagon](pictures/machines.png)
 

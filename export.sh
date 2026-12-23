@@ -39,6 +39,19 @@ out panels/swing_door panels.scad 'part="print"'
 out panels/cross_fence panels.scad 'piece="cross_fence"' 'part="print"'
 for p in corner_long corner_short cap; do out "panels/$p" panels.scad 'piece="cross_corner"' "part=\"$p\""; done
 for p in face middle; do out "clover-block/$p" clover-block.scad "part=\"$p\""; done
+# animals: load all color files of one part together
+a() { out "animals/$1" "$2" "${@:3}"; }
+for n in pig sheep cat cow; do for h in front rear; do
+  for p in body_color_1 body_color_2 body_color_3 body_color_4 lid; do a "$n/${n}_$h/$p" animals.scad "block=\"${n}_$h\"" "part=\"$p\""; done
+done; done
+for h in front rear; do for p in shell_color_1 shell_color_2 shell_color_3 lid; do a "horse/horse_$h/$p" horse.scad "block=\"horse_$h\"" "part=\"$p\""; done; done
+for k in 1 2; do a "cow-and-horse-legs/leg_color_$k" horse.scad "part=\"leg_color_$k\""; done
+a cow-and-horse-legs/leg_magnet_cover horse.scad 'part="magnet_cover"'
+a small-parts/key animals.scad 'part="key"'
+a small-parts/cow_magnet_cover animals.scad 'part="magnet_cover"'
+for k in 1 2 3; do a "axolotl/axolotl_color_$k" axolotl.scad "part=\"color_$k\""; done
+for n in frog lizard chicken; do for k in 1 2 3 4; do a "$n/${n}_color_$k" small-animals.scad "animal=\"$n\"" "part=\"color_$k\""; done; done
+for n in wolf dog; do for p in front_color_1 front_color_2 front_color_3 front_color_4 rear_color_1 rear_color_2 cover; do a "$n/${n}_$p" wolf-dog.scad "animal=\"$n\"" "part=\"$p\""; done; done
 out cart/cargo-tub cargo-tub.scad
 out cart/track-ramp track-ramp.scad
 wait

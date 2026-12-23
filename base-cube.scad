@@ -651,26 +651,27 @@ module trace_relief() {
 //   everything under the top slab (magnet cups, switch boss, pins)  the top color, so it adds no filament changes
 //   all the rest                              the main color
 core_z = mag_zc - mag_stub - 0.01;
+hair = 0.003;               // color zones stop this far from the walls and edges of the shell, so no flat sheet is left there
 side_digits = bd[5]; top_digits = bd[4];
 module color_ring(k) {
   for (pf = pix_faces) if (pf[0] == "side") for (r = [0:pixels-1]) for (c0 = run_starts(side_digits, r, str(k))) {
     L = run_len(side_digits, r, c0, str(k));
     world_box(frame_box(pf[2], pf[3], pf[4], pf[1],
-      [-S/2 + c0*pxs - eps, S/2 - (r+1)*pxs - (r == pixels-1 ? 1 : eps), -eps],
-      [-S/2 + (c0+L)*pxs + eps, S/2 - r*pxs + (r == 0 ? 1 : eps), wall]));
+      [-S/2 + c0*pxs - hair, S/2 - (r+1)*pxs - (r == pixels-1 ? 1 : hair), -eps],
+      [-S/2 + (c0+L)*pxs + hair, S/2 - r*pxs + (r == 0 ? 1 : hair), wall + hair]));
   }
 }
 module color_top(k) {
   d = top_color_depth <= 0 ? top_thickness : min(top_color_depth, top_thickness);
   translate([0, 0, S - d]) linear_extrude(d + 1) intersection() {
-    map2d(top_digits, str(k), false);
+    offset(delta = -hair) map2d(top_digits, str(k), false);
     square(ci + 2*eps, center = true);
   }
   // below the pattern the top slab is one color, so only the first layers need more than one filament
   if (k == top_slot && d < top_thickness) translate([-ci/2 - eps, -ci/2 - eps, S - top_thickness]) cube([ci + 2*eps, ci + 2*eps, top_thickness - d + eps]);
 }
 // The space under the top that takes the top color. Blocks made of several cubes redefine this for their whole inside.
-module color_core() { translate([-ci/2, -ci/2, core_z]) cube([ci, ci, S - top_thickness - core_z + eps]); }
+module color_core() { translate([-ci/2 + hair, -ci/2 + hair, core_z]) cube([ci - 2*hair, ci - 2*hair, S - top_thickness - core_z + eps]); }
 // Copies the color maps over every cube of a block. Blocks made of several cubes redefine this too.
 module color_cubes() { children(); }
 module color_region(k) {

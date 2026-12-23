@@ -148,7 +148,7 @@ module grid_shell() {
 }
 // Color regions: every cube carries the pattern; the space under the top takes the top color
 module color_cubes() per_cube() children();
-module color_core() translate([-in_x, -in_y, core_z]) cube([2*in_x, 2*in_y, S - top_thickness - core_z + eps]);
+module color_core() translate([-in_x + hair, -in_y + hair, core_z]) cube([2*in_x - 2*hair, 2*in_y - 2*hair, S - top_thickness - core_z + eps]);
 m_trace = red_dust_trail && !trace_as_relief;
 module m_reg_trace() per_cube() region_trace(trace_d);
 module grid_slot(k) {
