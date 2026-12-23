@@ -188,6 +188,7 @@ show_names = false;
 // Settings of the base block that this file fixes (everything else follows base-cube.scad):
 cube_standalone = false;
 two_lids = false;   // this block has one lid; the base cube option must not leak in
+pry_notch = true;   // this lid has to come off again: the pack lives under it
 corner_magnets = false;       // this file places the magnet pockets itself (see "Corner magnets" above)
 boss_w = 10;                  // switch boss: narrower than on a cube, to stay clear of the OUT connector
 magnet_texture = "keep";      // the pockets always keep magnet_wall under the deepest texture

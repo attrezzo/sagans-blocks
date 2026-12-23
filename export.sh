@@ -28,6 +28,7 @@ for b in grassy_dirt gray_cobblestone dirt cobblestone; do   # connector holes i
 done
 out magnet_cap base-cube.scad 'part="magnet_cap"'
 for p in shell_color_1 shell_color_2 lid top_lid; do out "blocks/shoreline_two_lids_$p" base-cube.scad two_lids=true "part=\"$p\"" "${none[@]}"; done
+for p in shell_color_1 shell_color_2 shell_color_3 lid top_lid_color_1 top_lid_color_2 top_lid_color_3; do out "blocks/grassy_dirt_two_lids_connectors_red_dust_trail_$p" base-cube.scad two_lids=true red_dust_trail=true 'block="grassy_dirt"' "part=\"$p\""; done
 for p in shell_color_1 shell_color_2 lid; do
   out "grid-3x3/$p" grid.scad "part=\"$p\""
   out "grid-4x4/$p" grid.scad "part=\"$p\"" cubes_x=4 cubes_y=4
@@ -60,11 +61,11 @@ out cart/cargo-tub cargo-tub.scad 'part="print"'
 out cart/track-ramp track-ramp.scad
 wait
 n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"
-[ "$n" -ge 208 ] || { echo "Some parts are missing: expected 208 files" >&2; exit 1; }
+[ "$n" -ge 214 ] || { echo "Some parts are missing: expected 214 files" >&2; exit 1; }
 # One 3MF per piece of several colors: one object with every color as its own body and filament (see tools/make-3mf.py)
 if python3 --version >/dev/null 2>&1; then
   find stl -name '*.3mf' -delete
-  find stl -name '*color_2.stl' | sed 's/_*color_2\.stl$//' | sort | while read -r p; do
+  find stl -name '*color_[1-4].stl' | sed 's/_*color_[1-4]\.stl$//' | sort | uniq -d | while read -r p; do
     python3 tools/make-3mf.py "$p.3mf" "$p"_color_[1-4].stl >/dev/null || echo "Could not write $p.3mf" >&2
   done
   echo "$(find stl -name '*.3mf' | wc -l | tr -d " ") pieces with several colors as .3mf"

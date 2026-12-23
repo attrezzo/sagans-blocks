@@ -90,8 +90,8 @@ bead_corner_inset = 2.0;
 groove_clearance = 0.1;
 // Clearance cut around the back of any connector that reaches the plug (mm)
 plug_notch_clearance = 0.3;
-// Cut a small pry notch so a flat screwdriver can open the lid
-pry_notch = true;
+// Cut small pry notches in the lid edges and the block rim so a flat screwdriver can open the lid. Off: the blocks are assembled once and glued.
+pry_notch = false;
 // Universal lid: notch the plug for male AND female connectors on all four sides, and cut pry notches on all four lid edges, so any lid fits any box in any rotation. Off = notch only for this box's own connectors.
 universal_lid = true;
 

@@ -769,7 +769,10 @@ module straight_trace2d() {
     }
   }
 }
-trace_d = trail_depth <= 0 ? top_thickness + 2*eps : trail_depth;
+trace_d_full = trail_depth <= 0 ? top_thickness + 2*eps : trail_depth;
+// With two lids the trail's light path is in the top lid. On the sleeve's rim the red is only a few
+// layers deep, so it does not run down into the lid seat (hidden, and extra filament changes).
+trace_d = two_lids ? min(trace_d_full, max(first_layer_height, trail_skin > 0 ? trail_skin : 0.6)) : trace_d_full;
 // Full depth away from the cube's edges; only a thin top layer within trail_edge_skin of an edge,
 // so the trace reaches the edge on the top face without showing on the side faces.
 module region_trace(depth) {
@@ -786,12 +789,14 @@ module trace_flat_zone() {
 }
 // Hollow on the inside of the top over the trail: leaves trail_skin of red, with a grid of thin ribs
 // (like slicer infill). It opens into the box, so it prints without support. Stays clear of the walls,
-// the top connector and the corner magnet cups. Not used with two lids.
-trace_thin_on = trace_color_on && !two_lids && trail_skin > 0 && trail_skin < top_thickness - 0.19;
+// the top connector and the corner magnet cups. With two lids the hollow is in the top lid, inside
+// its plug walls, and the top lid gets no centre post (the light and the LED need that room).
+trace_thin_on = trace_color_on && trail_skin > 0 && trail_skin < top_thickness - 0.19;
+trace_thin_w = two_lids ? ci - 2 * (plug_clearance + plug_wall + 0.4) : ci - 1.2;
 module trace_thin2d() {
-  keep = corner_magnets && magnet_top_corners ? magnet_pocket + magnet_cup_wall + 0.6 : 0;
+  keep = corner_magnets && magnet_top_corners ? magnet_pocket + magnet_cup_wall + (two_lids ? 1.0 : 0.6) : 0;
   difference() {
-    intersection() { offset(delta = -trail_rim) trace2d(); square(ci - 1.2, center = true); }
+    intersection() { offset(delta = -trail_rim) trace2d(); square(trace_thin_w, center = true); }
     if (trail_rib > 0) for (a = [45, -45]) rotate(a) for (i = [-ceil(S / trail_rib_gap) : ceil(S / trail_rib_gap)])
       translate([i * trail_rib_gap - trail_rib / 2, -S]) square([trail_rib, 2 * S]);
     if (on(side_1_top)) rotate(atan2(ax_top[1], ax_top[0])) offset(delta = 1.6) slot2d(conn_clearance);
@@ -816,7 +821,7 @@ module shell_textured() {
       mag_flat_zones();
       trace_flat_zone();
     }
-    trace_thin_cut();
+    if (!two_lids) trace_thin_cut();
   }
 }
 module lid_textured() { difference() { lid_solid(); difference() { if (texture_on) texture_cuts(for_lid = true); mag_flat_zones(lid = true); } } }
@@ -887,7 +892,7 @@ module top_lid_solid() {
       }
       mag2_lid_walls();
       // post down to the bottom lid (a cross: stiff, and it prints standing on the lid)
-      if (top_lid_post && !on(side_1_top) && !on(lid_connector)) for (r = [0, 90]) rotate([0, 0, r])
+      if (top_lid_post && !on(side_1_top) && !on(lid_connector) && !red_dust_trail) for (r = [0, 90]) rotate([0, 0, r])
         translate([-top_post_width/2, -top_post_wall/2, lid_thickness - eps]) cube([top_post_width, top_post_wall, S - 2*lid_thickness - top_post_gap + eps]);
     }
     conn_slots();
@@ -900,16 +905,17 @@ module top_lid_textured() {
   difference() {
     top_lid_solid();
     difference() { union() { if (texture_on) texture_cuts(); if (trace_as_relief) trace_relief(); } mag_flat_zones(); trace_flat_zone(); }
+    trace_thin_cut();
   }
 }
 // The top lid prints in the color of the top; the pattern on it and a trail add their own filaments.
 module top_lid_slot(k) {
   n = len(base_slots);
-  if (red_dust_trail && !trace_as_relief && trace_slot == k) intersection() { top_lid_textured(); region_trace(trace_d); }
+  if (red_dust_trail && !trace_as_relief && trace_slot == k) intersection() { top_lid_textured(); region_trace(trace_d_full); }
   if (k < n) difference() {
     if (k == top_slot) top_lid_textured(); else intersection() { top_lid_textured(); color_top(k); }
     if (n > 1) for (j = [0:n-1]) if (j != top_slot && (k == top_slot || j > k)) color_top(j);
-    if (red_dust_trail && !trace_as_relief) region_trace(trace_d);
+    if (red_dust_trail && !trace_as_relief) region_trace(trace_d_full);
   }
 }
 module place_top_lid() {
