@@ -1,5 +1,5 @@
 // Sagan's Blocks: The BASE CUBE. Hollow 20 mm snap-lid cube with magnetic 3-pin connector slots, optional loose-magnet
-// chambers in the free corners, 17 patterns with full-thickness color, and an optional signal trace on top.
+// chambers in the free corners, 18 patterns with full-thickness color, and an optional signal trace on top.
 //
 // Every block file in this folder starts with
 //   include <base-cube.scad>
@@ -62,7 +62,11 @@ side_5_west = "female"; // [none, male, female]
 lid_connector = "female"; // [none, male, female]
 /* [Block type and colors] */
 // Which block to make. Each uses at most 4 filaments, one per main color; shading comes from texture, not extra colors.
-block = "shoreline"; // [shoreline, basketweave, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards]
+block = "shoreline"; // [shoreline, basketweave, power_cell, plasma_pool, rift_stone, chevron_stone, seed_stone, lantern_tile, fern_cap, scallop_cap, driftwood, facet_rock, ice_ledge, strata, star_glass, button_cap, boards, sand_bank]
+// Snow on top of the block, reaching down the sides. Works with every block.
+snow_top = false;
+// Lower edge of the snow: "arched" = deeper at the corners (two rows of squares mix colors), "flat" = straight (no mixed layers)
+snow_edge = "arched"; // [arched, flat]
 // Shallow surface texture on the outside faces
 texture_on = true;
 /* [Signal trace] */
@@ -503,9 +507,24 @@ function join(v, i = 0) = i >= len(v) ? "" : str(v[i], join(v, i + 1));
 function carved(cm, tx, k) = [for (r = [0:pixels-1]) join([for (c = [0:pixels-1])
   cm[r][c] == k && max([for (o = [[1,0],[-1,0],[0,1],[0,-1]]) px_at(cm, r + o[0], c + o[1], k) == k ? 0 : 1]) == 1 ? "#" : tx[r][c]])];
 plain_map = [for (r = [0:pixels-1]) join([for (c = [0:pixels-1]) "0"])];
-bd = color_detail != "carved" || len(bd_color[0]) == 1 ? bd_color :
+bd_plain = color_detail != "carved" || len(bd_color[0]) == 1 ? bd_color :
   [[bd_color[0][bd_color[2]]], 0, 0, 0, plain_map, plain_map,
    carved(bd_color[4], bd_color[6], bd_color[4][0][0]), carved(bd_color[5], bd_color[7], str(bd_color[2])), bd_color[8], bd_color[9]];
+// snow_top: snow over the top and a band of it on the sides. It takes its own filament, or shares the one of a block that
+// already has that color. Colors that the snow covers completely drop out of the list.
+function hex_slot(v, hex, i = 0) = i >= len(v) ? len(v) : v[i][1] == hex ? i : hex_slot(v, hex, i + 1);
+function snow_at(r, c) = r < (snow_edge == "flat" ? 3 : [4, 4, 3, 3, 2, 2, 2, 2, 3, 3, 4, 4][floor(c * 12 / pixels)]);
+function seen(m, k) = max([for (r = m) for (c = r) c == str(k) ? 1 : 0]) == 1;
+function snowed(b) = let(s = hex_slot(b[0], color_snow), all = s < len(b[0]) ? b[0] : concat(b[0], [["snow", color_snow]]),
+    side = [for (r = [0:pixels-1]) [for (c = [0:pixels-1]) snow_at(r, c) ? str(s) : b[5][r][c]]],
+    keep = [for (k = [0:len(all)-1]) if (k == s || k == b[2] || k == b[3] || seen(side, k)) k],
+    new = [for (k = [0:len(all)-1]) len([for (q = keep) if (q < k) q])], digit = [for (k = new) str(k)])
+  [[for (k = keep) all[k]], new[s], new[b[2]], new[b[3]],
+   [for (r = [0:pixels-1]) join([for (c = [0:pixels-1]) digit[s]])],
+   [for (r = side) join([for (c = r) digit[ord(c) - 48]])],
+   [for (r = [0:pixels-1]) join([for (c = [0:pixels-1]) (2*r + c) % 9 < 2 && (r + c) % 4 != 3 ? "-" : "."])],
+   [for (r = [0:pixels-1]) join([for (c = [0:pixels-1]) snow_at(r, c) ? "." : b[7][r][c]])], b[8], true];
+bd = snow_top ? snowed(bd_plain) : bd_plain;
 base_slots = bd[0];
 function find_slot(slots, hex, i = 0) = i >= len(slots) ? -1 : slots[i][1] == hex ? i : find_slot(slots, hex, i + 1);
 trace_existing = find_slot(base_slots, color_signal);

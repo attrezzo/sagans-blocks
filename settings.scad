@@ -4,7 +4,7 @@
 // Change a number here and every file follows:
 //
 //   settings.scad            <- this file
-//     patterns.scad          <- the 17 block patterns and their colors
+//     patterns.scad          <- the 18 block patterns and their colors
 //       base-cube.scad       <- the base cube (includes both)
 //         grid.scad, battery-case.scad (which also includes switch-parts.scad), scenery.scad
 //   cargo-tub.scad takes the cube size from settings.scad; track-ramp.scad stands on its own.
@@ -146,6 +146,8 @@ color_detail = "color"; // [color, carved]
 top_color_depth = 0.4; // [0:0.2:2.2]
 // Signal yellow: the trace, the power cell and the lamp core. A translucent filament can glow from inside.
 color_signal = "#ffd21f";
+// Snow of snow_top. A block that already has this color prints the snow in the same filament.
+color_snow = "#f4f4f0";
 // Switch housing plate and battery slider
 color_housing = "#2b3440";
 // Switch handle and lamp post

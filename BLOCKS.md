@@ -36,16 +36,18 @@ Every piece of the set, with the file to open, what to pick and what to export. 
 | <img src="pictures/each/star_glass.png" width="170" alt="star_glass"> | **star_glass** | `base-cube.scad` | `block = "star_glass"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
 | <img src="pictures/each/button_cap.png" width="170" alt="button_cap"> | **button_cap** | `base-cube.scad` | `block = "button_cap"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap` |
 | <img src="pictures/each/boards.png" width="170" alt="boards"> | **boards** | `base-cube.scad` | `block = "boards"` | `shell_color_1`, `lid`, `magnet_cap` |
+| <img src="pictures/each/sand_bank.png" width="170" alt="sand_bank"> | **sand_bank** | `base-cube.scad` | `block = "sand_bank"` | `shell_color_1`, `lid`, `magnet_cap` |
 | <img src="pictures/each/p_clover.png" width="170" alt="clover block"> | **clover block** | `clover-block.scad` | nothing to pick | `face`, `middle` (print two faces and one middle) |
 
 ## Cube options
 
-These work with every block above. The first two pictures use `shoreline`, the third uses `plasma_pool` taken apart (`part = exploded`).
+These work with every block above. The trace and connector pictures use `shoreline`, the last one uses `plasma_pool` taken apart (`part = exploded`).
 A block without a third color has no `shell_color_3` or `top_lid_color_3`.
 
 | Picture | Name | Open | Pick | Export (`part`) |
 |---|---|---|---|---|
 | <img src="pictures/each/cube_trace.png" width="170" alt="signal trace"> | **signal trace** | `base-cube.scad` | `trace_on = true`<br>`trace_to_side_2 = true`<br>`trace_to_side_3 = true`<br>`trace_to_side_4 = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `magnet_cap`. The trace is the last color. |
+| <img src="pictures/each/snow_sand_bank.png" width="170" alt="snow top"> | **snow top** | `base-cube.scad` | `snow_top = true`<br>`block = "sand_bank"` | `shell_color_1`, `shell_color_2`, `lid`, `magnet_cap`. Works with any `block`; [this picture](pictures/snow.png) shows them all. If the block already has white, it needs no extra filament. |
 | <img src="pictures/each/cube_connectors.png" width="170" alt="connector holes"> | **connector holes** | `base-cube.scad` | `side_1_top = "male"`<br>`side_2_north = "male"`<br>`side_3_east = "male"`<br>`side_4_south = "female"`<br>`side_5_west = "female"`<br>`lid_connector = "female"` | `shell_color_1`, `shell_color_2`, `lid`. Use only the holes you need; set the others to `none`. |
 | <img src="pictures/each/two_lids.png" width="170" alt="two lids"> | **two lids** | `base-cube.scad` | `two_lids = true` | `shell_color_1`, `shell_color_2`, `shell_color_3`, `lid`, `top_lid_color_1`, `top_lid_color_2`, `top_lid_color_3`. For a top in one color use `top_lid`. No magnet caps. |
 
