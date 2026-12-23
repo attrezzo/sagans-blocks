@@ -75,6 +75,26 @@ To use a different magnet, set `magnet_diameter` and `magnet_thickness` in `sett
 
 To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Python 3. Set `OPENSCAD` to the program's path if it is not found.
 
+## Export a block in several colors
+
+**Don't use OpenSCAD's own 3MF export for a block with several colors.** It joins the colors into one mesh with painted surfaces. Bambu Studio then has to guess how deep each color goes, and the block prints wrong. OpenSCAD writes that file itself, so nothing in the block files can change it.
+
+**If you didn't change the block,** use the ready-made `.3mf` files in `stl/`. In those, every color is a separate body with its own filament number.
+
+**If you changed the block,** make the same kind of 3MF with the script in `tools/`. It needs [Python 3](https://www.python.org/downloads/) and nothing else.
+
+1. In the Customizer, set `part` to `shell_color_1`, render with F6, and export an STL named `my_block_color_1.stl` into this folder. Do the same for `shell_color_2` and every other color the block has. The number at the end of the name becomes the filament number. With `two_lids`, make a second 3MF the same way from the `top_lid_color` parts.
+2. Open a terminal in this folder and list all the color files after the name of the new 3MF:
+
+   ```
+   python3 tools/make-3mf.py my_block.3mf my_block_color_1.stl my_block_color_2.stl
+   ```
+
+   On Windows, type `python` instead of `python3`.
+3. Open `my_block.3mf` in Bambu Studio or OrcaSlicer and set each filament number to your color. Export and print the `lid` separately.
+
+**Without the script,** load all the color STL files into the slicer at once. When it asks, choose to load them as one object with several parts, then give each part its filament.
+
 ![Animals](pictures/animals.png)
 
 ![Grids, battery case with switch, and wagon](pictures/machines.png)
