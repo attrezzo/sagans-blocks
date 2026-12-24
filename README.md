@@ -41,7 +41,7 @@ Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIS
 2. For a block with several colors, open its `.3mf` in Bambu Studio or OrcaSlicer and set each filament number to your color (`color_1` is filament 1). Add filaments until you have as many as the block has colors. If Bambu Studio says the file isn't from Bambu Lab and loads only the shape and colors, that's fine. In another slicer, load all of its `color_N` STL files together, as one object with several parts, and give each part a filament.
 3. Print the `lid` separately in one color. Print one `stl/magnet_cap.stl` for each top corner that gets a magnet. The sets with snow or a yellow track have no lid file of their own: use the lid of the plain block, such as `dirt_lid.stl` for `dirt_snow_top`.
 4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
-5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on and glue it shut with a few drops of super glue. Check the magnets, and any connector wiring, before you snap it on, because it won't come off again. (For a test lid you can reopen, set `pry_notch = true` in `settings.scad` and export the shell and lid.) **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
+5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on with super glue all round its edge, corners included. Over each magnet the lid is only a thin skin, and the glue is what lets it take a footstep. Check the magnets, and any connector wiring, before you snap it on, because it won't come off again. (For a test lid you can reopen, set `pry_notch = true` in `settings.scad` and export the shell and lid.) **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
 
 The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs. Glue on every lid, plate and magnet cover, including those where the front and rear halves meet: they are all that keeps the magnets in. The same goes for the `cover` under each scenery piece.
 
@@ -79,7 +79,7 @@ Open any `.scad` file in OpenSCAD (2025 or newer) and use the Customizer. Keep a
 | `settings.scad` | Shared sizes: cube, walls, snap fit, magnets, connectors, print settings, colors |
 | `block-looks.scad` | Change how a block looks: colors, detail and texture, one line per block |
 | `patterns.scad` | The block patterns. You don't need to edit it |
-| `base-cube.scad` | One cube, with optional connectors, red dust trail, snow on top (`snow_top`) and a second lid (`two_lids`) |
+| `base-cube.scad` | One cube, with optional connectors, red dust trail, snow on top (`snow_top`) and a second lid (`two_lids`). `strata` can have snow or a trail, not both |
 | `grid.scad` | Several cubes printed as one piece, 3 x 3 or 4 x 4 for example |
 | `battery-case.scad` | A 4 x 3 power block for a USB-C battery pack, with a toggle switch on top (or a lamp, or square versions of both, with `power_top`) |
 | `switch-parts.scad` | The toggle switch cut-out, housing plate and handle that the battery case uses. Draws nothing by itself |
