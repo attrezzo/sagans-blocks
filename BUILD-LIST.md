@@ -40,7 +40,7 @@ Shops change their listings, so check the size and type before you order.
 | Wolf or dog | 4 | 0 | 2 glued `plate`; the magnets are fixed |
 | Chicken, frog, lizard or axolotl | 0 | 0 | |
 
-The magnets stay loose in their chambers, except in the door, the window, the wolf and the dog: there they are fixed, and [README.md](README.md#door-and-window-fixed-magnets) shows which way they go. **Glue every lid, cap and cover that closes a magnet chamber**, with a few drops of super glue: on a cube the
+The magnets stay loose in their chambers, except in the door, the window, the wolf and the dog: there they are fixed, and [README.md](README.md#door-and-window-fixed-magnets) shows which way they go. **Glue every lid, cap and cover that closes a magnet chamber**, all round its edge, corners included: on a cube the
 snap lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids. The battery case lid stays unglued so the pack can come out, so that block has magnets at the top only (`magnet_bottom = false`).
 
 These counts are for 3 x 2 mm magnets. For cubes, grids and the battery case OpenSCAD prints the exact numbers for your settings in its console.

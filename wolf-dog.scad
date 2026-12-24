@@ -5,9 +5,10 @@
 // The magnets sit side by side in the joint. They do not follow the block grid.
 // ASSEMBLY: the magnets are fixed, so they go in the right way round. Stack them all into one rod and put a dot on the same end of each.
 // Look at the joint of a half with its back up: in the right pocket (with a + on its floor) the dot faces you, in the left pocket it faces
-// away. The same for front and rear. Hold the two halves together before you glue: they have to snap on. Then put a drop of super glue
-// under each magnet, spread glue on the whole back of a joint plate (part = plate, two per animal, printed flat side down), press it on
-// (the ends of the magnets fit into its two round recesses) and let it dry.
+// away. The same for front and rear. Finish the front half first: a drop of super glue under each magnet, glue on the whole back of a
+// joint plate (part = plate, two per animal, printed flat side down), press it on (the ends of the magnets fit into its two round
+// recesses) and let it dry. Put the rear magnets in without glue, pinch the plate on and hold the front against it, both backs up: it has
+// to pull. Then glue the rear. Never hold two halves together without their plates: the magnets jump out.
 // The plate is all that keeps the magnets in, so glue it all the way around before a child gets the toy.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).

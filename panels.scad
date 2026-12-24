@@ -52,7 +52,7 @@ ew = 0.6;                                   // wall between a magnet and the nei
 hole = magnet_diameter + 0.3;               // pocket: a snug round hole, two magnets deep
 stack = 2*magnet_thickness + 0.2;
 face_t = 1.0;                               // material in front of the magnets
-cap_t = 1.2; cap_gap = 0.1; rest = 1.2;     // the cap lies on a ledge on one side of the hole and on its corners
+cap_t = 1.2; cap_gap = 0.1; rest = 1.2; cap_rest = 1.2;     // the cap lies on a ledge on one side of the hole and on its corners
 T = face_t + stack + cap_t;                 // thickness of every panel
 C = ew + hole + rest + 0.6;                 // solid corner of the window
 bar_w = ew + hole + 0.7;                    // door rails: as slim as the fixed magnets allow
@@ -71,7 +71,12 @@ module pocket(x, y, sx, sy) translate([x, y, 0]) scale([-sx, -sy, 1]) {
 module pockets(H) for (sx = [-1, 1], y = [0, H]) pocket(sx*W/2, y, sx, y == 0 ? -1 : 1);
 // Chamber for a loose magnet in a fence post, with a ledge for the cap toward the middle of the post
 module chamber(x, y, sx, sy) translate([x, y, 0]) scale([-sx, -sy, 1]) {
-  box(ew, ew + magnet_pocket, ew, ew + magnet_pocket, T - cap_t - magnet_pocket, T + 1);
+  difference() {
+    box(ew, ew + magnet_pocket, ew, ew + magnet_pocket, T - cap_t - magnet_pocket, T - cap_t + e);
+    // two rests under the far corners of the cap, 45 degrees below, so the cap lies on three sides and cannot tip in
+    for (m = [0, 1]) translate([ew + m*magnet_pocket, ew, T - cap_t]) mirror([m, 0, 0])
+      hull() { translate([0, 0, -cap_rest]) cube(e); linear_extrude(e/2) polygon([[0, 0], [cap_rest, 0], [0, cap_rest]]); }
+  }
   box(ew, ew + magnet_pocket, ew, ew + magnet_pocket + rest, T - cap_t, T + 1);
 }
 module chambers(H, sides = [-1, 1]) for (sx = sides, y = [0, H]) chamber(sx*W/2, y, sx, y == 0 ? -1 : 1);
@@ -174,7 +179,7 @@ if (part == "all") standing();
 else if (part == "back") rotate(180) standing();
 else if (part == "print") flat();
 else if (part == "frame") { if (piece == "diamond_window") window_frame(); else if (piece == "swing_door") door_frame(); }
-else if (part == "pane") window_pane();
-else if (part == "corner_long") corner_long();
-else if (part == "corner_short") corner_short();
+else if (part == "pane") { if (piece == "diamond_window" && window_pane) window_pane(); }
+else if (part == "corner_long") { if (piece == "cross_corner") corner_long(); }
+else if (part == "corner_short") { if (piece == "cross_corner") corner_short(); }
 else if (part == "cap") cap();

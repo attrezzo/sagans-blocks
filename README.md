@@ -61,12 +61,13 @@ other: 8 for a door or a window.
 3. Before gluing, hold it against a finished door or window. It has to snap on. If it pushes away, a magnet is the wrong way round.
 4. Take the magnets out one pocket at a time, put a drop of super glue in and put them back the same way round. Then glue one `cap` over each pocket, on all four edges, then push on it to check that it holds.
 
-Placed like this, two of them attract in one line or stacked, also when one is turned around or upside down. At a right angle, or with a window on its side, they push apart: put a cube in the corner. The loose magnets in cubes and
+Placed like this, two of them attract in one line or stacked, also when one is turned around or upside down. At a right angle, or with a window on its side, they push apart: put a cube in the corner. In the fences, drop one loose magnet into each chamber and glue a `fence_cap` over it. The loose magnets in cubes and
 fences fit themselves to them.
 
 **The wolf and the dog have fixed magnets too,** two in each half. Dot the same end of every magnet, as above. Look at the joint of a half with
 its back up: in the right pocket (with a **+**) the dot faces you, in the left pocket it faces away, the same for front and rear.
-Hold the two halves together before you glue: they have to snap on. Then put a drop of super glue under each magnet and glue the joint plate over them.
+Finish the front half first: put a drop of super glue under each magnet, glue the joint plate over them and let it dry. Then put the rear magnets in without glue,
+pinch the plate on and hold the front against it, both backs up: it has to pull. If it does, glue the rear too. Never hold two halves together without their plates: the magnets jump out.
 
 ![Which way the magnets go in the wolf and the dog](pictures/wolf-dog-magnets.png)
 

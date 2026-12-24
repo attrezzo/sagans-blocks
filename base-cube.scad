@@ -813,7 +813,8 @@ module trace_thin2d() {
   }
 }
 module trace_thin_cut() {
-  if (trace_thin_on) translate([0, 0, S - top_thickness - 1]) linear_extrude(top_thickness - trail_skin + 1) trace_thin2d();
+  // no hollow under the two-lid post: such a cube has no connector, so no light inside to let through
+  if (trace_thin_on && !top_post_on) translate([0, 0, S - top_thickness - 1]) linear_extrude(top_thickness - trail_skin + 1) trace_thin2d();
 }
 
 // ---------------------------------------------------------------------------
