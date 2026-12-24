@@ -83,7 +83,7 @@ module line(x0, x1, y0, y1, t = T) for (z = [-1, t - line_depth]) box(x0, x1, y0
 // The leaf turns on two cones that stand on the top and bottom rail and reach into its rounded edge. So there are no
 // hinge knuckles in the opening and the leaf fills it. The rails are as low as the 3 mm magnets in their ends allow.
 door_h = 2*W;
-post_w = 1.6;                               // the two upright sides of the frame
+post_w = 2.4;                               // the two upright sides of the frame
 rail_h = bar_w;                             // top and bottom rail
 leaf_t = T - 0.8; hz = leaf_t/2;            // thickness of the leaf; hinge axis in the middle of it
 hr = hz + 0.4;                              // radius of the leaf's rounded edge
