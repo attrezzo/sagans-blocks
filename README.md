@@ -17,9 +17,9 @@ Printable 20 mm snap-lid cubes that stick together with magnets, plus animals, s
 ![Animals](pictures/animals.png)
 
 > [!WARNING]
-> **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls, glued caps and lids, and a dropped or badly printed cube can let them out. The lids only snap on, so glue them shut. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked. If you think someone swallowed a magnet, get emergency medical care right away.
+> **Small magnets are dangerous if swallowed.** Two or more can pinch the gut and cause life-threatening injuries. These cubes hold loose magnets behind thin printed walls, glued caps and lids, and a dropped or badly printed cube can let them out. The lids only snap on, so glue them shut. Keep the cubes away from toddlers and from anyone who still puts things in their mouth, and have an adult watch when older kids play. Check the cubes often, and throw away any that are cracked, but find every magnet first: a plain cube holds eight. If you think someone swallowed a magnet, get emergency medical care right away.
 >
-> **Small parts are a choking hazard. Not for children under three.** The frog, lizard, axolotl, chicken and loose animal legs are small enough to swallow or choke on, even where they hold no magnet. The other animals hold magnets, so the magnet warning covers them too.
+> **Small parts are a choking hazard. Not for children under three.** The frog, lizard, axolotl, chicken and loose animal legs are small enough to swallow or choke on, even where they hold no magnet. So are the caps, covers, keys and the switch handle, so glue them on. The other animals hold magnets, so the magnet warning covers them too. The door and window hold two magnets in each corner behind a small cap: glue the cap on all four edges, then push on it to check that it holds.
 >
 > This is a hobby design. It has not been tested against any toy safety standard. If you sell or give away prints, meeting the rules where you live is up to you.
 
@@ -38,10 +38,10 @@ Plain cubes need only 3 x 2 mm magnets and super glue. [BUILD-LIST.md](BUILD-LIS
 ## Print your first cube
 
 1. Pick a block in `stl/blocks/`, for example `shoreline`.
-2. For a block with several colors, open its `.3mf` in Bambu Studio or OrcaSlicer and set each filament number to your color (`color_1` is filament 1). In another slicer, load all of its `color_N` STL files together, as one object with several parts, and give each part a filament.
-3. Print the `lid` separately in one color. Print one `magnet_cap` for each top corner that gets a magnet.
+2. For a block with several colors, open its `.3mf` in Bambu Studio or OrcaSlicer and set each filament number to your color (`color_1` is filament 1). Add filaments until you have as many as the block has colors. If Bambu Studio says the file isn't from Bambu Lab and loads only the shape and colors, that's fine. In another slicer, load all of its `color_N` STL files together, as one object with several parts, and give each part a filament.
+3. Print the `lid` separately in one color. Print one `stl/magnet_cap.stl` for each top corner that gets a magnet. The sets with snow or a yellow track have no lid file of their own: use the lid of the plain block, such as `dirt_lid.stl` for `dirt_snow_top`.
 4. Use 0.2 mm layers and PLA. The files are already turned the right way up, and the blocks and scenery need no supports.
-5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on and glue it shut with a few drops of super glue. If the cube has connectors, wire and test them first. **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
+5. Drop a 3 x 2 mm magnet into each top corner chamber and glue a cap over it. Put a magnet in each bottom corner chamber, then snap the lid on and glue it shut with a few drops of super glue. Check the magnets, and any connector wiring, before you snap it on, because it won't come off again. (For a test lid you can reopen, set `pry_notch = true` in `settings.scad` and export the shell and lid.) **Don't skip the glue:** the lid is all that keeps the bottom magnets in. With `two_lids`, glue both lids.
 
 The animals print with supports off. Use a brim for the wolf, the dog, the chicken and the legs. Glue on every lid, plate and magnet cover, including those where the front and rear halves meet: they are all that keeps the magnets in. The same goes for the `cover` under each scenery piece.
 
@@ -61,7 +61,7 @@ other: 8 for a door or a window.
 3. Before gluing, hold it against a finished door or window. It has to snap on. If it pushes away, a magnet is the wrong way round.
 4. Glue one `cap` over each pocket.
 
-Placed like this, two of them always attract each other, also when one is turned around or upside down. The loose magnets in cubes and
+Placed like this, two of them attract in one line or stacked, also when one is turned around or upside down. At a right angle, or with a window on its side, they push apart: put a cube in the corner. The loose magnets in cubes and
 fences fit themselves to them.
 
 ## Make your own
@@ -128,7 +128,7 @@ To write every STL and 3MF again, run `bash export.sh`. The 3MF files need Pytho
 
 ## Before you print the battery case or wagon
 
-Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Its lid stays unglued so you can reach the pack, so the case has magnets only at the top, behind glued caps. Follow the battery maker's safety advice, and never charge a pack unattended. The wagon prints rim down, so flip it if your slicer shows it rim up. It needs supports inside.
+Both were measured on one specific battery pack and one specific chassis. Measure yours and change the numbers first. **Don't stand on the battery case:** its top is a thin plate right over the lithium pack. Its lid stays unglued so you can reach the pack, so the case has magnets only at the top, behind glued caps. Follow the battery maker's safety advice, and never charge a pack unattended. Glue the switch's housing plate to the top, the handle onto the lever, the slider onto the pack's knob, and the lamp into its hole. The wagon prints rim down, so flip it if your slicer shows it rim up. It needs supports inside.
 
 **The wagon's chassis cut-out is rough.** It comes from an early 3D scan (`chassis_cut.stl`), so expect to trim or sand it to fit. A cleaner one will replace it after a better scan.
 
