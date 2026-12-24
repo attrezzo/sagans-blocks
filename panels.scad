@@ -5,7 +5,8 @@
 // its top edge, and panels and blocks snap on at its sides. The pattern repeats every 20 mm.
 // Fence and fence corner: one loose magnet per chamber. It turns by itself, so fence sections always join.
 // Door and window: two fixed magnets per pocket, which keeps their frames slim. They point through the panel and
-// change direction from corner to corner, so these two always attract each other, turned around or upside down too.
+// change direction from corner to corner. Side by side or stacked, two of them attract, turned around or upside down
+// too. At a right angle, or with a window lying on its side, they push apart: put a block in the corner.
 // A panel stands along the edge of its block, flush with the block's face, like the wall of a house. It can be
 // turned around to sit on the opposite edge.
 //
@@ -14,7 +15,7 @@
 // FENCE MAGNETS: drop one magnet into each chamber, any way round.
 // DOOR AND WINDOW MAGNETS (3 x 2 mm discs): stack them all into one rod and put a dot on the same end of every magnet.
 // In a pocket with a + on its floor the dots face you, in a pocket without a + they face away. Two magnets go in each
-// pocket. Use the same rod for all doors and windows. Before you glue, hold it against a finished one: it has to snap on.
+// pocket; a drop of super glue holds them, they don't have to turn. Use the same rod for all doors and windows. Before you glue, hold it against a finished one: it has to snap on.
 // Then glue a cap over each pocket (part = cap) with super glue on all four edges and on the ledge it lies on: the
 // glue keeps the magnets in.
 // The fence corner is two pieces: glue the peg of corner_short into the slot in corner_long.
@@ -48,13 +49,13 @@ $fn = 48; e = 0.01;
 panel_color = color_honey; pane_color = color_mint;
 W = cube_size;
 ew = 0.6;                                   // wall between a magnet and the neighbor
-hole = magnet_diameter + 0.2;               // pocket: a snug round hole, two magnets deep
+hole = magnet_diameter + 0.3;               // pocket: a snug round hole, two magnets deep
 stack = 2*magnet_thickness + 0.2;
 face_t = 1.0;                               // material in front of the magnets
 cap_t = 1.2; cap_gap = 0.1; rest = 1.2;     // the cap lies on a ledge on one side of the hole and on its corners
 T = face_t + stack + cap_t;                 // thickness of every panel
 C = ew + hole + rest + 0.6;                 // solid corner of the window
-bar_w = ew + hole + 0.8;                    // door rails: as slim as the fixed magnets allow
+bar_w = ew + hole + 0.7;                    // door rails: as slim as the fixed magnets allow
 jamb = 2.2;                                 // window sides between the corners
 px = W/16;                                  // one square of the block patterns
 

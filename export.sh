@@ -5,12 +5,14 @@ OPENSCAD=${OPENSCAD:-openscad}
 "$OPENSCAD" --version >/dev/null 2>&1 || { echo "OpenSCAD not found. Set OPENSCAD to the program's path, for example: OPENSCAD=/path/to/openscad bash export.sh" >&2; exit 1; }
 "$OPENSCAD" --help 2>&1 | grep -q -- "--backend" || { echo "This OpenSCAD is too old: export.sh needs 2025 or newer" >&2; exit 1; }
 JOBS=${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}            # how many parts to write at the same time
+[ -d stl ] && find stl -name "*.log" -delete
 out() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n 2>/dev/null || wait; done; make_part "$@" & }
 make_part() { # folder/name file settings...
-  local o="stl/$1.stl" f="$2"; shift 2; mkdir -p "$(dirname "$o")"
+  local o="stl/$1.stl" f="$2"; shift 2; mkdir -p "$(dirname "$o")"; rm -f "$o"
   local a=(); for d in "$@"; do a+=(-D "$d"); done
-  "$OPENSCAD" --backend=Manifold --export-format=binstl -o "$o" "${a[@]}" "$f" 2>/dev/null
+  "$OPENSCAD" --backend=Manifold --export-format=binstl -o "$o" "${a[@]}" "$f" 2>"$o.log"
   [ -s "$o" ] || rm -f "$o"          # filament slots that a piece does not use
+  if grep "ERROR" "$o.log" | grep -qv "Current top level object is empty"; then echo "Could not make $o:" >&2; grep "ERROR" "$o.log" >&2; else rm -f "$o.log"; fi
 }
 none=('side_1_top="none"' 'side_2_north="none"' 'side_3_east="none"' 'side_4_south="none"' 'side_5_west="none"' 'lid_connector="none"')
 all=('side_1_top="male"' 'lid_connector="female"')   # the four sides are open already
@@ -66,6 +68,7 @@ out cart/cargo-tub cargo-tub.scad 'part="print"'
 out cart/cargo-tub_plates cargo-tub.scad 'style="plates"' 'part="print"'
 out cart/track-ramp track-ramp.scad
 wait
+[ -z "$(find stl -name '*.log')" ] || { echo "Some parts failed. The messages are in the .log files in stl/" >&2; find stl -name '*.3mf' -delete; exit 1; }
 n=$(find stl -name '*.stl' | wc -l | tr -d " "); echo "$n files in stl/"
 [ "$n" -ge 268 ] || { echo "Some parts are missing: expected 268 files" >&2; exit 1; }
 # One 3MF per piece of several colors: one object with every color as its own body and filament (see tools/make-3mf.py)

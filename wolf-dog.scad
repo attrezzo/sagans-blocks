@@ -3,8 +3,11 @@
 // sticks out starts with a 45 degree slope. The dog's paws and collar fill whole layers, so only the faces mix colors.
 // The wolf has long thin legs, a thick mane, a wide head with small square ears and a straight tail.
 // The magnets sit side by side in the joint. They do not follow the block grid.
-// ASSEMBLY: each half gets a joint plate (part = plate, two per animal, printed as it comes out, flat side down). Drop one magnet into each
-// pocket, spread super glue on the whole back of the plate, press it on (its four low bars slide into the pockets) and let it dry.
+// ASSEMBLY: the magnets are fixed, so they go in the right way round. Stack them all into one rod and put a dot on the same end of each.
+// Look at the joint of a half with its back up: in the right pocket (with a + on its floor) the dot faces you, in the left pocket it faces
+// away. The same for front and rear. Hold the two halves together before you glue: they have to snap on. Then put a drop of super glue
+// under each magnet, spread glue on the whole back of a joint plate (part = plate, two per animal, printed flat side down), press it on
+// (the ends of the magnets fit into its two round recesses) and let it dry.
 // The plate is all that keeps the magnets in, so glue it all the way around before a child gets the toy.
 //
 // License: CC BY-NC-SA 4.0 for the files; physical prints may be sold (see PRINTS.md).
@@ -38,20 +41,19 @@ module notch(x, y, z, h = 1.8) both() b(x - 0.4, x + 5, y, y + 0.8, z, z + h);  
 
 // ---- magnets: two pockets in each half, closed by one plate over the whole joint
 plate_t = 1.0; skin = magnet_wall;     // thickness of the plate, and what is left of it in front of a magnet
-mag_x = 0.6; mag_z = dog ? 9.6 : 11.8; // inner and lower edge of a pocket
-bar_t = 0.6; bar_l = 0.8; bar_up = 0.5; // bars on the plate that slide into the pockets and line it up
-assert(mag_x + magnet_pocket + 0.8 < waist + 0.01 && mag_z + magnet_pocket + bar_up + 0.8 < (dog ? 15.6 : 18.6) && magnet_pocket < 4.5, "The magnet is too big for the wolf and the dog: they are drawn for 3 x 2 mm magnets");
-module magnet_cut() both() {
-  b(mag_x, mag_x + magnet_pocket, -1, skin + magnet_pocket + 0.1, mag_z, mag_z + magnet_pocket);
-  b(mag_x, mag_x + magnet_pocket, -1, plate_t + bar_l + 0.2, mag_z, mag_z + magnet_pocket + bar_up);
+mag_x = 2.8; mag_z = dog ? 11.8 : 14;  // middle of a pocket
+hole = magnet_diameter + 0.3;          // a snug round hole
+assert(mag_x + hole/2 + 0.8 < waist && hole/2 + 0.6 < mag_x && magnet_thickness < 4, "The magnet is too big for the wolf and the dog: they are drawn for 3 x 2 mm magnets");
+module magnet_cut() {
+  both() translate([mag_x, 0, mag_z]) rotate([-90, 0, 0]) translate([0, 0, -1]) cylinder(d = hole, h = 1 + skin + magnet_thickness + 0.1, $fn = 48);
+  for (a = [0, 90]) translate([mag_x, skin + magnet_thickness, mag_z]) rotate([0, a, 0]) cube([2, 1.2, 0.6], center = true);     // the +
 }
 // The plate is the first plate_t of a half, cut from the same outline (front and rear are alike there). Drawn standing, like the halves.
 module joint_plate() {
   difference() {
     side(-waist, waist, dog ? [[0, belly_z], [plate_t, belly_z - plate_t], [plate_t, back_z], [0, back_z]] : [[0, w_belly], [plate_t, w_belly - plate_t], [plate_t, w_back], [0, w_back]]);
-    both() b(mag_x + 0.1, mag_x + magnet_pocket - 0.1, skin, 5, mag_z + bar_t + 0.1, mag_z + magnet_pocket + bar_up - bar_t - 0.1);
+    both() translate([mag_x, skin, mag_z]) rotate([-90, 0, 0]) cylinder(d = hole, h = 5, $fn = 48);
   }
-  both() for (z = [mag_z + 0.1, mag_z + magnet_pocket + bar_up - bar_t - 0.1]) b(mag_x + 0.1, mag_x + magnet_pocket - 0.1, plate_t - eps, plate_t + bar_l, z, z + bar_t);
 }
 module without_plate() difference() { children(); b(-30, 30, -10, plate_t, -1, 60); }
 module legs(paw0, paw1) both() {

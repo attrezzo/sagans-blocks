@@ -35,7 +35,7 @@ top_post_width = 8; // [3:0.5:9]
 // Thickness of the post's cross arms (mm)
 top_post_wall = 2.4; // [0.8:0.2:3]
 // Gap between the post and the bottom lid (mm)
-top_post_gap = 0.3; // [0.1:0.05:1]
+top_post_gap = 0.15; // [0.1:0.05:1]
 
 /* [Corner magnets] */
 // Build a chamber for a loose magnet in every corner that is clear of the connector holes. The magnet is not glued: it rolls around in its chamber and turns to grab the magnet in the neighboring block. Off = the plain block.
@@ -104,8 +104,8 @@ trail_rib = 0.8; // [0:0.05:1.2]
 trail_red_skin_only = false;
 // Distance between ribs (mm)
 trail_rib_gap = 3.0; // [1:0.2:6]
-// Solid rim left around the hollow, inside the trail outline (mm). 0.05 is too thin to print, so the light reaches the edge of the trail; it only keeps the shape valid
-trail_rim = 0.05; // [0.05:0.05:0.6]
+// Wall in the trail color left around the hollow, inside the trail outline (mm). 0.45 is one printed line and holds the edge of the thin skin. The slicer drops anything thinner than about 0.4; 0.05 gives the most light, but then only the ribs hold the skin.
+trail_rim = 0.45; // [0.05:0.05:0.8]
 // Red dust only: radius of the blob in the center (mm)
 trail_blob_radius = 2.6;
 // Red dust only: how far the trail wanders side to side (mm). It always meets the edge in the middle.
@@ -796,6 +796,10 @@ module trace_flat_zone() {
 // (like slicer infill). It opens into the box, so it prints without support. Stays clear of the walls,
 // the top connector and the corner magnet cups. With two lids the hollow is in the top lid, inside
 // its plug walls, and the top lid gets no centre post (the light and the LED need that room).
+// The top lid's post: not with a top or lid connector, and under a trace trail only when the cube has no
+// connector at all (then there is no LED inside that needs the room).
+any_conn = len([for (f = conn_faces) if (f[1]) 1]) > 0;
+top_post_on = two_lids && top_lid_post && !on(side_1_top) && !on(lid_connector) && (!red_dust_trail || !any_conn);
 trace_thin_w = two_lids ? ci - 2 * (plug_clearance + plug_wall + 0.4) : ci - 1.2;
 module trace_thin2d() {
   keep = corner_magnets && magnet_top_corners ? magnet_pocket + magnet_cup_wall + (two_lids ? 1.0 : 0.6) : 0;
@@ -804,6 +808,7 @@ module trace_thin2d() {
     if (trail_rib > 0) for (a = [45, -45]) rotate(a) for (i = [-ceil(S / trail_rib_gap) : ceil(S / trail_rib_gap)])
       translate([i * trail_rib_gap - trail_rib / 2, -S]) square([trail_rib, 2 * S]);
     if (on(side_1_top)) rotate(atan2(ax_top[1], ax_top[0])) offset(delta = 1.6) slot2d(conn_clearance);
+    if (top_post_on) for (r = [0, 90]) rotate(r) square([top_post_width + 0.8, top_post_wall + 0.8], center = true);   // the post stands on solid lid
     if (keep > 0) for (sx = [-1, 1], sy = [-1, 1]) translate([sx * (ci / 2 - keep / 2), sy * (ci / 2 - keep / 2)]) square(keep + 0.02, center = true);
   }
 }
@@ -896,7 +901,7 @@ module top_lid_solid() {
       }
       mag2_lid_walls();
       // post down to the bottom lid (a cross: stiff, and it prints standing on the lid)
-      if (top_lid_post && !on(side_1_top) && !on(lid_connector) && !red_dust_trail) for (r = [0, 90]) rotate([0, 0, r])
+      if (top_post_on) for (r = [0, 90]) rotate([0, 0, r])
         translate([-top_post_width/2, -top_post_wall/2, lid_thickness - eps]) cube([top_post_width, top_post_wall, S - 2*lid_thickness - top_post_gap + eps]);
     }
     conn_slots();

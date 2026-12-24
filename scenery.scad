@@ -107,7 +107,7 @@ module solid(p, k) {
   }
 }
 // Ladder: prints on its back and holds onto the side of a cube. The end gaps are half gaps, so ladders stack.
-module ladder_gaps() for (i = [-1.5:1:1.5]) translate([-3.6, i*S/3 - 1.9, -1]) cube([7.2, 3.8, plate_t + 2]);
+module ladder_gaps() for (i = [-1.5:1:1.5]) translate([-3.6, i*S/3 - 1.7, -1]) cube([7.2, 3.4, plate_t + 2]);
 module wall_ladder() {
   pitch = S / 3;
   difference() { plate(); ladder_gaps(); }

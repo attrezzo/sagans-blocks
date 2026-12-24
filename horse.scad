@@ -88,7 +88,7 @@ module horse_holes() {                                                  // eyes 
 }
 module horse_color(k) {
   if (k == 1) hbox(6, 10, 0.02, 15, -1, face_color_depth/pxs);           // mane down the back of the neck
-  if (k == 1) hbox(3, 13, 9.99, 12.01, head_long - 7.01, head_long - 4.99);       // black lining of the eye holes, 0.8 mm thick
+  if (k == 1) hbox(3, 13, 9.99, 12.01, head_long - 7.01, head_long - 4.99);       // black bar right through the head for both eyes
   if (k == 2) hbox(7, 9, 10, 15, head_long - face_color_depth/pxs, head_long + 1);   // blaze on the nose
 }
 module shell_textured() difference() {

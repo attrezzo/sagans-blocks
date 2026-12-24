@@ -168,8 +168,8 @@ module grid_lid() {
       for (x = seams_x) translate([x - fill, -(BY/2 - lid_skin - lid_clearance), 0]) cube([2*fill, BY - 2*(lid_skin + lid_clearance), lid_thickness]);
       for (y = seams_y) translate([-(BX/2 - lid_skin - lid_clearance), y - fill, 0]) cube([BX - 2*(lid_skin + lid_clearance), 2*fill, lid_thickness]);
       // close the pry notches that faced a seam
-      for (x = seams_x, j = [0:NY-1]) translate([x - fill - 1.7, cy(j) - 2.2, 0]) cube([2*fill + 3.4, 4.4, lid_thickness]);
-      for (y = seams_y, i = [0:NX-1]) translate([cx(i) - 2.2, y - fill - 1.7, 0]) cube([4.4, 2*fill + 3.4, lid_thickness]);
+      if (pry_notch) for (x = seams_x, j = [0:NY-1]) translate([x - fill - 1.7, cy(j) - 2.2, 0]) cube([2*fill + 3.4, 4.4, lid_thickness]);
+      if (pry_notch) for (y = seams_y, i = [0:NX-1]) translate([cx(i) - 2.2, y - fill - 1.7, 0]) cube([4.4, 2*fill + 3.4, lid_thickness]);
     }
     seam_grooves(lid = true);
     // the filled strips and closed notches must not close a lid connector hole

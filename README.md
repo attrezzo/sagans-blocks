@@ -47,7 +47,7 @@ The animals print with supports off. Use a brim for the wolf, the dog, the chick
 
 The panels, the clover block and the wagon print differently. Their notes are at the top of each `.scad` file.
 
-The magnets in the cubes stay loose on purpose. They turn to grab the magnet in the next cube. Only the door and the window have fixed magnets, which have to go in the right way round.
+The magnets in the cubes stay loose on purpose. They turn to grab the magnet in the next cube. Only the door, the window, the wolf and the dog have fixed magnets, which have to go in the right way round.
 
 ## Door and window: fixed magnets
 
@@ -59,10 +59,16 @@ other: 8 for a door or a window.
 1. Stack all your magnets into one rod and put a dot on the same end of every magnet. Use the same rod for every door and window you make.
 2. In a pocket with a **+** on its floor, both dots face you. In a pocket without a +, both dots face away from you.
 3. Before gluing, hold it against a finished door or window. It has to snap on. If it pushes away, a magnet is the wrong way round.
-4. Glue one `cap` over each pocket.
+4. Take the magnets out one pocket at a time, put a drop of super glue in and put them back the same way round. Then glue one `cap` over each pocket, on all four edges, then push on it to check that it holds.
 
 Placed like this, two of them attract in one line or stacked, also when one is turned around or upside down. At a right angle, or with a window on its side, they push apart: put a cube in the corner. The loose magnets in cubes and
 fences fit themselves to them.
+
+**The wolf and the dog have fixed magnets too,** two in each half. Dot the same end of every magnet, as above. Look at the joint of a half with
+its back up: in the right pocket (with a **+**) the dot faces you, in the left pocket it faces away, the same for front and rear.
+Hold the two halves together before you glue: they have to snap on. Then put a drop of super glue under each magnet and glue the joint plate over them.
+
+![Which way the magnets go in the wolf and the dog](pictures/wolf-dog-magnets.png)
 
 ## Make your own
 

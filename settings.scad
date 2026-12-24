@@ -4,7 +4,7 @@
 // Change a number here and every file follows:
 //
 //   settings.scad            <- this file
-//     patterns.scad          <- the 20 block patterns; it includes block-looks.scad, where you change how a block looks
+//     patterns.scad          <- the 35 block patterns; it includes block-looks.scad, where you change how a block looks
 //       base-cube.scad       <- the base cube (includes both)
 //         grid.scad, battery-case.scad (which also includes switch-parts.scad), scenery.scad
 //   cargo-tub.scad takes the cube size from settings.scad; track-ramp.scad stands on its own.
@@ -92,7 +92,7 @@ groove_clearance = 0.1;
 plug_notch_clearance = 0.3;
 // Cut small pry notches in the lid edges and the block rim so a flat screwdriver can open the lid. Off: the blocks are assembled once and glued.
 pry_notch = false;
-// Universal lid: notch the plug for male AND female connectors on all four sides, and cut pry notches on all four lid edges, so any lid fits any box in any rotation. Off = notch only for this box's own connectors.
+// Universal lid: notch the plug for male AND female connectors on all four sides, and put any pry notches on all four lid edges, so any lid fits any box in any rotation. Off = notch only for this box's own connectors.
 universal_lid = true;
 
 /* [Connectors] */

@@ -346,10 +346,12 @@ module port_cuts() {
   // slider slot: the slider plate plus its travel, through both layers
   translate([plate_x0 - 1, slot_lo, knob_c.z - slot_zh]) cube([BX/2 - plate_x0 + 2, slot_hi - slot_lo, 2*slot_zh]);
 }
+lamp_sock = min(lamp_peg, top_thickness - 0.8);   // depth of the lamp socket
 module lamp_socket() if (lamp_show) {
   w = lamp_w + 2*lamp_clear;
-  if (lamp_square) translate([lamp_c.x - w/2, lamp_c.y - w/2, top_in - 1]) cube([w, w, top_thickness + 2]);
-  else translate([lamp_c.x, lamp_c.y, top_in - 1]) cylinder(d = lamp_w + 2*lamp_clear, h = top_thickness + 2);
+  // closed below: a floor stays under the peg, so the lamp cannot be pushed into the case. Glue the lamp in.
+  if (lamp_square) translate([lamp_c.x - w/2, lamp_c.y - w/2, S - lamp_sock]) cube([w, w, lamp_sock + 1]);
+  else translate([lamp_c.x, lamp_c.y, S - lamp_sock]) cylinder(d = w, h = lamp_sock + 1);
 }
 // Walls around the pack that carry a step from the TOP (+Z) to the lid (they stand straight up when printing)
 guard_y0 = pdy - 0.5 - guard_clear;            // pack edges with clearance
@@ -487,7 +489,7 @@ module scan_pack() translate([pdx, pdy, pdz]) import(pack_stl);
 module assembly4(dz = 0) {
   for (k = [0:len(slots)-1]) color(slots[k][1]) render(convexity = 10) shell4_slot(k);
   translate([0, 0, -dz]) color(slots[lid_slot][1]) render(convexity = 10) lid4();
-  if (lamp_show) translate([lamp_c.x, lamp_c.y, S + lamp_peg - top_thickness + dz*0.6]) {
+  if (lamp_show) translate([lamp_c.x, lamp_c.y, S + lamp_peg - lamp_sock + dz*0.6]) {
     color(color_grip) lamp_body(0); color(color_glow) lamp_body(1);
   }
   if (toggle_on) at_toggle() {
